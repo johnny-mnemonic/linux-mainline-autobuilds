@@ -1,7 +1,7 @@
-From 03da4430c00ebb652dbaed0b3a76b7fdeb6315cb Mon Sep 17 00:00:00 2001
+From da329a533caf75fc483f39e30903509a40b5faa0 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Thu, 5 Jun 2025 15:58:01 +0200
-Subject: [PATCH 072/136] ia64: replay "syscall.h: introduce syscall_set_nr()"
+Subject: [PATCH 072/203] ia64: replay "syscall.h: introduce syscall_set_nr()"
 
 See cc6622730be77fa88acc4fb0942cd39e6fa5ca27.
 ---
@@ -28,5 +28,5 @@ index 2b02a3fb862a..3bb4af736d5a 100644
  				    struct pt_regs *regs)
  {
 -- 
-2.25.1
+2.34.1
 

@@ -1,0 +1,32 @@
+From 51ccf26208097d09552c4d6bf12bcf5093139388 Mon Sep 17 00:00:00 2001
+From: Johnny Mnemonic <jm@machine-hall.org>
+Date: Fri, 25 Dec 2026 20:32:59 +0100
+Subject: [PATCH 199/203] ia64: Also select CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE
+
+2bfe7e5b87100719a75135550618cd19798bb589 ("kprobes: Inline dummy
+arch_trampoline_kprobe() implementations") introduced a dummy stub for
+arch_trampoline_kprobe() in generic code and the new
+CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE. Select this for ia64 so our arch
+specific implementation doesn't trigger a compiler error during build
+because the stub gets defined first.
+
+Fixes: 2bfe7e5b87100719a75135550618cd19798bb589 ("kprobes: Inline dummy arch_trampoline_kprobe() implementations")
+---
+ arch/ia64/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/ia64/Kconfig b/arch/ia64/Kconfig
+index ac008bc82783..72b32082fdd8 100644
+--- a/arch/ia64/Kconfig
++++ b/arch/ia64/Kconfig
+@@ -33,6 +33,7 @@ config IA64
+ 	select HAVE_EXIT_THREAD
+ 	select HAVE_KPROBES
+ 	select HAVE_KRETPROBES
++	select HAVE_ARCH_TRAMPOLINE_KPROBE
+ 	select HAVE_FTRACE_MCOUNT_RECORD
+ 	select HAVE_DYNAMIC_FTRACE if (!ITANIUM)
+ 	select HAVE_FUNCTION_TRACER
+-- 
+2.34.1
+

@@ -1,0 +1,152 @@
+From 163971de59b4813e252566e0d89414bf9b6c1e52 Mon Sep 17 00:00:00 2001
+From: Johnny Mnemonic <jm@machine-hall.org>
+Date: Fri, 25 Dec 2026 19:43:54 +0100
+Subject: [PATCH 198/203] ia64: salinfo: convert to
+ proc_read_buf/proc_write_buf
+
+The procfs cleanup merged via commit 97fbce3c6600 ("Merge tag
+'vfs-7.5-rc1.procfs'") dropped ->proc_read(), ->proc_read_iter() and
+->proc_write() from struct proc_ops in commits 3a1f98a6a371 ("proc:
+drop ->proc_read() and ->proc_read_iter()") and 4b0ecffbbece ("proc:
+drop ->proc_write()").  Nothing in struct proc_ops takes a __user
+pointer anymore: procfs copies reads out of and writes into kernel
+buffers itself, so the methods never touch userspace.
+
+With ia64 being out-of-tree, salinfo.c missed the tree-wide conversion and
+the build now fails with:
+
+  arch/ia64/kernel/salinfo.c:339:10: error: 'const struct proc_ops' has no member named 'proc_read'; did you mean 'proc_mmap'?
+
+Convert the three file methods and both proc_ops structures:
+
+ - Rename the .proc_read/.proc_write initializers to .proc_read_buf/
+   .proc_write_buf.
+ - Drop the __user annotations.  The write buffer is also no longer
+   const, as ->proc_write_buf() takes a writable kernel buffer.
+ - Replace copy_to_user()/copy_from_user() with memcpy().  The -EFAULT
+   paths are gone: failing user copies are handled by procfs in
+   pde_read_buf()/pde_write_buf(), before and after the methods are
+   called, respectively
+ - Replace simple_read_from_buffer() with its kernel-buffer counterpart
+   memory_read_from_buffer().
+ - Parse the commands directly from the kernel buffer, which procfs
+   guarantees to be NUL-terminated, and drop the local copy.  This also
+   fixes the old corner case where a write of 32 bytes or more left the
+   local copy unterminated.
+ - Set PROC_ENTRY_FULL_READS for the data file so reads larger than
+   ->proc_read_size (PAGE_SIZE by default) are filled in pieces instead
+   of coming up short.  SAL records can exceed a page and salinfod
+   reads a whole record with a single read(2).
+
+The event file needs no flag, its reads are tiny ("read <cpu>\n").
+Writes larger than the default ->proc_write_size (PAGE_SIZE - 1) now
+fail with -EINVAL instead of being truncated; the command interface
+only ever receives short strings, so this has no practical impact.
+
+See the "**mandatory**" porting notes added by the two commits above
+in Documentation/filesystems/porting.rst.
+
+Assisted-by: Qwen:Qwen4-Max
+---
+ arch/ia64/kernel/salinfo.c | 33 +++++++++++++--------------------
+ 1 file changed, 13 insertions(+), 20 deletions(-)
+
+diff --git a/arch/ia64/kernel/salinfo.c b/arch/ia64/kernel/salinfo.c
+index 981feaea92f4..110c1a3cfa96 100644
+--- a/arch/ia64/kernel/salinfo.c
++++ b/arch/ia64/kernel/salinfo.c
+@@ -283,7 +283,7 @@ salinfo_event_open(struct inode *inode, struct file *file)
+ }
+ 
+ static ssize_t
+-salinfo_event_read(struct file *file, char __user *buffer, size_t count, loff_t *ppos)
++salinfo_event_read(struct file *file, char *buffer, size_t count, loff_t *ppos)
+ {
+ 	struct salinfo_data *data = pde_data(file_inode(file));
+ 	char cmd[32];
+@@ -328,15 +328,14 @@ salinfo_event_read(struct file *file, char __user *buffer, size_t count, loff_t
+ 	size = strlen(cmd);
+ 	if (size > count)
+ 		size = count;
+-	if (copy_to_user(buffer, cmd, size))
+-		return -EFAULT;
++	memcpy(buffer, cmd, size);
+ 
+ 	return size;
+ }
+ 
+ static const struct proc_ops salinfo_event_proc_ops = {
+ 	.proc_open	= salinfo_event_open,
+-	.proc_read	= salinfo_event_read,
++	.proc_read_buf	= salinfo_event_read,
+ 	.proc_lseek	= noop_llseek,
+ };
+ 
+@@ -434,7 +433,7 @@ salinfo_log_new_read(int cpu, struct salinfo_data *data)
+ }
+ 
+ static ssize_t
+-salinfo_log_read(struct file *file, char __user *buffer, size_t count, loff_t *ppos)
++salinfo_log_read(struct file *file, char *buffer, size_t count, loff_t *ppos)
+ {
+ 	struct salinfo_data *data = pde_data(file_inode(file));
+ 	u8 *buf;
+@@ -450,7 +449,7 @@ salinfo_log_read(struct file *file, char __user *buffer, size_t count, loff_t *p
+ 		buf = NULL;
+ 		bufsize = 0;
+ 	}
+-	return simple_read_from_buffer(buffer, count, ppos, buf, bufsize);
++	return memory_read_from_buffer(buffer, count, ppos, buf, bufsize);
+ }
+ 
+ static long
+@@ -495,27 +494,20 @@ salinfo_log_clear(struct salinfo_data *data, int cpu)
+ }
+ 
+ static ssize_t
+-salinfo_log_write(struct file *file, const char __user *buffer, size_t count, loff_t *ppos)
++salinfo_log_write(struct file *file, char *buffer, size_t count, loff_t *ppos)
+ {
+ 	struct salinfo_data *data = pde_data(file_inode(file));
+-	char cmd[32];
+-	size_t size;
+ 	u32 offset;
+ 	int cpu;
+ 
+-	size = sizeof(cmd);
+-	if (count < size)
+-		size = count;
+-	if (copy_from_user(cmd, buffer, size))
+-		return -EFAULT;
+-
+-	if (sscanf(cmd, "read %d", &cpu) == 1) {
++	/* procfs hands us a NUL-terminated kernel copy of the write */
++	if (sscanf(buffer, "read %d", &cpu) == 1) {
+ 		salinfo_log_new_read(cpu, data);
+-	} else if (sscanf(cmd, "clear %d", &cpu) == 1) {
++	} else if (sscanf(buffer, "clear %d", &cpu) == 1) {
+ 		int ret;
+ 		if ((ret = salinfo_log_clear(data, cpu)))
+ 			count = ret;
+-	} else if (sscanf(cmd, "oemdata %d %d", &cpu, &offset) == 2) {
++	} else if (sscanf(buffer, "oemdata %d %d", &cpu, &offset) == 2) {
+ 		if (data->state != STATE_LOG_RECORD && data->state != STATE_OEMDATA)
+ 			return -EINVAL;
+ 		if (offset > data->log_size - sizeof(efi_guid_t))
+@@ -538,10 +530,11 @@ salinfo_log_write(struct file *file, const char __user *buffer, size_t count, lo
+ }
+ 
+ static const struct proc_ops salinfo_data_proc_ops = {
++	.proc_flags	= PROC_ENTRY_FULL_READS,
+ 	.proc_open	= salinfo_log_open,
+ 	.proc_release	= salinfo_log_release,
+-	.proc_read	= salinfo_log_read,
+-	.proc_write	= salinfo_log_write,
++	.proc_read_buf	= salinfo_log_read,
++	.proc_write_buf	= salinfo_log_write,
+ 	.proc_lseek	= default_llseek,
+ };
+ 
+-- 
+2.34.1
+

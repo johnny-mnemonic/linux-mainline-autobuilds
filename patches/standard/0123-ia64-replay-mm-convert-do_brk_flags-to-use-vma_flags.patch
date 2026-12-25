@@ -1,7 +1,7 @@
-From 9021c4e9eccc361d91f9dd07b8e59838f9f3df5e Mon Sep 17 00:00:00 2001
+From 66dd2c907e9d234d80a8df7148947983dc24a706 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Thu, 16 Apr 2026 13:02:08 +0200
-Subject: [PATCH 123/136] ia64: replay "mm: convert do_brk_flags() to use
+Subject: [PATCH 123/203] ia64: replay "mm: convert do_brk_flags() to use
  vma_flags_t"
 
 See 3a6455d56bd7c4cfb1ea35ddae052943065e338e.
@@ -37,5 +37,5 @@ index 9a6e389ab73f..d45d34555af8 100644
  		mmap_write_lock(current->mm);
  		if (insert_vm_struct(current->mm, vma)) {
 -- 
-2.25.1
+2.34.1
 

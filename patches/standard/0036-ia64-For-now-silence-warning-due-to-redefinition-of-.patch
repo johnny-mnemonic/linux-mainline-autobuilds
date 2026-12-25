@@ -1,7 +1,7 @@
-From dfd0b716a218c5f2f362814dcebaa86558821ca2 Mon Sep 17 00:00:00 2001
+From bdf97c160e90ee696d506e943883a061ec6fe996 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Sat, 5 Oct 2024 13:16:09 +0200
-Subject: [PATCH 036/136] ia64: For now silence warning due to redefinition of
+Subject: [PATCH 036/203] ia64: For now silence warning due to redefinition of
  NODE_DATA
 
 ---
@@ -28,5 +28,5 @@ index 2fb337b0e9b7..097879cdd671 100644
   * Given a node id, return a pointer to the pg_data_t for the node.
   *
 -- 
-2.25.1
+2.34.1
 

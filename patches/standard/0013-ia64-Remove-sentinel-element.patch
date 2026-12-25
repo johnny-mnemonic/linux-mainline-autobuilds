@@ -1,7 +1,7 @@
-From f0e2cdaa8a4ee7cd5aed98df145d4aa599f29f0d Mon Sep 17 00:00:00 2001
+From a50a0b01c933c28d669b5b0df577160770b89735 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 13 Nov 2023 22:54:43 +0100
-Subject: [PATCH 013/136] ia64: Remove sentinel element
+Subject: [PATCH 013/203] ia64: Remove sentinel element
 
 See 426ee5196d1821d70192923e70c0f8347faade47.
 ---
@@ -21,5 +21,5 @@ index 88b3ce3e66cd..65b0781f83ab 100644
  #endif
  
 -- 
-2.25.1
+2.34.1
 

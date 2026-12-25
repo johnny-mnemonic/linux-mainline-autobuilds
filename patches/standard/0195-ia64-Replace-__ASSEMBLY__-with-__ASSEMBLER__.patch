@@ -1,0 +1,589 @@
+From 833f362ddc7b44105fd01c765b4fc0da7219d28b Mon Sep 17 00:00:00 2001
+From: Johnny Mnemonic <jm@machine-hall.org>
+Date: Fri, 25 Dec 2026 16:14:15 +0100
+Subject: [PATCH 195/203] ia64: Replace __ASSEMBLY__ with __ASSEMBLER__
+
+625b37748a148e51ca888eac172f3a0a8f908ae9 ("treewide: Stop defining
+__ASSEMBLY__ for assembler files") removed the Makefile-based definition
+of __ASSEMBLY__. Switch over ia64 to the compiler defined __ASSEMBLER_ to
+unbreak the build.
+
+Fixes: 625b37748a148e51ca888eac172f3a0a8f908ae9 ("treewide: Stop defining __ASSEMBLY__ for assembler files")
+---
+ arch/ia64/include/asm/ftrace.h           | 2 +-
+ arch/ia64/include/asm/iosapic.h          | 4 ++--
+ arch/ia64/include/asm/linkage.h          | 2 +-
+ arch/ia64/include/asm/mca.h              | 6 +++---
+ arch/ia64/include/asm/mman.h             | 2 +-
+ arch/ia64/include/asm/mmu_context.h      | 4 ++--
+ arch/ia64/include/asm/page.h             | 6 +++---
+ arch/ia64/include/asm/pal.h              | 4 ++--
+ arch/ia64/include/asm/percpu.h           | 6 +++---
+ arch/ia64/include/asm/pgtable.h          | 4 ++--
+ arch/ia64/include/asm/processor.h        | 4 ++--
+ arch/ia64/include/asm/ptrace.h           | 4 ++--
+ arch/ia64/include/asm/sal.h              | 4 ++--
+ arch/ia64/include/asm/signal.h           | 4 ++--
+ arch/ia64/include/asm/thread_info.h      | 2 +-
+ arch/ia64/include/asm/types.h            | 4 ++--
+ arch/ia64/include/asm/unistd.h           | 4 ++--
+ arch/ia64/include/asm/vdso/processor.h   | 4 ++--
+ arch/ia64/include/asm/vdso/vsyscall.h    | 4 ++--
+ arch/ia64/include/uapi/asm/cmpxchg.h     | 4 ++--
+ arch/ia64/include/uapi/asm/fpu.h         | 4 ++--
+ arch/ia64/include/uapi/asm/intrinsics.h  | 2 +-
+ arch/ia64/include/uapi/asm/ptrace.h      | 4 ++--
+ arch/ia64/include/uapi/asm/sigcontext.h  | 4 ++--
+ arch/ia64/include/uapi/asm/signal.h      | 4 ++--
+ arch/ia64/include/uapi/asm/types.h       | 4 ++--
+ arch/ia64/kernel/entry.h                 | 2 +-
+ tools/arch/ia64/include/uapi/asm/types.h | 2 +-
+ 28 files changed, 52 insertions(+), 52 deletions(-)
+
+diff --git a/arch/ia64/include/asm/ftrace.h b/arch/ia64/include/asm/ftrace.h
+index a07a8e575453..7dea76fd7e0d 100644
+--- a/arch/ia64/include/asm/ftrace.h
++++ b/arch/ia64/include/asm/ftrace.h
+@@ -5,7 +5,7 @@
+ #ifdef CONFIG_FUNCTION_TRACER
+ #define MCOUNT_INSN_SIZE        32 /* sizeof mcount call */
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ extern void _mcount(unsigned long pfs, unsigned long r1, unsigned long b0, unsigned long r0);
+ #define mcount _mcount
+ 
+diff --git a/arch/ia64/include/asm/iosapic.h b/arch/ia64/include/asm/iosapic.h
+index a91aeb413e17..0c419d223d50 100644
+--- a/arch/ia64/include/asm/iosapic.h
++++ b/arch/ia64/include/asm/iosapic.h
+@@ -50,7 +50,7 @@
+ 
+ #define IOSAPIC_VECTOR_MASK		0xffffff00
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ #define NR_IOSAPICS			256
+ 
+@@ -102,5 +102,5 @@ extern int __init iosapic_register_platform_intr (u32 int_type,
+ extern void map_iosapic_to_node (unsigned int, int);
+ #endif
+ 
+-# endif /* !__ASSEMBLY__ */
++# endif /* !__ASSEMBLER__ */
+ #endif /* __ASM_IA64_IOSAPIC_H */
+diff --git a/arch/ia64/include/asm/linkage.h b/arch/ia64/include/asm/linkage.h
+index 5178af560925..a46cc81ff2fa 100644
+--- a/arch/ia64/include/asm/linkage.h
++++ b/arch/ia64/include/asm/linkage.h
+@@ -2,7 +2,7 @@
+ #ifndef __ASM_LINKAGE_H
+ #define __ASM_LINKAGE_H
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ #define asmlinkage CPP_ASMLINKAGE __attribute__((syscall_linkage))
+ 
+diff --git a/arch/ia64/include/asm/mca.h b/arch/ia64/include/asm/mca.h
+index 05805249296c..2bfd3d0bbcf6 100644
+--- a/arch/ia64/include/asm/mca.h
++++ b/arch/ia64/include/asm/mca.h
+@@ -12,7 +12,7 @@
+ #ifndef _ASM_IA64_MCA_H
+ #define _ASM_IA64_MCA_H
+ 
+-#if !defined(__ASSEMBLY__)
++#if !defined(__ASSEMBLER__)
+ 
+ #include <linux/percpu.h>
+ #include <linux/threads.h>
+@@ -168,7 +168,7 @@ struct ia64_mca_notify_die {
+ 
+ DECLARE_PER_CPU(u64, ia64_mca_pal_base);
+ 
+-#else	/* __ASSEMBLY__ */
++#else	/* __ASSEMBLER__ */
+ 
+ #define IA64_MCA_CORRECTED	0x0	/* Error has been corrected by OS_MCA */
+ #define IA64_MCA_WARM_BOOT	-1	/* Warm boot of the system need from SAL */
+@@ -181,5 +181,5 @@ DECLARE_PER_CPU(u64, ia64_mca_pal_base);
+ #define IA64_MCA_SAME_CONTEXT	0x0	/* SAL to return to same context */
+ #define IA64_MCA_NEW_CONTEXT	-1	/* SAL to return to new context */
+ 
+-#endif /* !__ASSEMBLY__ */
++#endif /* !__ASSEMBLER__ */
+ #endif /* _ASM_IA64_MCA_H */
+diff --git a/arch/ia64/include/asm/mman.h b/arch/ia64/include/asm/mman.h
+index 15cf100add0e..725d314db465 100644
+--- a/arch/ia64/include/asm/mman.h
++++ b/arch/ia64/include/asm/mman.h
+@@ -10,7 +10,7 @@
+ 
+ #include <uapi/asm/mman.h>
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ #define arch_mmap_check	ia64_mmap_check
+ int ia64_mmap_check(unsigned long addr, unsigned long len,
+ 		unsigned long flags);
+diff --git a/arch/ia64/include/asm/mmu_context.h b/arch/ia64/include/asm/mmu_context.h
+index 06257e355d00..9fee8e93a903 100644
+--- a/arch/ia64/include/asm/mmu_context.h
++++ b/arch/ia64/include/asm/mmu_context.h
+@@ -22,7 +22,7 @@
+ #define ia64_rid(ctx,addr)	(((ctx) << 3) | (addr >> 61))
+ 
+ # include <asm/page.h>
+-# ifndef __ASSEMBLY__
++# ifndef __ASSEMBLER__
+ 
+ #include <linux/compiler.h>
+ #include <linux/percpu.h>
+@@ -190,5 +190,5 @@ activate_mm (struct mm_struct *prev, struct mm_struct *next)
+ 
+ #include <asm-generic/mmu_context.h>
+ 
+-# endif /* ! __ASSEMBLY__ */
++# endif /* ! __ASSEMBLER__ */
+ #endif /* _ASM_IA64_MMU_CONTEXT_H */
+diff --git a/arch/ia64/include/asm/page.h b/arch/ia64/include/asm/page.h
+index 63b659cf817c..54b420c2b6c8 100644
+--- a/arch/ia64/include/asm/page.h
++++ b/arch/ia64/include/asm/page.h
+@@ -43,7 +43,7 @@
+ # define HAVE_ARCH_HUGETLB_UNMAPPED_AREA
+ #endif /* CONFIG_HUGETLB_PAGE */
+ 
+-#ifdef __ASSEMBLY__
++#ifdef __ASSEMBLER__
+ # define __pa(x)		((x) - PAGE_OFFSET)
+ # define __va(x)		((x) + PAGE_OFFSET)
+ #else /* !__ASSEMBLY */
+@@ -117,7 +117,7 @@ extern unsigned int hpage_shift;
+ 
+ #include <asm-generic/getorder.h>
+ 
+-#endif /* !__ASSEMBLY__ */
++#endif /* !__ASSEMBLER__ */
+ 
+ #ifdef STRICT_MM_TYPECHECKS
+   /*
+@@ -148,7 +148,7 @@ extern unsigned int hpage_shift;
+   /*
+    * .. while these make it easier on the compiler
+    */
+-# ifndef __ASSEMBLY__
++# ifndef __ASSEMBLER__
+     typedef unsigned long pte_t;
+     typedef unsigned long pmd_t;
+     typedef unsigned long pgd_t;
+diff --git a/arch/ia64/include/asm/pal.h b/arch/ia64/include/asm/pal.h
+index e6b652f9e45e..4d762f9025f1 100644
+--- a/arch/ia64/include/asm/pal.h
++++ b/arch/ia64/include/asm/pal.h
+@@ -95,7 +95,7 @@
+ 
+ #define PAL_MC_ERROR_INJECT	276	/* Injects processor error or returns injection capabilities */
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ #include <linux/types.h>
+ #include <asm/fpu.h>
+@@ -1822,6 +1822,6 @@ ia64_pal_cache_shared_info(u64 level,
+ 
+ 	return iprv.status;
+ }
+-#endif /* __ASSEMBLY__ */
++#endif /* __ASSEMBLER__ */
+ 
+ #endif /* _ASM_IA64_PAL_H */
+diff --git a/arch/ia64/include/asm/percpu.h b/arch/ia64/include/asm/percpu.h
+index f357b9bb3576..2e553187a724 100644
+--- a/arch/ia64/include/asm/percpu.h
++++ b/arch/ia64/include/asm/percpu.h
+@@ -7,9 +7,9 @@
+  *	David Mosberger-Tang <davidm@hpl.hp.com>
+  */
+ 
+-#ifdef __ASSEMBLY__
++#ifdef __ASSEMBLER__
+ # define THIS_CPU(var)	(var)  /* use this to mark accesses to per-CPU variables... */
+-#else /* !__ASSEMBLY__ */
++#else /* !__ASSEMBLER__ */
+ 
+ 
+ #include <linux/threads.h>
+@@ -48,6 +48,6 @@ extern void *per_cpu_init(void);
+ /* Equal to __per_cpu_offset[smp_processor_id()], but faster to access: */
+ DECLARE_PER_CPU(unsigned long, local_per_cpu_offset);
+ 
+-#endif /* !__ASSEMBLY__ */
++#endif /* !__ASSEMBLER__ */
+ 
+ #endif /* _ASM_IA64_PERCPU_H */
+diff --git a/arch/ia64/include/asm/pgtable.h b/arch/ia64/include/asm/pgtable.h
+index e1fd3b5b7b49..6c60bf18294a 100644
+--- a/arch/ia64/include/asm/pgtable.h
++++ b/arch/ia64/include/asm/pgtable.h
+@@ -148,7 +148,7 @@
+ #define PAGE_KERNEL_UC	__pgprot(__DIRTY_BITS  | _PAGE_PL_0 | _PAGE_AR_RWX | \
+ 				 _PAGE_MA_UC)
+ 
+-# ifndef __ASSEMBLY__
++# ifndef __ASSEMBLER__
+ 
+ #include <linux/sched/mm.h>	/* for mm_struct */
+ #include <linux/bitops.h>
+@@ -492,7 +492,7 @@ static inline pte_t pte_swp_clear_exclusive(pte_t pte)
+ 	__changed;							\
+ })
+ #endif
+-# endif /* !__ASSEMBLY__ */
++# endif /* !__ASSEMBLER__ */
+ 
+ /*
+  * Identity-mapped regions use a large page size.  We'll call such large pages
+diff --git a/arch/ia64/include/asm/processor.h b/arch/ia64/include/asm/processor.h
+index a12c48ebbf35..995e7b2736c2 100644
+--- a/arch/ia64/include/asm/processor.h
++++ b/arch/ia64/include/asm/processor.h
+@@ -65,7 +65,7 @@
+  */
+ #define IA64_NSEC_PER_CYC_SHIFT	30
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ #include <linux/cache.h>
+ #include <linux/compiler.h>
+@@ -662,6 +662,6 @@ enum idle_boot_override {IDLE_NO_OVERRIDE=0, IDLE_HALT, IDLE_FORCE_MWAIT,
+ 
+ void default_idle(void);
+ 
+-#endif /* !__ASSEMBLY__ */
++#endif /* !__ASSEMBLER__ */
+ 
+ #endif /* _ASM_IA64_PROCESSOR_H */
+diff --git a/arch/ia64/include/asm/ptrace.h b/arch/ia64/include/asm/ptrace.h
+index 402874489890..cfe4989ec219 100644
+--- a/arch/ia64/include/asm/ptrace.h
++++ b/arch/ia64/include/asm/ptrace.h
+@@ -40,7 +40,7 @@
+ 
+ #define KERNEL_STACK_SIZE		IA64_STK_OFFSET
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ #include <asm/current.h>
+ #include <asm/page.h>
+@@ -142,5 +142,5 @@ static inline long regs_return_value(struct pt_regs *regs)
+   #define arch_has_single_step()  (1)
+   #define arch_has_block_step()   (1)
+ 
+-#endif /* !__ASSEMBLY__ */
++#endif /* !__ASSEMBLER__ */
+ #endif /* _ASM_IA64_PTRACE_H */
+diff --git a/arch/ia64/include/asm/sal.h b/arch/ia64/include/asm/sal.h
+index 22749a201e92..a20a76289b96 100644
+--- a/arch/ia64/include/asm/sal.h
++++ b/arch/ia64/include/asm/sal.h
+@@ -34,7 +34,7 @@
+ #define IA64_SAL_PLATFORM_FEATURE_IPI_REDIR_HINT (1<<IA64_SAL_PLATFORM_FEATURE_IPI_REDIR_HINT_BIT)
+ #define IA64_SAL_PLATFORM_FEATURE_ITC_DRIFT	  (1<<IA64_SAL_PLATFORM_FEATURE_ITC_DRIFT_BIT)
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ #include <linux/bcd.h>
+ #include <linux/spinlock.h>
+@@ -914,6 +914,6 @@ struct palo_table {
+ #define NPTCG_FROM_PALO			1
+ #define NPTCG_FROM_KERNEL_PARAMETER	2
+ 
+-#endif /* __ASSEMBLY__ */
++#endif /* __ASSEMBLER__ */
+ 
+ #endif /* _ASM_IA64_SAL_H */
+diff --git a/arch/ia64/include/asm/signal.h b/arch/ia64/include/asm/signal.h
+index 80f067f9b3ce..6a11315e8012 100644
+--- a/arch/ia64/include/asm/signal.h
++++ b/arch/ia64/include/asm/signal.h
+@@ -16,7 +16,7 @@
+ #define _NSIG_BPW	64
+ #define _NSIG_WORDS	(_NSIG / _NSIG_BPW)
+ 
+-# ifndef __ASSEMBLY__
++# ifndef __ASSEMBLER__
+ 
+ /* Most things should be clean enough to redefine this at will, if care
+    is taken to make libc match.  */
+@@ -29,5 +29,5 @@ typedef struct {
+ 
+ #  include <asm/sigcontext.h>
+ 
+-# endif /* !__ASSEMBLY__ */
++# endif /* !__ASSEMBLER__ */
+ #endif /* _ASM_IA64_SIGNAL_H */
+diff --git a/arch/ia64/include/asm/thread_info.h b/arch/ia64/include/asm/thread_info.h
+index 9af38417ed5e..884e15309915 100644
+--- a/arch/ia64/include/asm/thread_info.h
++++ b/arch/ia64/include/asm/thread_info.h
+@@ -14,7 +14,7 @@
+ 
+ #define THREAD_SIZE			KERNEL_STACK_SIZE
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ /*
+  * On IA-64, we want to keep the task structure and kernel stack together, so they can be
+diff --git a/arch/ia64/include/asm/types.h b/arch/ia64/include/asm/types.h
+index 5ddc7703de99..edaf2783d5b2 100644
+--- a/arch/ia64/include/asm/types.h
++++ b/arch/ia64/include/asm/types.h
+@@ -17,7 +17,7 @@
+ #include <asm-generic/int-ll64.h>
+ #include <uapi/asm/types.h>
+ 
+-#ifdef __ASSEMBLY__
++#ifdef __ASSEMBLER__
+ #else
+ /*
+  * These aren't exported outside the kernel to avoid name space clashes
+@@ -28,5 +28,5 @@ struct fnptr {
+ 	unsigned long gp;
+ };
+ 
+-#endif /* !__ASSEMBLY__ */
++#endif /* !__ASSEMBLER__ */
+ #endif /* _ASM_IA64_TYPES_H */
+diff --git a/arch/ia64/include/asm/unistd.h b/arch/ia64/include/asm/unistd.h
+index 9ba6110b10b9..e80c2c7f5842 100644
+--- a/arch/ia64/include/asm/unistd.h
++++ b/arch/ia64/include/asm/unistd.h
+@@ -15,7 +15,7 @@
+ #define __ARCH_WANT_NEW_STAT
+ #define __ARCH_WANT_SYS_UTIME
+ 
+-#if !defined(__ASSEMBLY__) && !defined(ASSEMBLER)
++#if !defined(__ASSEMBLER__)
+ 
+ #include <linux/types.h>
+ #include <linux/linkage.h>
+@@ -34,5 +34,5 @@ asmlinkage unsigned long sys_mmap2(
+ struct pt_regs;
+ asmlinkage long sys_ia64_pipe(void);
+ 
+-#endif /* !__ASSEMBLY__ */
++#endif /* !__ASSEMBLER__ */
+ #endif /* _ASM_IA64_UNISTD_H */
+diff --git a/arch/ia64/include/asm/vdso/processor.h b/arch/ia64/include/asm/vdso/processor.h
+index 30737c891cf1..b34a373bc63f 100644
+--- a/arch/ia64/include/asm/vdso/processor.h
++++ b/arch/ia64/include/asm/vdso/processor.h
+@@ -2,12 +2,12 @@
+ #ifndef __ASM_VDSO_PROCESSOR_H
+ #define __ASM_VDSO_PROCESSOR_H
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ #include <asm/intrinsics.h>
+ 
+ #define cpu_relax()	ia64_hint(ia64_hint_pause)
+ 
+-#endif /* __ASSEMBLY__ */
++#endif /* __ASSEMBLER__ */
+ 
+ #endif /* __ASM_VDSO_PROCESSOR_H */
+diff --git a/arch/ia64/include/asm/vdso/vsyscall.h b/arch/ia64/include/asm/vdso/vsyscall.h
+index 1140b54b4bc8..558eb9dfda52 100644
+--- a/arch/ia64/include/asm/vdso/vsyscall.h
++++ b/arch/ia64/include/asm/vdso/vsyscall.h
+@@ -2,13 +2,13 @@
+ #ifndef __ASM_VDSO_VSYSCALL_H
+ #define __ASM_VDSO_VSYSCALL_H
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ #include <vdso/datapage.h>
+ 
+ /* The asm-generic header needs to be included after the definitions above */
+ #include <asm-generic/vdso/vsyscall.h>
+ 
+-#endif /* !__ASSEMBLY__ */
++#endif /* !__ASSEMBLER__ */
+ 
+ #endif /* __ASM_VDSO_VSYSCALL_H */
+diff --git a/arch/ia64/include/uapi/asm/cmpxchg.h b/arch/ia64/include/uapi/asm/cmpxchg.h
+index a59b5de6eec6..865f044ad38c 100644
+--- a/arch/ia64/include/uapi/asm/cmpxchg.h
++++ b/arch/ia64/include/uapi/asm/cmpxchg.h
+@@ -10,7 +10,7 @@
+  *	David Mosberger-Tang <davidm@hpl.hp.com>
+  */
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ #include <linux/types.h>
+ /* include compiler specific intrinsics */
+@@ -133,6 +133,6 @@ extern long ia64_cmpxchg_called_with_bad_pointer(void);
+ #define cmpxchg64_local		cmpxchg64
+ #endif
+ 
+-#endif /* !__ASSEMBLY__ */
++#endif /* !__ASSEMBLER__ */
+ 
+ #endif /* _UAPI_ASM_IA64_CMPXCHG_H */
+diff --git a/arch/ia64/include/uapi/asm/fpu.h b/arch/ia64/include/uapi/asm/fpu.h
+index 0df392982ce8..fd7668d4a910 100644
+--- a/arch/ia64/include/uapi/asm/fpu.h
++++ b/arch/ia64/include/uapi/asm/fpu.h
+@@ -53,7 +53,7 @@
+ 			 | FPSR_S2 (FPSF_DEFAULT | FPSF_TD)		\
+ 			 | FPSR_S3 (FPSF_DEFAULT | FPSF_TD))
+ 
+-# ifndef __ASSEMBLY__
++# ifndef __ASSEMBLER__
+ 
+ struct ia64_fpreg {
+ 	union {
+@@ -62,6 +62,6 @@ struct ia64_fpreg {
+ 	} u;
+ };
+ 
+-# endif /* __ASSEMBLY__ */
++# endif /* __ASSEMBLER__ */
+ 
+ #endif /* _ASM_IA64_FPU_H */
+diff --git a/arch/ia64/include/uapi/asm/intrinsics.h b/arch/ia64/include/uapi/asm/intrinsics.h
+index 63f27c4ec739..8ddb2abb531e 100644
+--- a/arch/ia64/include/uapi/asm/intrinsics.h
++++ b/arch/ia64/include/uapi/asm/intrinsics.h
+@@ -9,7 +9,7 @@
+ #define _UAPI_ASM_IA64_INTRINSICS_H
+ 
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ #include <linux/types.h>
+ /* include compiler specific intrinsics */
+diff --git a/arch/ia64/include/uapi/asm/ptrace.h b/arch/ia64/include/uapi/asm/ptrace.h
+index f52655b44414..da90a48694a7 100644
+--- a/arch/ia64/include/uapi/asm/ptrace.h
++++ b/arch/ia64/include/uapi/asm/ptrace.h
+@@ -59,7 +59,7 @@
+ #include <asm/fpu.h>
+ 
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ /*
+  * This struct defines the way the registers are saved on system
+@@ -219,7 +219,7 @@ struct pt_all_user_regs {
+ 	struct ia64_fpreg fr[128];
+ };
+ 
+-#endif /* !__ASSEMBLY__ */
++#endif /* !__ASSEMBLER__ */
+ 
+ /* indices to application-registers array in pt_all_user_regs */
+ #define PT_AUR_RSC	16
+diff --git a/arch/ia64/include/uapi/asm/sigcontext.h b/arch/ia64/include/uapi/asm/sigcontext.h
+index 1bb6f0f2bd73..bc254d0e1f67 100644
+--- a/arch/ia64/include/uapi/asm/sigcontext.h
++++ b/arch/ia64/include/uapi/asm/sigcontext.h
+@@ -17,7 +17,7 @@
+ #define IA64_SC_FLAG_IN_SYSCALL		(1 << IA64_SC_FLAG_IN_SYSCALL_BIT)
+ #define IA64_SC_FLAG_FPH_VALID		(1 << IA64_SC_FLAG_FPH_VALID_BIT)
+ 
+-# ifndef __ASSEMBLY__
++# ifndef __ASSEMBLER__
+ 
+ /*
+  * Note on handling of register backing store: sc_ar_bsp contains the address that would
+@@ -67,5 +67,5 @@ struct sigcontext {
+ 	sigset_t		sc_mask;	/* signal mask to restore after handler returns */
+ };
+ 
+-# endif /* __ASSEMBLY__ */
++# endif /* __ASSEMBLER__ */
+ #endif /* _ASM_IA64_SIGCONTEXT_H */
+diff --git a/arch/ia64/include/uapi/asm/signal.h b/arch/ia64/include/uapi/asm/signal.h
+index 63d574e802a2..946f2a09cb28 100644
+--- a/arch/ia64/include/uapi/asm/signal.h
++++ b/arch/ia64/include/uapi/asm/signal.h
+@@ -80,7 +80,7 @@
+ 
+ #include <asm-generic/signal-defs.h>
+ 
+-# ifndef __ASSEMBLY__
++# ifndef __ASSEMBLER__
+ 
+ #  include <linux/types.h>
+ 
+@@ -94,5 +94,5 @@ typedef struct sigaltstack {
+ } stack_t;
+ 
+ 
+-# endif /* !__ASSEMBLY__ */
++# endif /* !__ASSEMBLER__ */
+ #endif /* _UAPI_ASM_IA64_SIGNAL_H */
+diff --git a/arch/ia64/include/uapi/asm/types.h b/arch/ia64/include/uapi/asm/types.h
+index 2000de474be6..399d38e9d2fc 100644
+--- a/arch/ia64/include/uapi/asm/types.h
++++ b/arch/ia64/include/uapi/asm/types.h
+@@ -19,7 +19,7 @@
+ #include <asm-generic/int-l64.h>
+ #endif
+ 
+-#ifdef __ASSEMBLY__
++#ifdef __ASSEMBLER__
+ # define __IA64_UL(x)		(x)
+ # define __IA64_UL_CONST(x)	x
+ 
+@@ -27,6 +27,6 @@
+ # define __IA64_UL(x)		((unsigned long)(x))
+ # define __IA64_UL_CONST(x)	x##UL
+ 
+-#endif /* !__ASSEMBLY__ */
++#endif /* !__ASSEMBLER__ */
+ 
+ #endif /* _UAPI_ASM_IA64_TYPES_H */
+diff --git a/arch/ia64/kernel/entry.h b/arch/ia64/kernel/entry.h
+index 6463dc316263..62725255e4b9 100644
+--- a/arch/ia64/kernel/entry.h
++++ b/arch/ia64/kernel/entry.h
+@@ -10,7 +10,7 @@
+ #define PRED_SYSCALL		4 /* inside a system call? */
+ #define PRED_NON_SYSCALL	5 /* complement of PRED_SYSCALL */
+ 
+-#ifdef __ASSEMBLY__
++#ifdef __ASSEMBLER__
+ # define PASTE2(x,y)	x##y
+ # define PASTE(x,y)	PASTE2(x,y)
+ 
+diff --git a/tools/arch/ia64/include/uapi/asm/types.h b/tools/arch/ia64/include/uapi/asm/types.h
+index ca02b3737ff5..587333467eb8 100644
+--- a/tools/arch/ia64/include/uapi/asm/types.h
++++ b/tools/arch/ia64/include/uapi/asm/types.h
+@@ -13,7 +13,7 @@
+  */
+ #include <asm-generic/int-ll64.h>
+ 
+-#ifdef __ASSEMBLY__
++#ifdef __ASSEMBLER__
+ # define __IA64_UL(x)		(x)
+ # define __IA64_UL_CONST(x)	x
+ #else
+-- 
+2.34.1
+

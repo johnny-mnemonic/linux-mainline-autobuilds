@@ -1,7 +1,7 @@
-From f4b85e900a0a514f5709f023be4366f12a3ebcc5 Mon Sep 17 00:00:00 2001
+From d428a9c9a3c3abaedd92a19fb036a23ee6240315 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 10 Feb 2025 16:12:32 +0100
-Subject: [PATCH 062/136] Revert "scripts: clean up IA-64 code"
+Subject: [PATCH 062/203] Revert "scripts: clean up IA-64 code"
 
 This reverts commit 0df8e97085946dd79c06720678a845778b6d6bf8.
 ---
@@ -58,7 +58,7 @@ index 7274dfc65af6..a588c48d48c4 100644
  arch/m68k/68000/head.o
  arch/m68k/coldfire/head.o
 diff --git a/scripts/kconfig/mconf.c b/scripts/kconfig/mconf.c
-index b8b7bba84a65..689f41b67912 100644
+index ebfc5bd09c1c..c66923edabb0 100644
 --- a/scripts/kconfig/mconf.c
 +++ b/scripts/kconfig/mconf.c
 @@ -251,7 +251,7 @@ search_help[] =
@@ -71,7 +71,7 @@ index b8b7bba84a65..689f41b67912 100644
  	"  Selected by: BAR [=n]\n"
  	"-----------------------------------------------------------------\n"
 diff --git a/scripts/kconfig/nconf.c b/scripts/kconfig/nconf.c
-index 521700ed7152..641e9a54ab3a 100644
+index 4c9c4ee7c3a7..548c16125577 100644
 --- a/scripts/kconfig/nconf.c
 +++ b/scripts/kconfig/nconf.c
 @@ -220,7 +220,7 @@ search_help[] =
@@ -84,10 +84,10 @@ index 521700ed7152..641e9a54ab3a 100644
  "  -> Bus options (PCI, PCMCIA, EISA, ISA)\n"
  "    -> PCI support (PCI [ = y])\n"
 diff --git a/scripts/package/kernel.spec b/scripts/package/kernel.spec
-index c732415662ef..9737e40cd4e9 100644
+index 8f0933cbbe45..4677782e0363 100644
 --- a/scripts/package/kernel.spec
 +++ b/scripts/package/kernel.spec
-@@ -99,6 +99,10 @@ patch -p1 < %{SOURCE2}
+@@ -110,6 +110,10 @@ patch -p1 < %{SOURCE2}
  
  %install
  mkdir -p %{buildroot}/lib/modules/%{KERNELRELEASE}
@@ -98,7 +98,7 @@ index c732415662ef..9737e40cd4e9 100644
  cp $(%{make} %{makeflags} -s image_name) %{buildroot}/lib/modules/%{KERNELRELEASE}/vmlinuz
  # DEPMOD=true makes depmod no-op. We do not package depmod-generated files.
  %{make} %{makeflags} INSTALL_MOD_PATH=%{buildroot} %{?install_mod_strip:INSTALL_MOD_STRIP=1} DEPMOD=true modules_install
-@@ -174,9 +178,14 @@ rm -f debugfiles.list debuglinks.list debugsourcefiles.list debugsources.list \
+@@ -185,9 +189,14 @@ rm -f debugfiles.list debuglinks.list debugsourcefiles.list debugsources.list \
  if [ -x /usr/bin/kernel-install ]; then
  	/usr/bin/kernel-install add %{KERNELRELEASE} /lib/modules/%{KERNELRELEASE}/vmlinuz
  fi
@@ -116,7 +116,7 @@ index c732415662ef..9737e40cd4e9 100644
  done
  if [ -d "/lib/modules/%{KERNELRELEASE}/dtb" ] && \
 diff --git a/scripts/package/mkdebian b/scripts/package/mkdebian
-index d4b007b38a47..dfab328418dc 100755
+index 44ca9991fd6f..fae0598bad0a 100755
 --- a/scripts/package/mkdebian
 +++ b/scripts/package/mkdebian
 @@ -26,7 +26,7 @@ set_debarch() {
@@ -159,10 +159,10 @@ index 861b56dda64e..369729924294 100755
      # In the objdump output there are giblets like:
      # 0000000000000000 <igmp_net_exit-0x18>:
 diff --git a/scripts/xz_wrap.sh b/scripts/xz_wrap.sh
-index f19369687030..242a41de672c 100755
+index 5af0d9045cbc..79e851d1c975 100755
 --- a/scripts/xz_wrap.sh
 +++ b/scripts/xz_wrap.sh
-@@ -13,6 +13,7 @@
+@@ -14,6 +14,7 @@
  #   arm          2/4    ARM and ARM-Thumb2
  #   arm64         4
  #   csky          2
@@ -170,7 +170,7 @@ index f19369687030..242a41de672c 100755
  #   loongarch     4
  #   mips         2/4    MicroMIPS is 2-byte aligned
  #   parisc        4
-@@ -71,6 +72,10 @@ case $SRCARCH in
+@@ -76,6 +77,10 @@ case $SRCARCH in
  		ALIGN=2
  		;;
  
@@ -181,7 +181,7 @@ index f19369687030..242a41de672c 100755
  	loongarch)
  		ALIGN=4
  		;;
-@@ -145,6 +150,7 @@ case $ALIGN in
+@@ -150,6 +155,7 @@ case $ALIGN in
  	1)  LZMA2OPTS= ;;
  	2)  LZMA2OPTS=lp=1 ;;
  	4)  LZMA2OPTS=lp=2,lc=2 ;;
@@ -190,5 +190,5 @@ index f19369687030..242a41de672c 100755
  esac
  
 -- 
-2.25.1
+2.34.1
 

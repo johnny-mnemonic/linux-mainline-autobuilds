@@ -1,45 +1,50 @@
-From 1b8e668637d8f88d55f77c59f4ec2df9c3373338 Mon Sep 17 00:00:00 2001
+From ef8b938820a828b9b2fa9b41d9600cd504f616b9 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 19 Jan 2024 20:18:07 +0100
-Subject: [PATCH 021/136] Revert "tty: deprecate tty_write_message()"
+Subject: [PATCH 021/203] Revert "tty: deprecate tty_write_message()"
 
 This reverts commit 4c74253b831e5a8eb87d4d8d4a0eae40c331e682.
 
 tty_write_message() is used for unaligned access messages on ia64.
 Revert its conditional removal until a proper replacement is found.
 ---
- drivers/tty/tty_io.c | 4 ----
- 1 file changed, 4 deletions(-)
+ drivers/tty/tty_io.c | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
 diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 6b283fd03ff8..edc776076e63 100644
+index 913484fcf8f5..1dbdef208399 100644
 --- a/drivers/tty/tty_io.c
 +++ b/drivers/tty/tty_io.c
-@@ -1032,7 +1032,6 @@ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
+@@ -1034,6 +1034,29 @@ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
  	return ret;
  }
  
--#ifdef CONFIG_PRINT_QUOTA_WARNING
- /**
-  * tty_write_message - write a message to a certain tty, not just the console.
-  * @tty: the destination tty_struct
-@@ -1043,8 +1042,6 @@ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
-  * needed.
-  *
-  * We must still hold the BTM and test the CLOSING flag for the moment.
-- *
-- * This function is DEPRECATED, do not use in new code.
-  */
- void tty_write_message(struct tty_struct *tty, char *msg)
- {
-@@ -1057,7 +1054,6 @@ void tty_write_message(struct tty_struct *tty, char *msg)
- 		tty_write_unlock(tty);
- 	}
- }
--#endif
- 
++/**
++ * tty_write_message - write a message to a certain tty, not just the console.
++ * @tty: the destination tty_struct
++ * @msg: the message to write
++ *
++ * This is used for messages that need to be redirected to a specific tty. We
++ * don't put it into the syslog queue right now maybe in the future if really
++ * needed.
++ *
++ * We must still hold the BTM and test the CLOSING flag for the moment.
++ */
++void tty_write_message(struct tty_struct *tty, char *msg)
++{
++	if (tty) {
++		mutex_lock(&tty->atomic_write_lock);
++		tty_lock(tty);
++		if (tty->ops->write && tty->count > 0)
++			tty->ops->write(tty, msg, strlen(msg));
++		tty_unlock(tty);
++		tty_write_unlock(tty);
++	}
++}
++
  static ssize_t file_tty_write(struct file *file, struct kiocb *iocb, struct iov_iter *from)
  {
+ 	struct tty_struct *tty = file_tty(file);
 -- 
-2.25.1
+2.34.1
 

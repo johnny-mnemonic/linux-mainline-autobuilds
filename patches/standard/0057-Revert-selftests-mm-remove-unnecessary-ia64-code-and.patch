@@ -1,7 +1,7 @@
-From d76c917f263cd2e67ca09040c2387b9d74fa09e6 Mon Sep 17 00:00:00 2001
+From 341508e4bb942dbbc6e5d1ca5821f14bb3f065dc Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 10 Feb 2025 10:37:07 +0100
-Subject: [PATCH 057/136] Revert "selftests/mm: remove unnecessary ia64 code
+Subject: [PATCH 057/203] Revert "selftests/mm: remove unnecessary ia64 code
  and comment"
 
 Not exactly a revert of 2f4db2861013fcfb4be11d0dc176271ae566241c
@@ -14,18 +14,17 @@ anymore due to post-v7.1 commits:
 
 This reverts commit 2f4db2861013fcfb4be11d0dc176271ae566241c.
 ---
- tools/testing/selftests/mm/Makefile          |  2 +-
- tools/testing/selftests/mm/hugetlb-mmap.c    | 20 ++++++++++++++++++--
- tools/testing/selftests/mm/hugetlb-shm.c     | 18 +++++++++++++++++-
- tools/testing/selftests/mm/hugetlb-vmemmap.c | 18 ++++++++++++++++--
- tools/testing/selftests/mm/run_vmtests.sh    |  2 +-
- 5 files changed, 53 insertions(+), 7 deletions(-)
+ tools/testing/selftests/mm/Makefile       |  2 +-
+ tools/testing/selftests/mm/hugetlb-mmap.c | 20 ++++++++++++++++++--
+ tools/testing/selftests/mm/hugetlb-shm.c  | 18 +++++++++++++++++-
+ tools/testing/selftests/mm/run_vmtests.sh |  2 +-
+ 4 files changed, 37 insertions(+), 5 deletions(-)
 
 diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
-index e6df968f0971..5b6ea1674c89 100644
+index 675ec57d47de..4e39b58c0b2e 100644
 --- a/tools/testing/selftests/mm/Makefile
 +++ b/tools/testing/selftests/mm/Makefile
-@@ -139,7 +139,7 @@ else ifeq ($(ARCH),powerpc)
+@@ -140,7 +140,7 @@ else ifeq ($(ARCH),powerpc)
  TEST_GEN_FILES += protection_keys
  endif
  
@@ -35,7 +34,7 @@ index e6df968f0971..5b6ea1674c89 100644
  TEST_GEN_FILES += write_to_hugetlbfs
  endif
 diff --git a/tools/testing/selftests/mm/hugetlb-mmap.c b/tools/testing/selftests/mm/hugetlb-mmap.c
-index 0f2aad1b7dbd..47e96ee868b0 100644
+index 8853271fc825..c63f80634b6b 100644
 --- a/tools/testing/selftests/mm/hugetlb-mmap.c
 +++ b/tools/testing/selftests/mm/hugetlb-mmap.c
 @@ -8,6 +8,13 @@
@@ -52,7 +51,7 @@ index 0f2aad1b7dbd..47e96ee868b0 100644
   */
  #define _GNU_SOURCE
  #include <stdlib.h>
-@@ -23,6 +30,15 @@
+@@ -22,6 +29,15 @@
  #define LENGTH (256UL*1024*1024)
  #define PROTECTION (PROT_READ | PROT_WRITE)
  
@@ -68,7 +67,7 @@ index 0f2aad1b7dbd..47e96ee868b0 100644
  static void check_bytes(char *addr)
  {
  	ksft_print_msg("First hex is %x\n", *((unsigned int *)addr));
-@@ -56,7 +72,7 @@ static void test_mmap(size_t length, int mmap_flags, int fd,
+@@ -55,7 +71,7 @@ static void test_mmap(size_t length, int mmap_flags, int fd,
  	bool passed = true;
  	void *addr;
  
@@ -77,7 +76,7 @@ index 0f2aad1b7dbd..47e96ee868b0 100644
  	if (addr == MAP_FAILED)
  		ksft_exit_fail_perror("mmap");
  
-@@ -76,7 +92,7 @@ static void test_mmap(size_t length, int mmap_flags, int fd,
+@@ -75,7 +91,7 @@ static void test_mmap(size_t length, int mmap_flags, int fd,
  static void test_anon_mmap(size_t length, int shift)
  {
  	const char *test_name = "hugetlb anonymous mmap";
@@ -87,7 +86,7 @@ index 0f2aad1b7dbd..47e96ee868b0 100644
  	if (shift)
  		mmap_flags |= (shift & MAP_HUGE_MASK) << MAP_HUGE_SHIFT;
 diff --git a/tools/testing/selftests/mm/hugetlb-shm.c b/tools/testing/selftests/mm/hugetlb-shm.c
-index 3ff7f062b7eb..de935c830c9a 100644
+index f4514da49e1d..c906fe517d6b 100644
 --- a/tools/testing/selftests/mm/hugetlb-shm.c
 +++ b/tools/testing/selftests/mm/hugetlb-shm.c
 @@ -8,6 +8,13 @@
@@ -104,7 +103,7 @@ index 3ff7f062b7eb..de935c830c9a 100644
   * Note: The default shared memory limit is quite low on many kernels,
   * you may need to increase it via:
   *
-@@ -50,6 +57,15 @@ static void prepare(void)
+@@ -49,6 +56,15 @@ static void prepare(void)
  	shm_limits_prepare(length);
  }
  
@@ -120,7 +119,7 @@ index 3ff7f062b7eb..de935c830c9a 100644
  int main(void)
  {
  	int shmid;
-@@ -67,7 +83,7 @@ int main(void)
+@@ -66,7 +82,7 @@ int main(void)
  
  	ksft_print_msg("shmid: 0x%x\n", shmid);
  
@@ -129,47 +128,11 @@ index 3ff7f062b7eb..de935c830c9a 100644
  	if (shmaddr == (char *)-1) {
  		ksft_perror("Shared memory attach failure");
  		shmctl(shmid, IPC_RMID, NULL);
-diff --git a/tools/testing/selftests/mm/hugetlb-vmemmap.c b/tools/testing/selftests/mm/hugetlb-vmemmap.c
-index 507df78a158d..1a28a4f15510 100644
---- a/tools/testing/selftests/mm/hugetlb-vmemmap.c
-+++ b/tools/testing/selftests/mm/hugetlb-vmemmap.c
-@@ -23,6 +23,20 @@
- #define PM_PFRAME_BITS		55
- #define PM_PFRAME_MASK		~((1UL << PM_PFRAME_BITS) - 1)
- 
-+/*
-+ * For ia64 architecture, Linux kernel reserves Region number 4 for hugepages.
-+ * That means the addresses starting with 0x800000... will need to be
-+ * specified.  Specifying a fixed address is not required on ppc64, i386
-+ * or x86_64.
-+ */
-+#ifdef __ia64__
-+#define MAP_ADDR		(void *)(0x8000000000000000UL)
-+#define MAP_FLAGS		(MAP_PRIVATE | MAP_ANONYMOUS | MAP_HUGETLB | MAP_FIXED)
-+#else
-+#define MAP_ADDR		NULL
-+#define MAP_FLAGS		(MAP_PRIVATE | MAP_ANONYMOUS | MAP_HUGETLB)
-+#endif
-+
- static size_t pagesize;
- static size_t maplength;
- 
-@@ -105,8 +119,8 @@ int main(int argc, char **argv)
- 	if (!maplength)
- 		ksft_exit_skip("Unable to determine huge page size\n");
- 
--	addr = mmap(NULL, maplength, PROT_READ | PROT_WRITE,
--			MAP_PRIVATE | MAP_ANONYMOUS | MAP_HUGETLB, -1, 0);
-+	addr = mmap(MAP_ADDR, maplength, PROT_READ | PROT_WRITE,
-+			MAP_FLAGS, -1, 0);
- 	if (addr == MAP_FAILED)
- 		ksft_exit_fail_perror("mmap");
- 
 diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
-index 8c296dedf047..4f261712f1ee 100755
+index 973cb715b326..c1bbe8fafba3 100755
 --- a/tools/testing/selftests/mm/run_vmtests.sh
 +++ b/tools/testing/selftests/mm/run_vmtests.sh
-@@ -155,7 +155,7 @@ run_gup_matrix() {
+@@ -151,7 +151,7 @@ test_selected() {
  }
  
  # filter 64bit architectures
@@ -179,5 +142,5 @@ index 8c296dedf047..4f261712f1ee 100755
  	ARCH=$(uname -m 2>/dev/null | sed -e 's/aarch64.*/arm64/')
  fi
 -- 
-2.25.1
+2.34.1
 

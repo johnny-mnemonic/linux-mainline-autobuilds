@@ -1,0 +1,66 @@
+From 5764dcb158cd58dced7c49e85e2693473a80e6a4 Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Fri, 20 Nov 2026 22:57:11 +0100
+Subject: [PATCH 188/203] perf ia64: Fix a libunwind crash on functions with an
+ EH handler
+
+perf record --call-graph dwarf -a crashes in libunwind's
+create_state_record_for() once samples land in C++ code.
+
+find_proc_info() passes gp = 0 to unw_search_ia64_unwind_table(). For a
+function whose unwind info has the EH or UH handler flag, libunwind
+reads the personality routine pointer at gp + offset. That read fails,
+and libunwind (1.8.3) returns 0 before setting pi->format, pi->gp and
+pi->lsda. In a new cursor pi->format is 0, UNW_INFO_FORMAT_DYNAMIC. The
+parser then takes the malloc'd descriptor bytes for a unw_dyn_info_t
+and follows garbage pointers.
+
+On success, set pi->format and pi->gp from the table info. perf needs
+neither the handler nor the LSDA. On failure, clear pi->unwind_info.
+When a descriptor read fails, libunwind frees the buffer but leaves the
+pointer set.
+
+Fixes: 29a2ac1c311e ("perf ia64: Add a libunwind-ia64 unwinder")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ .../perf/util/libunwind-arch/libunwind-ia64.c | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/tools/perf/util/libunwind-arch/libunwind-ia64.c b/tools/perf/util/libunwind-arch/libunwind-ia64.c
+index 1667d0d670bc..c7bedcbc5e73 100644
+--- a/tools/perf/util/libunwind-arch/libunwind-ia64.c
++++ b/tools/perf/util/libunwind-arch/libunwind-ia64.c
+@@ -301,6 +301,29 @@ static int find_proc_info(unw_addr_space_t as, unw_word_t ip, unw_proc_info_t *p
+ 	di.u.rti.table_len = info.table_len;
+ 
+ 	ret = unw_search_ia64_unwind_table(as, ip, &di, pi, need_unwind_info, arg);
++
++	/*
++	 * libunwind sets pi->format last, after reading the personality
++	 * routine of a function with an EH or UH handler from gp + offset.
++	 * gp is 0 here, so that read fails, and libunwind (at least 1.8.3)
++	 * then returns 0 with pi->format left alone.  In a new cursor that is
++	 * 0, UNW_INFO_FORMAT_DYNAMIC, and the parser takes the malloc'd
++	 * descriptor bytes for a unw_dyn_info_t and follows garbage pointers.
++	 * Set the format and gp here; perf needs neither the handler nor the
++	 * LSDA.
++	 */
++	if (!ret) {
++		pi->format = di.format;
++		pi->gp = di.gp;
++	} else {
++		/*
++		 * On a failed descriptor read libunwind frees pi->unwind_info
++		 * but leaves the pointer set.  Drop it, so nothing can use or
++		 * free it again.  (On a failed handler read the buffer is
++		 * still live and leaks; that needs a broken DSO.)
++		 */
++		pi->unwind_info = 0;
++	}
+ out:
+ 	map__put(map);
+ 	return ret;
+-- 
+2.34.1
+

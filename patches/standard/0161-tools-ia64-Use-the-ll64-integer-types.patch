@@ -1,0 +1,62 @@
+From 3ac5fda43af2773160ece2bbbd622b18ebbb3dec Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Sat, 31 Oct 2026 11:23:07 +0100
+Subject: [PATCH 161/203] tools: ia64: Use the ll64 integer types
+
+perf and the other tools assume that __u64 is "unsigned long long" on
+every architecture; for LP64 builds perf's PRI_lu64 is deliberately
+"lu" with an extra "l", and a number of sources print __u64 with "%llu".
+
+ia64's uapi <asm/types.h> unconditionally selects the l64 types for
+userspace (__u64 == unsigned long) and, unlike powerpc, has no
+__SANE_USERSPACE_TYPES__ switch, so perf cannot be built natively on
+ia64 with -Werror=format:
+
+  tests/mmap-basic.c:352:40: error: format '%llu' expects argument of
+  type 'long long unsigned int', but argument 5 has type '__u64' {aka
+  'long unsigned int'}
+
+Add a tools-private asm/types.h for ia64 that selects the ll64 types.
+tools/arch/ia64/include/uapi is ahead of the system headers in the
+include path, so this overrides the installed one for the tools only.
+
+Assisted-by: Claude:claude-sonnet-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ tools/arch/ia64/include/uapi/asm/types.h | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 tools/arch/ia64/include/uapi/asm/types.h
+
+diff --git a/tools/arch/ia64/include/uapi/asm/types.h b/tools/arch/ia64/include/uapi/asm/types.h
+new file mode 100644
+index 000000000000..ca02b3737ff5
+--- /dev/null
++++ b/tools/arch/ia64/include/uapi/asm/types.h
+@@ -0,0 +1,24 @@
++/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
++#ifndef _TOOLS_UAPI_ASM_IA64_TYPES_H
++#define _TOOLS_UAPI_ASM_IA64_TYPES_H
++
++/*
++ * The kernel's <asm/types.h> gives LP64 ia64 the l64 integer types
++ * (__u64 == unsigned long).  The tools assume the ll64 ones on every
++ * architecture (see PRI_lu64 in perf's util/event.h), and -Werror=format
++ * rejects "%llu" with an __u64 argument otherwise.  powerpc64 is handled
++ * with __SANE_USERSPACE_TYPES__; ia64's header has no such switch, so
++ * provide the ll64 types here, ahead of the system header in the include
++ * path.
++ */
++#include <asm-generic/int-ll64.h>
++
++#ifdef __ASSEMBLY__
++# define __IA64_UL(x)		(x)
++# define __IA64_UL_CONST(x)	x
++#else
++# define __IA64_UL(x)		((unsigned long)(x))
++# define __IA64_UL_CONST(x)	x##UL
++#endif
++
++#endif /* _TOOLS_UAPI_ASM_IA64_TYPES_H */
+-- 
+2.34.1
+

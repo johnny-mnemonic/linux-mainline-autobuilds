@@ -1,7 +1,7 @@
-From c5731b85d5bba2867f7424a97c5773c480fe6adf Mon Sep 17 00:00:00 2001
+From ff49b5b38f7b858b33792bb54c58ee137d0e2387 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sat, 20 Dec 2025 21:59:33 +0100
-Subject: [PATCH 096/136] ia64/sba_iommu: Convert to DMA map phys interface
+Subject: [PATCH 096/203] ia64/sba_iommu: Convert to DMA map phys interface
 
 Commit 131971f67e25 ("dma-mapping: remove unused map_page callback")
 removes .map_phys/.unmap_phys DMA interface.
@@ -193,5 +193,5 @@ index 831ff608155a..36049f9a0a0e 100644
  	.unmap_sg		= sba_unmap_sg_attrs,
  	.dma_supported		= sba_dma_supported,
 -- 
-2.25.1
+2.34.1
 

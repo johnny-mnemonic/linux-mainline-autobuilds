@@ -1,7 +1,7 @@
-From d8968026eb4797670cd33c38ad717d6669c74e50 Mon Sep 17 00:00:00 2001
+From fd761e8ac657943a7439ea62e8f52a145c2320e3 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 13 Feb 2026 13:55:34 +0100
-Subject: [PATCH 097/136] ia64: introduce arch_zone_limits_init()
+Subject: [PATCH 097/203] ia64: introduce arch_zone_limits_init()
 
 Move calculations of zone limits to a dedicated arch_zone_limits_init()
 function.
@@ -97,5 +97,5 @@ index 9860b250c845..b8683f5d8034 100644
  
  	zero_page_memmap_ptr = virt_to_page(ia64_imva(empty_zero_page));
 -- 
-2.25.1
+2.34.1
 

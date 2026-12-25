@@ -1,7 +1,7 @@
-From bbea280b482dbf4686b333ce453014351c070163 Mon Sep 17 00:00:00 2001
+From 8c2059782eab3f83fccda1653fe63c7b1117ace5 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 27 Mar 2026 19:42:31 +0100
-Subject: [PATCH 117/136] tools include: Fix barrier.h on ia64
+Subject: [PATCH 117/203] tools include: Fix barrier.h on ia64
 
 tools/arch/ia64/include/asm/barrier.h defines barrier() as ia64_mb().
 
@@ -41,5 +41,5 @@ index 000000000000..755472007762
 +
 +#endif /* _ASM_IA64_GCC_INTRIN_H */
 -- 
-2.25.1
+2.34.1
 

@@ -1,7 +1,7 @@
-From 611ac006799483c08ea8eaf97a51a847eee3a16b Mon Sep 17 00:00:00 2001
+From 9920979083f625739a9d08b92e7932a06229bbd6 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 15 Jun 2026 14:42:00 +0200
-Subject: [PATCH 127/136] ia64: replay "sched/coredump: introduce enum
+Subject: [PATCH 127/203] ia64: replay "sched/coredump: introduce enum
  task_dumpable"
 
 See 4f365e7a5d448dab7e0bb56ed32ff2bfddd134bd.
@@ -10,7 +10,7 @@ See 4f365e7a5d448dab7e0bb56ed32ff2bfddd134bd.
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/ia64/include/asm/processor.h b/arch/ia64/include/asm/processor.h
-index 47e3801b526a..6fd63573bfcd 100644
+index c6060fac241a..823084edd7b2 100644
 --- a/arch/ia64/include/asm/processor.h
 +++ b/arch/ia64/include/asm/processor.h
 @@ -304,7 +304,7 @@ struct thread_struct {
@@ -23,5 +23,5 @@ index 47e3801b526a..6fd63573bfcd 100644
  		 * Zap scratch regs to avoid leaking bits between processes with different	\
  		 * uid/privileges.								\
 -- 
-2.25.1
+2.34.1
 

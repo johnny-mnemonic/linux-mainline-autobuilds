@@ -1,7 +1,7 @@
-From d63e71dd2e36f365b557d237009f458d9928add1 Mon Sep 17 00:00:00 2001
+From b6857e2c4ea1d90f821390ec41618f72ff05dfae Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 20 Mar 2026 20:32:21 +0100
-Subject: [PATCH 115/136] ia64: Add listns() syscall
+Subject: [PATCH 115/203] ia64: Add listns() syscall
 
 listns() was added after ia64 was removed from the kernel.
 
@@ -21,5 +21,5 @@ index 75b3d45c4815..36c2d6cba49b 100644
  469	common	file_setattr			sys_file_setattr
 +470	common	listns				sys_listns
 -- 
-2.25.1
+2.34.1
 

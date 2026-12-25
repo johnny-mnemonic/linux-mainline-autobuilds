@@ -1,7 +1,7 @@
-From 36ec4257dec5a6530aa5128f934c3aa8a8451636 Mon Sep 17 00:00:00 2001
+From 448009d932bec62230e670575bbea14f1a291e94 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 27 Oct 2023 13:11:48 +0200
-Subject: [PATCH 003/136] Revert "Documentation: Drop IA64 from feature
+Subject: [PATCH 003/203] Revert "Documentation: Drop IA64 from feature
  descriptions"
 
 This reverts commit af1f459233d4edeef634f559539e7f4b64cb1d25.
@@ -62,7 +62,7 @@ index 937840080de7..0a1f5bb7eeb9 100644
      |        m68k: | TODO |
      |  microblaze: | TODO |
 diff --git a/Documentation/features/core/eBPF-JIT/arch-support.txt b/Documentation/features/core/eBPF-JIT/arch-support.txt
-index 83f77f55fc87..33a8e9950bb2 100644
+index dacb50aef055..6dfea41b5996 100644
 --- a/Documentation/features/core/eBPF-JIT/arch-support.txt
 +++ b/Documentation/features/core/eBPF-JIT/arch-support.txt
 @@ -12,6 +12,7 @@
@@ -71,7 +71,7 @@ index 83f77f55fc87..33a8e9950bb2 100644
      |     hexagon: | TODO |
 +    |        ia64: | TODO |
      |   loongarch: |  ok  |
-     |        m68k: | TODO |
+     |        m68k: |  ok  |
      |  microblaze: | TODO |
 diff --git a/Documentation/features/core/generic-idle-thread/arch-support.txt b/Documentation/features/core/generic-idle-thread/arch-support.txt
 index 425442e31fa2..fa5aacd3e838 100644
@@ -86,7 +86,7 @@ index 425442e31fa2..fa5aacd3e838 100644
      |        m68k: | TODO |
      |  microblaze: | TODO |
 diff --git a/Documentation/features/core/jump-labels/arch-support.txt b/Documentation/features/core/jump-labels/arch-support.txt
-index 683de7c15058..8aa6139aff48 100644
+index 119c71b7cec0..375aac452f45 100644
 --- a/Documentation/features/core/jump-labels/arch-support.txt
 +++ b/Documentation/features/core/jump-labels/arch-support.txt
 @@ -12,6 +12,7 @@
@@ -110,7 +110,7 @@ index e26efdfbb6b4..a549511519c7 100644
      |        m68k: | TODO |
      |  microblaze: | TODO |
 diff --git a/Documentation/features/core/tracehook/arch-support.txt b/Documentation/features/core/tracehook/arch-support.txt
-index 4f36fcbfb6d5..ee47a4621278 100644
+index 654f38413d16..9f30c24c8e0a 100644
 --- a/Documentation/features/core/tracehook/arch-support.txt
 +++ b/Documentation/features/core/tracehook/arch-support.txt
 @@ -12,6 +12,7 @@
@@ -134,7 +134,7 @@ index 39c6e78c0cbe..c4581c2edb28 100644
      |        m68k: | TODO |
      |  microblaze: | TODO |
 diff --git a/Documentation/features/debug/debug-vm-pgtable/arch-support.txt b/Documentation/features/debug/debug-vm-pgtable/arch-support.txt
-index 156687a7436d..2b1f16aca478 100644
+index b4e2374fe201..438c66faf029 100644
 --- a/Documentation/features/debug/debug-vm-pgtable/arch-support.txt
 +++ b/Documentation/features/debug/debug-vm-pgtable/arch-support.txt
 @@ -12,6 +12,7 @@
@@ -146,7 +146,7 @@ index 156687a7436d..2b1f16aca478 100644
      |        m68k: | TODO |
      |  microblaze: | TODO |
 diff --git a/Documentation/features/debug/gcov-profile-all/arch-support.txt b/Documentation/features/debug/gcov-profile-all/arch-support.txt
-index 63494bddc263..dc4014f7e1f8 100644
+index 4701209b869d..1d239a5af2b3 100644
 --- a/Documentation/features/debug/gcov-profile-all/arch-support.txt
 +++ b/Documentation/features/debug/gcov-profile-all/arch-support.txt
 @@ -12,6 +12,7 @@
@@ -182,7 +182,7 @@ index f287f16ce0ec..5e91ec78c80b 100644
      |        m68k: | TODO |
      |  microblaze: |  ok  |
 diff --git a/Documentation/features/debug/kmemleak/arch-support.txt b/Documentation/features/debug/kmemleak/arch-support.txt
-index f45149cfa313..4e205ef70363 100644
+index b65b3f8c0e89..670ab1cfca52 100644
 --- a/Documentation/features/debug/kmemleak/arch-support.txt
 +++ b/Documentation/features/debug/kmemleak/arch-support.txt
 @@ -12,6 +12,7 @@
@@ -278,7 +278,7 @@ index 3e431767581d..059110a5fa6e 100644
      |        m68k: | TODO |
      |  microblaze: | TODO |
 diff --git a/Documentation/features/io/dma-contiguous/arch-support.txt b/Documentation/features/io/dma-contiguous/arch-support.txt
-index 3c6ce35d704f..bfe0921a3853 100644
+index 6cd205a991f6..01ee6d30ea0d 100644
 --- a/Documentation/features/io/dma-contiguous/arch-support.txt
 +++ b/Documentation/features/io/dma-contiguous/arch-support.txt
 @@ -12,6 +12,7 @@
@@ -290,7 +290,7 @@ index 3c6ce35d704f..bfe0921a3853 100644
      |        m68k: | TODO |
      |  microblaze: |  ok  |
 diff --git a/Documentation/features/locking/cmpxchg-local/arch-support.txt b/Documentation/features/locking/cmpxchg-local/arch-support.txt
-index 2c3a4b91f16d..68329e96dffa 100644
+index 127e8159adaa..8a1599cdb766 100644
 --- a/Documentation/features/locking/cmpxchg-local/arch-support.txt
 +++ b/Documentation/features/locking/cmpxchg-local/arch-support.txt
 @@ -12,6 +12,7 @@
@@ -298,11 +298,11 @@ index 2c3a4b91f16d..68329e96dffa 100644
      |        csky: | TODO |
      |     hexagon: | TODO |
 +    |        ia64: | TODO |
-     |   loongarch: | TODO |
+     |   loongarch: |  ok  |
      |        m68k: | TODO |
      |  microblaze: | TODO |
 diff --git a/Documentation/features/locking/lockdep/arch-support.txt b/Documentation/features/locking/lockdep/arch-support.txt
-index b6b00469f7d0..a36e231670d7 100644
+index 87a534c89636..3c0b60a1835c 100644
 --- a/Documentation/features/locking/lockdep/arch-support.txt
 +++ b/Documentation/features/locking/lockdep/arch-support.txt
 @@ -12,6 +12,7 @@
@@ -350,7 +350,7 @@ index 75c05d348c01..1560c2af3023 100644
      |        m68k: | TODO |
      |  microblaze: | TODO |
 diff --git a/Documentation/features/perf/perf-regs/arch-support.txt b/Documentation/features/perf/perf-regs/arch-support.txt
-index 4c9a5a012075..9c6f0f3d703a 100644
+index 7d736d678fd4..c61efd941047 100644
 --- a/Documentation/features/perf/perf-regs/arch-support.txt
 +++ b/Documentation/features/perf/perf-regs/arch-support.txt
 @@ -12,6 +12,7 @@
@@ -362,7 +362,7 @@ index 4c9a5a012075..9c6f0f3d703a 100644
      |        m68k: | TODO |
      |  microblaze: | TODO |
 diff --git a/Documentation/features/perf/perf-stackdump/arch-support.txt b/Documentation/features/perf/perf-stackdump/arch-support.txt
-index dd362b5cb638..8454531f5ef4 100644
+index 17b84ea7769d..08417be3f852 100644
 --- a/Documentation/features/perf/perf-stackdump/arch-support.txt
 +++ b/Documentation/features/perf/perf-stackdump/arch-support.txt
 @@ -12,6 +12,7 @@
@@ -506,7 +506,7 @@ index d222bd3ee749..25cc35b00924 100644
      |        m68k: |  ..  |
      |  microblaze: |  ..  |
 diff --git a/Documentation/features/vm/huge-vmap/arch-support.txt b/Documentation/features/vm/huge-vmap/arch-support.txt
-index 2d6de7b04538..34647d9bdca4 100644
+index 10dc2d215c27..d8789043c525 100644
 --- a/Documentation/features/vm/huge-vmap/arch-support.txt
 +++ b/Documentation/features/vm/huge-vmap/arch-support.txt
 @@ -12,6 +12,7 @@
@@ -530,7 +530,7 @@ index c0a2d8f56046..ea8c8a361455 100644
      |        m68k: | TODO |
      |  microblaze: | TODO |
 diff --git a/Documentation/features/vm/pte_special/arch-support.txt b/Documentation/features/vm/pte_special/arch-support.txt
-index 3f777f8b67d5..d2b22a06945e 100644
+index 1485bb7c73eb..85cc305e91ee 100644
 --- a/Documentation/features/vm/pte_special/arch-support.txt
 +++ b/Documentation/features/vm/pte_special/arch-support.txt
 @@ -12,6 +12,7 @@
@@ -542,5 +542,5 @@ index 3f777f8b67d5..d2b22a06945e 100644
      |        m68k: | TODO |
      |  microblaze: | TODO |
 -- 
-2.25.1
+2.34.1
 

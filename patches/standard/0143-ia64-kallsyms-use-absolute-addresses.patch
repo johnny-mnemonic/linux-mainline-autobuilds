@@ -1,0 +1,32 @@
+From 91c0c29df8870bd9a91f47388b74fbd4c40e4d9e Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Mon, 24 Aug 2026 22:22:47 +0200
+Subject: [PATCH 143/203] ia64: kallsyms: use absolute addresses
+
+Make CONFIG_KALLSYMS_BASE_RELATIVE depend on !IA64 in order for ia64 to
+use the restored absolute adressing.
+
+This allows building ia64 with CONFIG_KALLSYMS_ALL=y.
+
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ init/Kconfig | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/init/Kconfig b/init/Kconfig
+index b764a352e65c..7d6f308c6336 100644
+--- a/init/Kconfig
++++ b/init/Kconfig
+@@ -1996,7 +1996,7 @@ config KALLSYMS_LINEINFO_MODULES
+ config KALLSYMS_BASE_RELATIVE
+ 	bool
+ 	depends on KALLSYMS
+-	default y
++	default !IA64
+ 	help
+ 	  Instead of emitting them as absolute values in the native word size,
+ 	  emit the symbol references in the kallsyms table as 32-bit entries,
+-- 
+2.34.1
+

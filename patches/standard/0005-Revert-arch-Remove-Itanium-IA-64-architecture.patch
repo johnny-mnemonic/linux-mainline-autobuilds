@@ -1,7 +1,7 @@
-From 06382fd478685bc3c83866a1a8ff7ff3f1db2a5e Mon Sep 17 00:00:00 2001
+From ebd308628d1278b490b3509fbb609383691906d8 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 27 Oct 2023 13:13:25 +0200
-Subject: [PATCH 005/136] Revert "arch: Remove Itanium (IA-64) architecture"
+Subject: [PATCH 005/203] Revert "arch: Remove Itanium (IA-64) architecture"
 
 This reverts commit cf8e8658100d4eae80ce9b21f7a81cb024dd5057.
 ---
@@ -305,7 +305,6 @@ This reverts commit cf8e8658100d4eae80ce9b21f7a81cb024dd5057.
  drivers/char/agp/i460-agp.c                   |  659 +++++
  drivers/char/hpet.c                           |   30 +
  drivers/char/hw_random/Kconfig                |    2 +-
- drivers/char/mem.c                            |   12 +
  drivers/char/mspec.c                          |  295 +++
  drivers/cpufreq/Kconfig                       |   11 +
  drivers/cpufreq/Makefile                      |    1 +
@@ -321,16 +320,6 @@ This reverts commit cf8e8658100d4eae80ce9b21f7a81cb024dd5057.
  drivers/iommu/Kconfig                         |    4 +-
  drivers/iommu/intel/Kconfig                   |    2 +-
  drivers/media/cec/platform/Kconfig            |    2 +-
- drivers/misc/Kconfig                          |    2 +-
- drivers/misc/sgi-gru/gru.h                    |    4 +-
- drivers/misc/sgi-gru/gru_instructions.h       |   12 +-
- drivers/misc/sgi-gru/grufile.c                |   72 +
- drivers/misc/sgi-gru/gruhandles.c             |    6 +
- drivers/misc/sgi-gru/grumain.c                |    4 +
- drivers/misc/sgi-xp/xp.h                      |    2 +-
- drivers/misc/sgi-xp/xp_uv.c                   |   24 +
- drivers/misc/sgi-xp/xpc_main.c                |   31 +
- drivers/misc/sgi-xp/xpc_uv.c                  |   85 +
  drivers/net/ethernet/broadcom/tg3.c           |    2 +-
  drivers/net/ethernet/brocade/bna/bnad.h       |    1 +
  .../ethernet/qlogic/netxen/netxen_nic_main.c  |    2 +
@@ -352,12 +341,13 @@ This reverts commit cf8e8658100d4eae80ce9b21f7a81cb024dd5057.
  lib/Kconfig.debug                             |    2 +-
  lib/decompress_unxz.c                         |    3 +
  lib/xz/Kconfig                                |    5 +
+ mm/char-mem.c                                 |   11 +
  mm/vma.c                                      |    4 +-
  tools/arch/ia64/include/asm/barrier.h         |   59 +
  .../arch/ia64/include/uapi/asm/bitsperlong.h  |    9 +
  tools/arch/ia64/include/uapi/asm/mman.h       |    7 +
  usr/include/Makefile                          |    6 +
- 352 files changed, 64952 insertions(+), 39 deletions(-)
+ 342 files changed, 64712 insertions(+), 36 deletions(-)
  create mode 100644 Documentation/arch/ia64/aliasing.rst
  create mode 100644 Documentation/arch/ia64/efirtc.rst
  create mode 100644 Documentation/arch/ia64/err_inject.rst
@@ -2991,7 +2981,7 @@ index 000000000000..1de70c305a79
 +    boot sequence to use this menu, and you will have to reset the
 +    box after changing console configuration.
 diff --git a/Documentation/core-api/cpu_hotplug.rst b/Documentation/core-api/cpu_hotplug.rst
-index 6de26d1c6a9a..f7b422302993 100644
+index f8b3f59a3d5f..cd9e28f1997a 100644
 --- a/Documentation/core-api/cpu_hotplug.rst
 +++ b/Documentation/core-api/cpu_hotplug.rst
 @@ -40,6 +40,12 @@ Command Line Switches
@@ -3008,10 +2998,10 @@ index 6de26d1c6a9a..f7b422302993 100644
    This option sets ``possible_cpus`` bits in ``cpu_possible_mask``.
  
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 15011f5752a9..9dfddf26ac22 100644
+index f5e41ccacbdb..ddf8392e175a 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -12357,6 +12357,12 @@ F:	drivers/i3c/
+@@ -12817,6 +12817,12 @@ F:	drivers/i3c/
  F:	include/dt-bindings/i3c/
  F:	include/linux/i3c/
  
@@ -3024,7 +3014,7 @@ index 15011f5752a9..9dfddf26ac22 100644
  IBM Operation Panel Input Driver
  M:	Eddie James <eajames@linux.ibm.com>
  L:	linux-input@vger.kernel.org
-@@ -20559,6 +20565,11 @@ S:	Maintained
+@@ -21639,6 +21645,11 @@ S:	Maintained
  F:	drivers/leds/leds-pca9532.c
  F:	include/linux/leds-pca9532.h
  
@@ -64738,10 +64728,10 @@ index 000000000000..bb025486d791
 +}
 +
 diff --git a/drivers/acpi/Kconfig b/drivers/acpi/Kconfig
-index f165d14cf61a..fb1847723794 100644
+index 9399ce0d349d..dc06f5281bf8 100644
 --- a/drivers/acpi/Kconfig
 +++ b/drivers/acpi/Kconfig
-@@ -272,7 +272,7 @@ config ACPI_CPU_FREQ_PSS
+@@ -276,7 +276,7 @@ config ACPI_CPU_FREQ_PSS
  config ACPI_PROCESSOR_CSTATE
  	def_bool y
  	depends on ACPI_PROCESSOR
@@ -64750,7 +64740,7 @@ index f165d14cf61a..fb1847723794 100644
  
  config ACPI_PROCESSOR_IDLE
  	bool
-@@ -296,9 +296,9 @@ config ACPI_CPPC_LIB
+@@ -300,9 +300,9 @@ config ACPI_CPPC_LIB
  
  config ACPI_PROCESSOR
  	tristate "Processor"
@@ -64763,7 +64753,7 @@ index f165d14cf61a..fb1847723794 100644
  	default y
  	help
 diff --git a/drivers/acpi/osl.c b/drivers/acpi/osl.c
-index ed2162a97bd2..557702a7687b 100644
+index 5b7aefb48eeb..ef6f9c088965 100644
 --- a/drivers/acpi/osl.c
 +++ b/drivers/acpi/osl.c
 @@ -282,7 +282,7 @@ acpi_map_lookup_virt(void __iomem *virt, acpi_size size)
@@ -64776,10 +64766,10 @@ index ed2162a97bd2..557702a7687b 100644
  #define should_use_kmap(pfn)   0
  #else
 diff --git a/drivers/char/Kconfig b/drivers/char/Kconfig
-index 9865227af167..5c5a81cb086c 100644
+index 073ac08d08d2..e1b4155a05bc 100644
 --- a/drivers/char/Kconfig
 +++ b/drivers/char/Kconfig
-@@ -297,7 +297,7 @@ config DEVPORT
+@@ -264,7 +264,7 @@ config DEVPORT
  	  device is similar to /dev/mem, but for I/O ports.
  
  config HPET
@@ -64788,7 +64778,7 @@ index 9865227af167..5c5a81cb086c 100644
  	default n
  	depends on ACPI
  	help
-@@ -326,7 +326,7 @@ config HPET_MMAP_DEFAULT
+@@ -293,7 +293,7 @@ config HPET_MMAP_DEFAULT
  
  config HANGCHECK_TIMER
  	tristate "Hangcheck timer"
@@ -64798,7 +64788,7 @@ index 9865227af167..5c5a81cb086c 100644
  	  The hangcheck-timer module detects when the system has gone
  	  out to lunch past a certain margin.  It can reboot the system
 diff --git a/drivers/char/Makefile b/drivers/char/Makefile
-index a46d7bf7c4c8..80908c45a8c0 100644
+index e388a7cbad84..f59b91430533 100644
 --- a/drivers/char/Makefile
 +++ b/drivers/char/Makefile
 @@ -9,6 +9,7 @@ obj-y				+= misc.o
@@ -66127,7 +66117,7 @@ index 285c6037417a..4c8212c655a7 100644
  }
  
 diff --git a/drivers/char/hw_random/Kconfig b/drivers/char/hw_random/Kconfig
-index a5bcef4a54ee..3e8a4b3c4861 100644
+index a61a227bd6dd..1ebacf72924a 100644
 --- a/drivers/char/hw_random/Kconfig
 +++ b/drivers/char/hw_random/Kconfig
 @@ -37,7 +37,7 @@ config HW_RANDOM_TIMERIOMEM
@@ -66139,43 +66129,6 @@ index a5bcef4a54ee..3e8a4b3c4861 100644
  	default HW_RANDOM
  	help
  	  This driver provides kernel-side support for the Random Number
-diff --git a/drivers/char/mem.c b/drivers/char/mem.c
-index 63253d1de5d7..e38ff42486cf 100644
---- a/drivers/char/mem.c
-+++ b/drivers/char/mem.c
-@@ -31,6 +31,10 @@
- #include <linux/uaccess.h>
- #include <linux/security.h>
- 
-+#ifdef CONFIG_IA64
-+# include <linux/efi.h>
-+#endif
-+
- #define DEVMEM_MINOR	1
- #define DEVPORT_MINOR	4
- 
-@@ -255,6 +259,13 @@ int __weak phys_mem_access_prot_allowed(struct file *file,
- #ifdef pgprot_noncached
- static int uncached_access(struct file *file, phys_addr_t addr)
- {
-+#if defined(CONFIG_IA64)
-+	/*
-+	 * On ia64, we ignore O_DSYNC because we cannot tolerate memory
-+	 * attribute aliases.
-+	 */
-+	return !(efi_mem_attributes(addr) & EFI_MEMORY_WB);
-+#else
- 	/*
- 	 * Accessing memory above the top the kernel knows about or through a
- 	 * file pointer
-@@ -263,6 +274,7 @@ static int uncached_access(struct file *file, phys_addr_t addr)
- 	if (file->f_flags & O_DSYNC)
- 		return 1;
- 	return addr >= __pa(high_memory);
-+#endif
- }
- #endif
- 
 diff --git a/drivers/char/mspec.c b/drivers/char/mspec.c
 new file mode 100644
 index 000000000000..b35f651837c8
@@ -66478,7 +66431,7 @@ index 000000000000..b35f651837c8
 +MODULE_DESCRIPTION("Driver for SGI SN special memory operations");
 +MODULE_LICENSE("GPL");
 diff --git a/drivers/cpufreq/Kconfig b/drivers/cpufreq/Kconfig
-index db83f3365698..b0646d7ead18 100644
+index edc1299098d4..6563ba1de0f3 100644
 --- a/drivers/cpufreq/Kconfig
 +++ b/drivers/cpufreq/Kconfig
 @@ -262,6 +262,17 @@ if PPC32 || PPC64
@@ -66871,10 +66824,10 @@ index 000000000000..c6bdc455517f
 +late_initcall(acpi_cpufreq_init);
 +module_exit(acpi_cpufreq_exit);
 diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
-index 12dc70254842..06485dd44a7a 100644
+index a3399b6c5b37..4348db89046c 100644
 --- a/drivers/firmware/Kconfig
 +++ b/drivers/firmware/Kconfig
-@@ -67,6 +67,30 @@ config FIRMWARE_MEMMAP
+@@ -42,6 +42,30 @@ config FIRMWARE_MEMMAP
  
        See also Documentation/ABI/testing/sysfs-firmware-memmap.
  
@@ -66906,10 +66859,10 @@ index 12dc70254842..06485dd44a7a 100644
      bool "Export DMI identification via sysfs to userspace"
      depends on DMI
 diff --git a/drivers/firmware/Makefile b/drivers/firmware/Makefile
-index 4ddec2820c96..575eb4b60c68 100644
+index 926855c83f3f..f471133d3939 100644
 --- a/drivers/firmware/Makefile
 +++ b/drivers/firmware/Makefile
-@@ -7,6 +7,7 @@ obj-$(CONFIG_ARM_SDE_INTERFACE)	+= arm_sdei.o
+@@ -5,6 +5,7 @@
  obj-$(CONFIG_DMI)		+= dmi_scan.o
  obj-$(CONFIG_DMI_SYSFS)		+= dmi-sysfs.o
  obj-$(CONFIG_EDD)		+= edd.o
@@ -66949,10 +66902,10 @@ index 29e0729299f5..331b242f057f 100644
  	select ARCH_USE_MEMREMAP_PROT
  
 diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
-index 0327a39d31fa..a9f5dbf770e3 100644
+index ffb8bd238dce..f91d2abcc9f4 100644
 --- a/drivers/firmware/efi/efi.c
 +++ b/drivers/firmware/efi/efi.c
-@@ -859,6 +859,7 @@ int __init efi_systab_check_header(const efi_table_hdr_t *systab_hdr)
+@@ -942,6 +942,7 @@ int __init efi_systab_check_header(const efi_table_hdr_t *systab_hdr)
  	return 0;
  }
  
@@ -66960,7 +66913,7 @@ index 0327a39d31fa..a9f5dbf770e3 100644
  static const efi_char16_t *__init map_fw_vendor(unsigned long fw_vendor,
  						size_t size)
  {
-@@ -874,6 +875,10 @@ static void __init unmap_fw_vendor(const void *fw_vendor, size_t size)
+@@ -957,6 +958,10 @@ static void __init unmap_fw_vendor(const void *fw_vendor, size_t size)
  {
  	early_memunmap((void *)fw_vendor, size);
  }
@@ -66971,7 +66924,7 @@ index 0327a39d31fa..a9f5dbf770e3 100644
  
  void __init efi_systab_report_header(const efi_table_hdr_t *systab_hdr,
  				     unsigned long fw_vendor)
-@@ -978,6 +983,11 @@ char * __init efi_md_typeattr_format(char *buf, size_t size,
+@@ -1061,6 +1066,11 @@ char * __init efi_md_typeattr_format(char *buf, size_t size,
  	return buf;
  }
  
@@ -66983,7 +66936,7 @@ index 0327a39d31fa..a9f5dbf770e3 100644
  /*
   * efi_mem_attributes - lookup memmap attributes for physical address
   * @phys_addr: the physical address to lookup
-@@ -1016,6 +1026,7 @@ int efi_mem_type(unsigned long phys_addr)
+@@ -1099,6 +1109,7 @@ int efi_mem_type(unsigned long phys_addr)
  
  	return md.type;
  }
@@ -67278,7 +67231,7 @@ index 5f61672d55b7..adb5173372d3 100644
  #else
  #include "i8042-io.h"
 diff --git a/drivers/iommu/Kconfig b/drivers/iommu/Kconfig
-index 6e07bd69467a..0a01fe661dc5 100644
+index 85a8d7fdfa30..3615f6bb3901 100644
 --- a/drivers/iommu/Kconfig
 +++ b/drivers/iommu/Kconfig
 @@ -96,7 +96,7 @@ config IOMMU_DEBUGFS
@@ -67325,474 +67278,11 @@ index e40413609f53..1a6acd27438d 100644
  	depends on PCI && DMI
  	select CEC_CORE
  	select CEC_NOTIFIER
-diff --git a/drivers/misc/Kconfig b/drivers/misc/Kconfig
-index 390256ed91f4..8f7c925e9c57 100644
---- a/drivers/misc/Kconfig
-+++ b/drivers/misc/Kconfig
-@@ -188,7 +188,7 @@ config ENCLOSURE_SERVICES
- config SGI_XP
- 	tristate "Support communication between SGI SSIs"
- 	depends on NET
--	depends on X86_UV && SMP
-+	depends on (IA64_SGI_UV || X86_UV) && SMP
- 	depends on X86_64 || BROKEN
- 	select SGI_GRU if X86_64 && SMP
- 	help
-diff --git a/drivers/misc/sgi-gru/gru.h b/drivers/misc/sgi-gru/gru.h
-index 6ae045037219..3ad76cd18b4b 100644
---- a/drivers/misc/sgi-gru/gru.h
-+++ b/drivers/misc/sgi-gru/gru.h
-@@ -30,7 +30,9 @@
- /*
-  * Size used to map GRU GSeg
-  */
--#if defined(CONFIG_X86_64)
-+#if defined(CONFIG_IA64)
-+#define GRU_GSEG_PAGESIZE	(256 * 1024UL)
-+#elif defined(CONFIG_X86_64)
- #define GRU_GSEG_PAGESIZE	(256 * 1024UL)		/* ZZZ 2MB ??? */
- #else
- #error "Unsupported architecture"
-diff --git a/drivers/misc/sgi-gru/gru_instructions.h b/drivers/misc/sgi-gru/gru_instructions.h
-index da5eb9edf9ec..04d5170ac149 100644
---- a/drivers/misc/sgi-gru/gru_instructions.h
-+++ b/drivers/misc/sgi-gru/gru_instructions.h
-@@ -29,7 +29,17 @@ extern void gru_wait_abort_proc(void *cb);
-  * Architecture dependent functions
-  */
- 
--#if defined(CONFIG_X86_64)
-+#if defined(CONFIG_IA64)
-+#include <linux/compiler.h>
-+#include <asm/intrinsics.h>
-+#define __flush_cache(p)		ia64_fc((unsigned long)p)
-+/* Use volatile on IA64 to ensure ordering via st4.rel */
-+#define gru_ordered_store_ulong(p, v)					\
-+		do {							\
-+			barrier();					\
-+			*((volatile unsigned long *)(p)) = v; /* force st.rel */	\
-+		} while (0)
-+#elif defined(CONFIG_X86_64)
- #include <asm/cacheflush.h>
- #define __flush_cache(p)		clflush(p)
- #define gru_ordered_store_ulong(p, v)					\
-diff --git a/drivers/misc/sgi-gru/grufile.c b/drivers/misc/sgi-gru/grufile.c
-index e755690c9805..a3d659c11cc4 100644
---- a/drivers/misc/sgi-gru/grufile.c
-+++ b/drivers/misc/sgi-gru/grufile.c
-@@ -337,6 +337,72 @@ static unsigned long gru_chiplet_cpu_to_mmr(int chiplet, int cpu, int *corep)
- 	return mmr;
- }
- 
-+#ifdef CONFIG_IA64
-+
-+static int gru_irq_count[GRU_CHIPLETS_PER_BLADE];
-+
-+static void gru_noop(struct irq_data *d)
-+{
-+}
-+
-+static struct irq_chip gru_chip[GRU_CHIPLETS_PER_BLADE] = {
-+	[0 ... GRU_CHIPLETS_PER_BLADE - 1] {
-+		.irq_mask	= gru_noop,
-+		.irq_unmask	= gru_noop,
-+		.irq_ack	= gru_noop
-+	}
-+};
-+
-+static int gru_chiplet_setup_tlb_irq(int chiplet, char *irq_name,
-+			irq_handler_t irq_handler, int cpu, int blade)
-+{
-+	unsigned long mmr;
-+	int irq = IRQ_GRU + chiplet;
-+	int ret, core;
-+
-+	mmr = gru_chiplet_cpu_to_mmr(chiplet, cpu, &core);
-+	if (mmr == 0)
-+		return 0;
-+
-+	if (gru_irq_count[chiplet] == 0) {
-+		gru_chip[chiplet].name = irq_name;
-+		ret = irq_set_chip(irq, &gru_chip[chiplet]);
-+		if (ret) {
-+			printk(KERN_ERR "%s: set_irq_chip failed, errno=%d\n",
-+			       GRU_DRIVER_ID_STR, -ret);
-+			return ret;
-+		}
-+
-+		ret = request_irq(irq, irq_handler, 0, irq_name, NULL);
-+		if (ret) {
-+			printk(KERN_ERR "%s: request_irq failed, errno=%d\n",
-+			       GRU_DRIVER_ID_STR, -ret);
-+			return ret;
-+		}
-+	}
-+	gru_irq_count[chiplet]++;
-+
-+	return 0;
-+}
-+
-+static void gru_chiplet_teardown_tlb_irq(int chiplet, int cpu, int blade)
-+{
-+	unsigned long mmr;
-+	int core, irq = IRQ_GRU + chiplet;
-+
-+	if (gru_irq_count[chiplet] == 0)
-+		return;
-+
-+	mmr = gru_chiplet_cpu_to_mmr(chiplet, cpu, &core);
-+	if (mmr == 0)
-+		return;
-+
-+	if (--gru_irq_count[chiplet] == 0)
-+		free_irq(irq, NULL);
-+}
-+
-+#elif defined CONFIG_X86_64
-+
- static int gru_chiplet_setup_tlb_irq(int chiplet, char *irq_name,
- 			irq_handler_t irq_handler, int cpu, int blade)
- {
-@@ -381,6 +447,8 @@ static void gru_chiplet_teardown_tlb_irq(int chiplet, int cpu, int blade)
- 	}
- }
- 
-+#endif
-+
- static void gru_teardown_tlb_irqs(void)
- {
- 	int blade;
-@@ -446,8 +514,12 @@ static int __init gru_init(void)
- 	if (!gru_supported())
- 		return 0;
- 
-+#if defined CONFIG_IA64
-+	gru_start_paddr = 0xd000000000UL; /* ZZZZZZZZZZZZZZZZZZZ fixme */
-+#else
- 	gru_start_paddr = uv_read_local_mmr(UVH_RH_GAM_GRU_OVERLAY_CONFIG) &
- 				0x7fffffffffffUL;
-+#endif
- 	gru_start_vaddr = __va(gru_start_paddr);
- 	gru_end_paddr = gru_start_paddr + GRU_MAX_BLADES * GRU_SIZE;
- 	printk(KERN_INFO "GRU space: 0x%lx - 0x%lx\n",
-diff --git a/drivers/misc/sgi-gru/gruhandles.c b/drivers/misc/sgi-gru/gruhandles.c
-index 695316a83b01..1d75d5e540bc 100644
---- a/drivers/misc/sgi-gru/gruhandles.c
-+++ b/drivers/misc/sgi-gru/gruhandles.c
-@@ -11,10 +11,16 @@
- #include "grutables.h"
- 
- /* 10 sec */
-+#ifdef CONFIG_IA64
-+#include <asm/processor.h>
-+#define GRU_OPERATION_TIMEOUT	(((cycles_t) local_cpu_data->itc_freq)*10)
-+#define CLKS2NSEC(c)		((c) *1000000000 / local_cpu_data->itc_freq)
-+#else
- #include <linux/sync_core.h>
- #include <asm/tsc.h>
- #define GRU_OPERATION_TIMEOUT	((cycles_t) tsc_khz*10*1000)
- #define CLKS2NSEC(c)		((c) * 1000000 / tsc_khz)
-+#endif
- 
- /* Extract the status field from a kernel handle */
- #define GET_MSEG_HANDLE_STATUS(h)	(((*(unsigned long *)(h)) >> 16) & 3)
-diff --git a/drivers/misc/sgi-gru/grumain.c b/drivers/misc/sgi-gru/grumain.c
-index 278b76cbd281..4379eeac4ed1 100644
---- a/drivers/misc/sgi-gru/grumain.c
-+++ b/drivers/misc/sgi-gru/grumain.c
-@@ -41,12 +41,16 @@ struct device *grudev = &gru_device;
-  */
- int gru_cpu_fault_map_id(void)
- {
-+#ifdef CONFIG_IA64
-+	return uv_blade_processor_id() % GRU_NUM_TFM;
-+#else
- 	int cpu = smp_processor_id();
- 	int id, core;
- 
- 	core = uv_cpu_core_number(cpu);
- 	id = core + UV_MAX_INT_CORES * uv_cpu_socket_number(cpu);
- 	return id;
-+#endif
- }
- 
- /*--------- ASID Management -------------------------------------------
-diff --git a/drivers/misc/sgi-xp/xp.h b/drivers/misc/sgi-xp/xp.h
-index 3185711beb07..f1336f43d3bd 100644
---- a/drivers/misc/sgi-xp/xp.h
-+++ b/drivers/misc/sgi-xp/xp.h
-@@ -16,7 +16,7 @@
- 
- #include <linux/mutex.h>
- 
--#if defined CONFIG_X86_UV
-+#if defined CONFIG_X86_UV || defined CONFIG_IA64_SGI_UV
- #include <asm/uv/uv.h>
- #endif
- 
-diff --git a/drivers/misc/sgi-xp/xp_uv.c b/drivers/misc/sgi-xp/xp_uv.c
-index 3faa7eadf679..19fc7076af27 100644
---- a/drivers/misc/sgi-xp/xp_uv.c
-+++ b/drivers/misc/sgi-xp/xp_uv.c
-@@ -18,6 +18,8 @@
- #include <asm/uv/uv_hub.h>
- #if defined CONFIG_X86_64
- #include <asm/uv/bios.h>
-+#elif defined CONFIG_IA64_SGI_UV
-+#include <asm/sn/sn_sal.h>
- #endif
- #include "../sgi-gru/grukservices.h"
- #include "xp.h"
-@@ -97,6 +99,17 @@ xp_expand_memprotect_uv(unsigned long phys_addr, unsigned long size)
- 			"UV_MEMPROT_ALLOW_RW) failed, ret=%d\n", ret);
- 		return xpBiosError;
- 	}
-+
-+#elif defined CONFIG_IA64_SGI_UV
-+	u64 nasid_array;
-+
-+	ret = sn_change_memprotect(phys_addr, size, SN_MEMPROT_ACCESS_CLASS_1,
-+				   &nasid_array);
-+	if (ret != 0) {
-+		dev_err(xp, "sn_change_memprotect(,, "
-+			"SN_MEMPROT_ACCESS_CLASS_1,) failed ret=%d\n", ret);
-+		return xpSalError;
-+	}
- #else
- 	#error not a supported configuration
- #endif
-@@ -116,6 +129,17 @@ xp_restrict_memprotect_uv(unsigned long phys_addr, unsigned long size)
- 			"UV_MEMPROT_RESTRICT_ACCESS) failed, ret=%d\n", ret);
- 		return xpBiosError;
- 	}
-+
-+#elif defined CONFIG_IA64_SGI_UV
-+	u64 nasid_array;
-+
-+	ret = sn_change_memprotect(phys_addr, size, SN_MEMPROT_ACCESS_CLASS_0,
-+				   &nasid_array);
-+	if (ret != 0) {
-+		dev_err(xp, "sn_change_memprotect(,, "
-+			"SN_MEMPROT_ACCESS_CLASS_0,) failed ret=%d\n", ret);
-+		return xpSalError;
-+	}
- #else
- 	#error not a supported configuration
- #endif
-diff --git a/drivers/misc/sgi-xp/xpc_main.c b/drivers/misc/sgi-xp/xpc_main.c
-index 15b6a8e35681..436fed3b60ad 100644
---- a/drivers/misc/sgi-xp/xpc_main.c
-+++ b/drivers/misc/sgi-xp/xpc_main.c
-@@ -1150,6 +1150,36 @@ xpc_die_deactivate(void)
- static int
- xpc_system_die(struct notifier_block *nb, unsigned long event, void *_die_args)
- {
-+#ifdef CONFIG_IA64		/* !!! temporary kludge */
-+	switch (event) {
-+	case DIE_MACHINE_RESTART:
-+	case DIE_MACHINE_HALT:
-+		xpc_die_deactivate();
-+		break;
-+
-+	case DIE_KDEBUG_ENTER:
-+		/* Should lack of heartbeat be ignored by other partitions? */
-+		if (!xpc_kdebug_ignore)
-+			break;
-+
-+		fallthrough;
-+	case DIE_MCA_MONARCH_ENTER:
-+	case DIE_INIT_MONARCH_ENTER:
-+		xpc_arch_ops.offline_heartbeat();
-+		break;
-+
-+	case DIE_KDEBUG_LEAVE:
-+		/* Is lack of heartbeat being ignored by other partitions? */
-+		if (!xpc_kdebug_ignore)
-+			break;
-+
-+		fallthrough;
-+	case DIE_MCA_MONARCH_LEAVE:
-+	case DIE_INIT_MONARCH_LEAVE:
-+		xpc_arch_ops.online_heartbeat();
-+		break;
-+	}
-+#else
- 	struct die_args *die_args = _die_args;
- 
- 	switch (event) {
-@@ -1171,6 +1201,7 @@ xpc_system_die(struct notifier_block *nb, unsigned long event, void *_die_args)
- 	default:
- 		xpc_die_deactivate();
- 	}
-+#endif
- 
- 	return NOTIFY_DONE;
- }
-diff --git a/drivers/misc/sgi-xp/xpc_uv.c b/drivers/misc/sgi-xp/xpc_uv.c
-index 772c78726893..258b0aa2b2c3 100644
---- a/drivers/misc/sgi-xp/xpc_uv.c
-+++ b/drivers/misc/sgi-xp/xpc_uv.c
-@@ -24,12 +24,34 @@
- #include <linux/slab.h>
- #include <linux/numa.h>
- #include <asm/uv/uv_hub.h>
-+#if defined CONFIG_X86_64
- #include <asm/uv/bios.h>
- #include <asm/uv/uv_irq.h>
-+#elif defined CONFIG_IA64_SGI_UV
-+#include <asm/sn/intr.h>
-+#include <asm/sn/sn_sal.h>
-+#endif
- #include "../sgi-gru/gru.h"
- #include "../sgi-gru/grukservices.h"
- #include "xpc.h"
- 
-+#if defined CONFIG_IA64_SGI_UV
-+struct uv_IO_APIC_route_entry {
-+	__u64	vector		:  8,
-+		delivery_mode	:  3,
-+		dest_mode	:  1,
-+		delivery_status	:  1,
-+		polarity	:  1,
-+		__reserved_1	:  1,
-+		trigger		:  1,
-+		mask		:  1,
-+		__reserved_2	: 15,
-+		dest		: 32;
-+};
-+
-+#define sn_partition_id 0
-+#endif
-+
- static struct xpc_heartbeat_uv *xpc_heartbeat_uv;
- 
- #define XPC_ACTIVATE_MSG_SIZE_UV	(1 * GRU_CACHE_LINE_BYTES)
-@@ -91,6 +113,7 @@ xpc_get_gru_mq_irq_uv(struct xpc_gru_mq_uv *mq, int cpu, char *irq_name)
- {
- 	int mmr_pnode = uv_blade_to_pnode(mq->mmr_blade);
- 
-+#if defined CONFIG_X86_64
- 	mq->irq = uv_setup_irq(irq_name, cpu, mq->mmr_blade, mq->mmr_offset,
- 			UV_AFFINITY_CPU);
- 	if (mq->irq < 0)
-@@ -98,13 +121,40 @@ xpc_get_gru_mq_irq_uv(struct xpc_gru_mq_uv *mq, int cpu, char *irq_name)
- 
- 	mq->mmr_value = uv_read_global_mmr64(mmr_pnode, mq->mmr_offset);
- 
-+#elif defined CONFIG_IA64_SGI_UV
-+	if (strcmp(irq_name, XPC_ACTIVATE_IRQ_NAME) == 0)
-+		mq->irq = SGI_XPC_ACTIVATE;
-+	else if (strcmp(irq_name, XPC_NOTIFY_IRQ_NAME) == 0)
-+		mq->irq = SGI_XPC_NOTIFY;
-+	else
-+		return -EINVAL;
-+
-+	mq->mmr_value = (unsigned long)cpu_physical_id(cpu) << 32 | mq->irq;
-+	uv_write_global_mmr64(mmr_pnode, mq->mmr_offset, mq->mmr_value);
-+#else
-+	#error not a supported configuration
-+#endif
-+
- 	return 0;
- }
- 
- static void
- xpc_release_gru_mq_irq_uv(struct xpc_gru_mq_uv *mq)
- {
-+#if defined CONFIG_X86_64
- 	uv_teardown_irq(mq->irq);
-+
-+#elif defined CONFIG_IA64_SGI_UV
-+	int mmr_pnode;
-+	unsigned long mmr_value;
-+
-+	mmr_pnode = uv_blade_to_pnode(mq->mmr_blade);
-+	mmr_value = 1UL << 16;
-+
-+	uv_write_global_mmr64(mmr_pnode, mq->mmr_offset, mmr_value);
-+#else
-+	#error not a supported configuration
-+#endif
- }
- 
- static int
-@@ -112,6 +162,17 @@ xpc_gru_mq_watchlist_alloc_uv(struct xpc_gru_mq_uv *mq)
- {
- 	int ret;
- 
-+#if defined CONFIG_IA64_SGI_UV
-+	int mmr_pnode = uv_blade_to_pnode(mq->mmr_blade);
-+
-+	ret = sn_mq_watchlist_alloc(mmr_pnode, (void *)uv_gpa(mq->address),
-+				    mq->order, &mq->mmr_offset);
-+	if (ret < 0) {
-+		dev_err(xpc_part, "sn_mq_watchlist_alloc() failed, ret=%d\n",
-+			ret);
-+		return -EBUSY;
-+	}
-+#elif defined CONFIG_X86_64
- 	ret = uv_bios_mq_watchlist_alloc(uv_gpa(mq->address),
- 					 mq->order, &mq->mmr_offset);
- 	if (ret < 0) {
-@@ -119,6 +180,9 @@ xpc_gru_mq_watchlist_alloc_uv(struct xpc_gru_mq_uv *mq)
- 			"ret=%d\n", ret);
- 		return ret;
- 	}
-+#else
-+	#error not a supported configuration
-+#endif
- 
- 	mq->watchlist_num = ret;
- 	return 0;
-@@ -130,8 +194,15 @@ xpc_gru_mq_watchlist_free_uv(struct xpc_gru_mq_uv *mq)
- 	int ret;
- 	int mmr_pnode = uv_blade_to_pnode(mq->mmr_blade);
- 
-+#if defined CONFIG_X86_64
- 	ret = uv_bios_mq_watchlist_free(mmr_pnode, mq->watchlist_num);
- 	BUG_ON(ret != BIOS_STATUS_SUCCESS);
-+#elif defined CONFIG_IA64_SGI_UV
-+	ret = sn_mq_watchlist_free(mmr_pnode, mq->watchlist_num);
-+	BUG_ON(ret != SALRET_OK);
-+#else
-+	#error not a supported configuration
-+#endif
- }
- 
- static struct xpc_gru_mq_uv *
-@@ -713,6 +784,7 @@ xpc_get_partition_rsvd_page_pa_uv(void *buf, u64 *cookie, unsigned long *rp_pa,
- 	s64 status;
- 	enum xp_retval ret;
- 
-+#if defined CONFIG_X86_64
- 	status = uv_bios_reserved_page_pa((u64)buf, cookie, (u64 *)rp_pa,
- 					  (u64 *)len);
- 	if (status == BIOS_STATUS_SUCCESS)
-@@ -722,6 +794,19 @@ xpc_get_partition_rsvd_page_pa_uv(void *buf, u64 *cookie, unsigned long *rp_pa,
- 	else
- 		ret = xpBiosError;
- 
-+#elif defined CONFIG_IA64_SGI_UV
-+	status = sn_partition_reserved_page_pa((u64)buf, cookie, rp_pa, len);
-+	if (status == SALRET_OK)
-+		ret = xpSuccess;
-+	else if (status == SALRET_MORE_PASSES)
-+		ret = xpNeedMoreInfo;
-+	else
-+		ret = xpSalError;
-+
-+#else
-+	#error not a supported configuration
-+#endif
-+
- 	return ret;
- }
- 
 diff --git a/drivers/net/ethernet/broadcom/tg3.c b/drivers/net/ethernet/broadcom/tg3.c
-index 73a4b569b03e..69ff5f3ddced 100644
+index cd36bf92ccfb..312662706c1a 100644
 --- a/drivers/net/ethernet/broadcom/tg3.c
 +++ b/drivers/net/ethernet/broadcom/tg3.c
-@@ -17139,7 +17139,7 @@ static u32 tg3_calc_dma_bndry(struct tg3 *tp, u32 val)
+@@ -17273,7 +17273,7 @@ static u32 tg3_calc_dma_bndry(struct tg3 *tp, u32 val)
  	    !tg3_flag(tp, PCI_EXPRESS))
  		goto out;
  
@@ -67814,7 +67304,7 @@ index 4396997c59d0..cde76a4b5ffe 100644
  #include <net/ip6_checksum.h>
  
 diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-index 5ee2bd9d6886..fb161bde403c 100644
+index cffa93a98c33..a0a8fb38d9f2 100644
 --- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
 +++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
 @@ -233,7 +233,9 @@ static int nx_set_dma_mask(struct netxen_adapter *adapter)
@@ -67828,10 +67318,10 @@ index 5ee2bd9d6886..fb161bde403c 100644
  		mask = DMA_BIT_MASK(39);
  		cmask = mask;
 diff --git a/drivers/tty/serial/8250/Kconfig b/drivers/tty/serial/8250/Kconfig
-index fc3e58d62233..543799b74e68 100644
+index 82e761b8298a..219c821e4a0c 100644
 --- a/drivers/tty/serial/8250/Kconfig
 +++ b/drivers/tty/serial/8250/Kconfig
-@@ -239,7 +239,7 @@ config SERIAL_8250_RSA
+@@ -249,7 +249,7 @@ config SERIAL_8250_RSA
  
  config SERIAL_8250_MANY_PORTS
  	bool "Support more than 4 legacy serial ports"
@@ -67841,10 +67331,10 @@ index fc3e58d62233..543799b74e68 100644
  	  Say Y here if you have dumb serial boards other than the four
  	  standard COM 1/2/3/4 ports. This may happen if you have an AST
 diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
-index dfdea0842149..4341294c22f9 100644
+index 51d6d42519cf..ceddb6b40065 100644
 --- a/drivers/tty/vt/keyboard.c
 +++ b/drivers/tty/vt/keyboard.c
-@@ -1299,7 +1299,7 @@ static void kbd_bh(struct tasklet_struct *unused)
+@@ -1311,7 +1311,7 @@ static void kbd_bh(struct tasklet_struct *unused)
  	}
  }
  
@@ -67854,7 +67344,7 @@ index dfdea0842149..4341294c22f9 100644
      defined(CONFIG_PARISC) || defined(CONFIG_SUPERH) ||\
      (defined(CONFIG_ARM) && defined(CONFIG_KEYBOARD_ATKBD) && !defined(CONFIG_ARCH_RPC))
 diff --git a/drivers/video/fbdev/Kconfig b/drivers/video/fbdev/Kconfig
-index 085d3a202148..9573e0a3da30 100644
+index 50673b83cb85..14ddc935e151 100644
 --- a/drivers/video/fbdev/Kconfig
 +++ b/drivers/video/fbdev/Kconfig
 @@ -435,7 +435,7 @@ config FB_VESA
@@ -67867,10 +67357,10 @@ index 085d3a202148..9573e0a3da30 100644
  	select DRM_PANEL_ORIENTATION_QUIRKS
  	select FB_IOMEM_HELPERS
 diff --git a/drivers/watchdog/Kconfig b/drivers/watchdog/Kconfig
-index 08cb8612d41f..fb77b59fa80c 100644
+index 304628c4074d..a4e4f6a4a0e5 100644
 --- a/drivers/watchdog/Kconfig
 +++ b/drivers/watchdog/Kconfig
-@@ -1391,7 +1391,7 @@ config INTEL_OC_WATCHDOG
+@@ -1457,7 +1457,7 @@ config INTEL_OC_WATCHDOG
  
  config ITCO_WDT
  	tristate "Intel TCO Timer/Watchdog"
@@ -67880,7 +67370,7 @@ index 08cb8612d41f..fb77b59fa80c 100644
  	depends on I2C || I2C=n
  	depends on MFD_INTEL_PMC_BXT || !MFD_INTEL_PMC_BXT
 diff --git a/fs/afs/main.c b/fs/afs/main.c
-index 7a883c59976f..307784c79f94 100644
+index b12725f1d3d5..3978b8f5c147 100644
 --- a/fs/afs/main.c
 +++ b/fs/afs/main.c
 @@ -41,6 +41,8 @@ const char afs_init_sysname[] = "arm_linux26";
@@ -67906,10 +67396,10 @@ index 052d0e888c27..c14852362fce 100644
  #define __compat_packed __attribute__((packed))
  #else
 diff --git a/include/linux/acpi.h b/include/linux/acpi.h
-index 10d6c6c11bdf..37f3103d2bf0 100644
+index e053c4567289..68786bf9a05e 100644
 --- a/include/linux/acpi.h
 +++ b/include/linux/acpi.h
-@@ -251,7 +251,10 @@ acpi_table_parse_cedt(enum acpi_cedt_type id,
+@@ -257,7 +257,10 @@ acpi_table_parse_cedt(enum acpi_cedt_type id,
  int acpi_parse_mcfg (struct acpi_table_header *header);
  void acpi_table_print_madt_entry (struct acpi_subtable_header *madt);
  
@@ -67921,7 +67411,7 @@ index 10d6c6c11bdf..37f3103d2bf0 100644
  void acpi_numa_processor_affinity_init (struct acpi_srat_cpu_affinity *pa);
  #else
  static inline void
-@@ -1201,8 +1204,15 @@ static inline void acpi_unregister_lps0_dev(struct acpi_s2idle_dev_ops *arg)
+@@ -1221,8 +1224,15 @@ static inline void acpi_unregister_lps0_dev(struct acpi_s2idle_dev_ops *arg)
  {
  }
  #endif /* CONFIG_SUSPEND && CONFIG_X86 */
@@ -67938,7 +67428,7 @@ index 10d6c6c11bdf..37f3103d2bf0 100644
  #endif
  
 diff --git a/include/linux/efi.h b/include/linux/efi.h
-index ccbc35479684..c6349f5c2c3d 100644
+index a1e5e8177b03..cfd8369cd044 100644
 --- a/include/linux/efi.h
 +++ b/include/linux/efi.h
 @@ -360,10 +360,13 @@ void efi_native_runtime_setup(void);
@@ -67955,7 +67445,7 @@ index ccbc35479684..c6349f5c2c3d 100644
  #define EFI_GLOBAL_VARIABLE_GUID		EFI_GUID(0x8be4df61, 0x93ca, 0x11d2,  0xaa, 0x0d, 0x00, 0xe0, 0x98, 0x03, 0x2b, 0x8c)
  #define UV_SYSTEM_TABLE_GUID			EFI_GUID(0x3b13a7d4, 0x633e, 0x11dd,  0x93, 0xec, 0xda, 0x25, 0x56, 0xd8, 0x95, 0x93)
  #define LINUX_EFI_CRASH_GUID			EFI_GUID(0xcfc8fc79, 0xbe2e, 0x4ddc,  0x97, 0xf0, 0x9f, 0x98, 0xbf, 0xe2, 0x98, 0xa0)
-@@ -832,6 +835,10 @@ extern int __init parse_efi_signature_list(
+@@ -838,6 +841,10 @@ extern int __init parse_efi_signature_list(
  	const void *data, size_t size,
  	efi_element_handler_t (*get_handler_for_guid)(const efi_guid_t *));
  
@@ -67967,10 +67457,10 @@ index ccbc35479684..c6349f5c2c3d 100644
   * We play games with efi_enabled so that the compiler will, if
   * possible, remove EFI-related code altogether.
 diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 485df9c2dbdd..b140d4793da7 100644
+index f5c95195de03..1fbcbf902a55 100644
 --- a/include/linux/mm.h
 +++ b/include/linux/mm.h
-@@ -378,7 +378,7 @@ enum {
+@@ -367,7 +367,7 @@ enum {
  	DECLARE_VMA_BIT_ALIAS(SHADOW_STACK, HIGH_ARCH_6),
  #endif
  	DECLARE_VMA_BIT_ALIAS(SAO, ARCH_1),		/* Strong Access Ordering (powerpc) */
@@ -67979,15 +67469,15 @@ index 485df9c2dbdd..b140d4793da7 100644
  	DECLARE_VMA_BIT_ALIAS(SPARC_ADI, ARCH_1),	/* sparc64 */
  	DECLARE_VMA_BIT_ALIAS(ARM64_BTI, ARCH_1),	/* arm64 */
  	DECLARE_VMA_BIT_ALIAS(ARCH_CLEAR, ARCH_1),	/* sparc64, arm64 */
-@@ -472,6 +472,8 @@ enum {
+@@ -470,7 +470,7 @@ enum {
+ #endif
+ #if defined(CONFIG_PPC64)
  #define VM_SAO		INIT_VM_FLAG(SAO)
- #elif defined(CONFIG_PARISC)
+-#elif defined(CONFIG_PARISC)
++#elif defined(CONFIG_PARISC) || defined(CONFIG_IA64)
  #define VM_GROWSUP	INIT_VM_FLAG(GROWSUP)
-+#elif defined(CONFIG_IA64)
-+#define VM_GROWSUP	INIT_VM_FLAG(GROWSUP)
+ #define VMA_GROWSUP	mk_vma_flags(VMA_GROWSUP_BIT)
  #elif defined(CONFIG_SPARC64)
- #define VM_SPARC_ADI	INIT_VM_FLAG(SPARC_ADI)
- #define VM_ARCH_CLEAR	INIT_VM_FLAG(ARCH_CLEAR)
 diff --git a/include/linux/moduleparam.h b/include/linux/moduleparam.h
 index 075f28585074..04f141a9f380 100644
 --- a/include/linux/moduleparam.h
@@ -68002,23 +67492,23 @@ index 075f28585074..04f141a9f380 100644
  #else
  #define __moduleparam_const const
 diff --git a/include/trace/events/mmflags.h b/include/trace/events/mmflags.h
-index a6e5a44c9b42..3eef55d2d43d 100644
+index 942746e4de15..c141d300dbba 100644
 --- a/include/trace/events/mmflags.h
 +++ b/include/trace/events/mmflags.h
-@@ -174,7 +174,7 @@ IF_HAVE_PG_ARCH_3(arch_3)
+@@ -166,7 +166,7 @@ IF_HAVE_PG_ARCH_3(arch_3)
  
  #if defined(CONFIG_PPC64)
  #define __VM_ARCH_SPECIFIC_1 {VM_SAO,     "sao"           }
 -#elif defined(CONFIG_PARISC)
 +#elif defined(CONFIG_PARISC) || defined(CONFIG_IA64)
  #define __VM_ARCH_SPECIFIC_1 {VM_GROWSUP,	"growsup"	}
- #elif !defined(CONFIG_MMU)
- #define __VM_ARCH_SPECIFIC_1 {VM_MAPPED_COPY,"mappedcopy"	}
+ #elif defined(CONFIG_SPARC64)
+ #define __VM_ARCH_SPECIFIC_1 {VM_SPARC_ADI, "adi"		}
 diff --git a/kernel/cpu.c b/kernel/cpu.c
-index b3c8553d7bd6..d3d1cad78f3e 100644
+index cb08b1784f54..dea934977954 100644
 --- a/kernel/cpu.c
 +++ b/kernel/cpu.c
-@@ -1685,6 +1685,9 @@ static int cpu_up(unsigned int cpu, enum cpuhp_state target)
+@@ -1684,6 +1684,9 @@ static int cpu_up(unsigned int cpu, enum cpuhp_state target)
  	if (!cpu_possible(cpu)) {
  		pr_err("can't online cpu %d because it is not configured as may-hotadd at boot time\n",
  		       cpu);
@@ -68029,10 +67519,10 @@ index b3c8553d7bd6..d3d1cad78f3e 100644
  	}
  
 diff --git a/kernel/fork.c b/kernel/fork.c
-index 13e38e89a1f3..594c24cb6adf 100644
+index 67270eed6609..8c35c41e1e1e 100644
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -2976,7 +2976,7 @@ static inline bool clone3_stack_valid(struct kernel_clone_args *kargs)
+@@ -3067,7 +3067,7 @@ static inline bool clone3_stack_valid(struct kernel_clone_args *kargs)
  		if (!access_ok((void __user *)kargs->stack, kargs->stack_size))
  			return false;
  
@@ -68042,10 +67532,10 @@ index 13e38e89a1f3..594c24cb6adf 100644
  #endif
  	}
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 96226707c2f6..d32a3d49fb73 100644
+index 0547007085be..ee90e3ea6da7 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -9299,9 +9299,9 @@ void normalize_rt_tasks(void)
+@@ -9426,9 +9426,9 @@ void normalize_rt_tasks(void)
  
  #endif /* CONFIG_MAGIC_SYSRQ */
  
@@ -68057,7 +67547,7 @@ index 96226707c2f6..d32a3d49fb73 100644
   *
   * They can only be called when the whole system has been
   * stopped - every CPU needs to be quiescent, and no scheduling
-@@ -9323,7 +9323,30 @@ struct task_struct *curr_task(int cpu)
+@@ -9450,7 +9450,30 @@ struct task_struct *curr_task(int cpu)
  	return cpu_curr(cpu);
  }
  
@@ -68090,10 +67580,10 @@ index 96226707c2f6..d32a3d49fb73 100644
  #ifdef CONFIG_CGROUP_SCHED
  /* task_group_lock serializes the addition/removal of task groups */
 diff --git a/kernel/sysctl.c b/kernel/sysctl.c
-index c9efb17cc255..5ce2baf175ed 100644
+index efec2e304b4a..55dbb668aa07 100644
 --- a/kernel/sysctl.c
 +++ b/kernel/sysctl.c
-@@ -1415,6 +1415,15 @@ static const struct ctl_table sysctl_subsys_table[] = {
+@@ -1400,6 +1400,15 @@ static const struct ctl_table sysctl_subsys_table[] = {
  		.proc_handler	= proc_dointvec,
  	},
  #endif
@@ -68110,10 +67600,10 @@ index c9efb17cc255..5ce2baf175ed 100644
  
  int __init sysctl_init_bases(void)
 diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 1244dcac2294..af6d9e862700 100644
+index ad803ac4bd3a..e96fb6117e18 100644
 --- a/lib/Kconfig.debug
 +++ b/lib/Kconfig.debug
-@@ -830,7 +830,7 @@ config SHRINKER_DEBUG
+@@ -826,7 +826,7 @@ config SHRINKER_DEBUG
  
  config DEBUG_STACK_USAGE
  	bool "Stack utilization instrumentation"
@@ -68123,7 +67613,7 @@ index 1244dcac2294..af6d9e862700 100644
  	  Enables the display of the minimum amount of free stack which each
  	  task has ever had available in the sysrq-T and sysrq-P debug output.
 diff --git a/lib/decompress_unxz.c b/lib/decompress_unxz.c
-index 05d5cb490a44..1638a1ee280c 100644
+index 9ccded9934c6..9a91e3dcca77 100644
 --- a/lib/decompress_unxz.c
 +++ b/lib/decompress_unxz.c
 @@ -141,6 +141,9 @@
@@ -68152,11 +67642,47 @@ index 20aa459bfb3e..8968e2b8a12e 100644
  config XZ_DEC_ARM
  	bool "ARM BCJ filter decoder" if EXPERT
  	default y
+diff --git a/mm/char-mem.c b/mm/char-mem.c
+index 53ce0034a4c1..a83538d08de9 100644
+--- a/mm/char-mem.c
++++ b/mm/char-mem.c
+@@ -32,6 +32,9 @@
+ #include <linux/security.h>
+ 
+ #include "internal.h"
++#ifdef CONFIG_IA64
++# include <linux/efi.h>
++#endif
+ 
+ #define DEVMEM_MINOR	1
+ #define DEVPORT_MINOR	4
+@@ -257,6 +260,13 @@ int __weak phys_mem_access_prot_allowed(struct file *file,
+ #ifdef pgprot_noncached
+ static int uncached_access(struct file *file, phys_addr_t addr)
+ {
++#if defined(CONFIG_IA64)
++	/*
++	 * On ia64, we ignore O_DSYNC because we cannot tolerate memory
++	 * attribute aliases.
++	 */
++	return !(efi_mem_attributes(addr) & EFI_MEMORY_WB);
++#else
+ 	/*
+ 	 * Accessing memory above the top the kernel knows about or through a
+ 	 * file pointer
+@@ -265,6 +275,7 @@ static int uncached_access(struct file *file, phys_addr_t addr)
+ 	if (file->f_flags & O_DSYNC)
+ 		return 1;
+ 	return addr >= __pa(high_memory);
++#endif
+ }
+ #endif
+ 
 diff --git a/mm/vma.c b/mm/vma.c
-index 9eea2850818a..2d538f0239ca 100644
+index da7f3b077007..74df78aebedd 100644
 --- a/mm/vma.c
 +++ b/mm/vma.c
-@@ -3109,9 +3109,9 @@ static int acct_stack_growth(struct vm_area_struct *vma,
+@@ -3453,9 +3453,9 @@ static int acct_stack_growth(struct vm_area_struct *vma,
  	return 0;
  }
  
@@ -68262,10 +67788,10 @@ index 000000000000..2a19bb1db4ab
 +#define MAP_32BIT	0
 +#endif
 diff --git a/usr/include/Makefile b/usr/include/Makefile
-index ee69dd9d970e..6cb3999b0312 100644
+index 8b4133d38da2..1477521d5643 100644
 --- a/usr/include/Makefile
 +++ b/usr/include/Makefile
-@@ -54,6 +54,12 @@ ifneq ($(filter arc openrisc xtensa nios2, $(UAPI_ARCH)),)
+@@ -55,6 +55,12 @@ ifneq ($(filter arc openrisc xtensa nios2, $(UAPI_ARCH)),)
  no-header-test += linux/bpf_perf_event.h
  endif
  
@@ -68279,5 +67805,5 @@ index ee69dd9d970e..6cb3999b0312 100644
  no-header-test += asm/uctx.h
  no-header-test += asm/fbio.h
 -- 
-2.25.1
+2.34.1
 

@@ -1,0 +1,42 @@
+From 2274393e6e4640093f8c57e60a38ebc574d8cf43 Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Sat, 21 Nov 2026 00:29:38 +0100
+Subject: [PATCH 189/203] ia64: Set rbs_bot for threads created on their own
+ stack
+
+copy_thread() points a child created with a user stack (clone2, as
+used by pthread_create()) at an RBS starting at the base of that stack,
+but leaves thread.rbs_bot inherited from the parent, i.e. the bottom of
+the main thread's RBS in region 3.
+
+ia64_perf_output_ustack() rejects a dump whose ar.bspstore is below
+rbs_bot, so "perf record --call-graph dwarf" got no user stack at all
+for every thread but the main one, with a WARN_ON_ONCE:
+
+  WARNING: arch/ia64/kernel/perf_regs.c:241 at ia64_perf_output_ustack+0x1c0/0x3c0, CPU#2: Renderer/1510
+
+Set rbs_bot to the base of the child's stack.
+
+Fixes: dbd256f76c14 ("ia64: perf: Dump the register backing store with the user stack")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ arch/ia64/kernel/process.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/arch/ia64/kernel/process.c b/arch/ia64/kernel/process.c
+index ef60685831ef..a4e6c098223e 100644
+--- a/arch/ia64/kernel/process.c
++++ b/arch/ia64/kernel/process.c
+@@ -458,6 +458,8 @@ copy_thread(struct task_struct *p, const struct kernel_clone_args *args)
+ 		child_ptregs->ar_bspstore = user_stack_base;
+ 		child_ptregs->ar_rnat = 0;
+ 		child_ptregs->loadrs = 0;
++		/* The child's RBS starts at the base of its own stack. */
++		p->thread.rbs_bot = user_stack_base;
+ 	}
+ 	child_stack->ar_bspstore = child_rbs + rbs_size;
+ 	child_stack->b0 = (unsigned long) &ia64_ret_from_clone;
+-- 
+2.34.1
+

@@ -1,7 +1,7 @@
-From 98bcb16d5ae572e937e223a3145aebc62a632164 Mon Sep 17 00:00:00 2001
+From eb0f2d871258b6d950467562e95535d7d29c2282 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 27 Oct 2023 13:11:38 +0200
-Subject: [PATCH 002/136] Revert "lib/raid6: Drop IA64 support"
+Subject: [PATCH 002/203] Revert "lib/raid6: Drop IA64 support"
 
 Not exactly a revert of b089ea3cc30de85ea7e20aa66500feb4082dfbf7
 anymore due to post-v7.1 commits:
@@ -20,10 +20,10 @@ This reverts commit b089ea3cc30de85ea7e20aa66500feb4082dfbf7.
  4 files changed, 18 insertions(+), 2 deletions(-)
 
 diff --git a/lib/raid/raid6/Makefile b/lib/raid/raid6/Makefile
-index 038d6c74d1ba..7ee5c57b5aa4 100644
+index 0bfc20a60ae9..427ae0d7411b 100644
 --- a/lib/raid/raid6/Makefile
 +++ b/lib/raid/raid6/Makefile
-@@ -11,7 +11,8 @@ obj-$(CONFIG_RAID6_PQ)		+= raid6_pq.o tests/
+@@ -13,7 +13,8 @@ obj-$(CONFIG_RAID6_PQ)		+= raid6_pq.o tests/
  raid6_pq-y			+= algos.o tables.o
  
  # generic integer generation and recovery implementation
@@ -33,7 +33,7 @@ index 038d6c74d1ba..7ee5c57b5aa4 100644
  raid6_pq-y			+= recov.o
  
  # architecture-specific generation and recovery implementations:
-@@ -99,7 +100,7 @@ $(obj)/tables.c: $(obj)/mktables FORCE
+@@ -97,7 +98,7 @@ $(obj)/tables.c: $(obj)/mktables FORCE
  quiet_cmd_unroll = UNROLL  $@
        cmd_unroll = $(AWK) -v N=$* -f $(src)/unroll.awk < $< > $@
  
@@ -43,10 +43,10 @@ index 038d6c74d1ba..7ee5c57b5aa4 100644
  	$(call if_changed,unroll)
  
 diff --git a/lib/raid/raid6/algos.c b/lib/raid/raid6/algos.c
-index 6f5c89ab2b17..19e3c489d14c 100644
+index 011aa9d0eb3c..5c928a01b96c 100644
 --- a/lib/raid/raid6/algos.c
 +++ b/lib/raid/raid6/algos.c
-@@ -292,6 +292,10 @@ void __init raid6_algo_add_default(void)
+@@ -281,6 +281,10 @@ void __init raid6_algo_add_default(void)
  	raid6_algo_add(&raid6_intx2);
  	raid6_algo_add(&raid6_intx4);
  	raid6_algo_add(&raid6_intx8);
@@ -95,5 +95,5 @@ index e63bd5a9c2ed..f38f84838507 100644
 +
 +#endif
 -- 
-2.25.1
+2.34.1
 

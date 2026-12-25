@@ -1,7 +1,7 @@
-From 6ea9ca31cb3a30bf6b857f04341e9b1f45c674ee Mon Sep 17 00:00:00 2001
+From 4e60f7c18349a65e7329beaa426325000b7176c0 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Tue, 25 Mar 2025 10:21:52 +0100
-Subject: [PATCH 065/136] Revert "vmlinux.lds.h: Remove entry to place
+Subject: [PATCH 065/203] Revert "vmlinux.lds.h: Remove entry to place
  init_task onto init_stack"
 
 ia64 still selects ARCH_TASK_STRUCT_ON_STACK, so we keep this.
@@ -16,10 +16,10 @@ This reverts commit 2ec01bd7152f80795eab7b48706aa5db8d4a286a.
  1 file changed, 1 insertion(+)
 
 diff --git a/include/asm-generic/vmlinux.lds.h b/include/asm-generic/vmlinux.lds.h
-index 5659f4b5a125..774f489c9ed3 100644
+index ba2d8234aecb..1d778522310b 100644
 --- a/include/asm-generic/vmlinux.lds.h
 +++ b/include/asm-generic/vmlinux.lds.h
-@@ -427,6 +427,7 @@
+@@ -431,6 +431,7 @@
  	__start_init_stack = .;						\
  	init_thread_union = .;						\
  	init_stack = .;							\
@@ -28,5 +28,5 @@ index 5659f4b5a125..774f489c9ed3 100644
  	. = __start_init_stack + THREAD_SIZE;				\
  	__end_init_stack = .;
 -- 
-2.25.1
+2.34.1
 

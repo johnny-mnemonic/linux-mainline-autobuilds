@@ -1,7 +1,7 @@
-From 43265c0bedc996d1fb99155ce96b1a773515b6bf Mon Sep 17 00:00:00 2001
+From d95e437e68231853b59d24ea130e69a160420988 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 27 Jan 2025 15:43:18 +0100
-Subject: [PATCH 054/136] Partially revert "x86/efistub: Drop long obsolete UGA
+Subject: [PATCH 054/203] Partially revert "x86/efistub: Drop long obsolete UGA
  support"
 
 ia64 still has an implementation for efi_systab_show_arch(), so although
@@ -9,38 +9,69 @@ no issues were observed on an rx2620 without this partial revert, it could
 still be needed for some other machine or boot loader.
 
 This partially reverts commit 144d52dd8fc83a082a275e1b663e7454d2b616a4.
+
+Also adapt efi_systab_show_arch() accordingly.
 ---
+ arch/ia64/kernel/efi.c     | 9 +++++----
  drivers/firmware/efi/efi.c | 3 +++
  include/linux/efi.h        | 2 ++
- 2 files changed, 5 insertions(+)
+ 3 files changed, 10 insertions(+), 4 deletions(-)
 
+diff --git a/arch/ia64/kernel/efi.c b/arch/ia64/kernel/efi.c
+index b52d4865c3cb..5f83a70c6f17 100644
+--- a/arch/ia64/kernel/efi.c
++++ b/arch/ia64/kernel/efi.c
+@@ -33,6 +33,7 @@
+ #include <linux/efi.h>
+ #include <linux/kexec.h>
+ #include <linux/mm.h>
++#include <linux/sysfs.h>
+ 
+ #include <asm/efi.h>
+ #include <asm/io.h>
+@@ -1353,11 +1354,11 @@ vmcore_find_descriptor_size (unsigned long address)
+ }
+ #endif
+ 
+-char *efi_systab_show_arch(char *str)
++int efi_systab_show_arch(int offset, char *buf)
+ {
+ 	if (mps_phys != EFI_INVALID_TABLE_ADDR)
+-		str += sprintf(str, "MPS=0x%lx\n", mps_phys);
++		offset += sysfs_emit_at(buf, offset, "MPS=0x%lx\n", mps_phys);
+ 	if (hcdp_phys != EFI_INVALID_TABLE_ADDR)
+-		str += sprintf(str, "HCDP=0x%lx\n", hcdp_phys);
+-	return str;
++		offset += sysfs_emit_at(buf, offset, "HCDP=0x%lx\n", hcdp_phys);
++	return offset;
+ }
 diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
-index a9f5dbf770e3..8af49346750a 100644
+index f91d2abcc9f4..d2a8dd004454 100644
 --- a/drivers/firmware/efi/efi.c
 +++ b/drivers/firmware/efi/efi.c
-@@ -152,6 +152,9 @@ static ssize_t systab_show(struct kobject *kobj,
+@@ -145,6 +145,9 @@ static ssize_t systab_show(struct kobject *kobj,
  	if (efi.smbios != EFI_INVALID_TABLE_ADDR)
- 		str += sprintf(str, "SMBIOS=0x%lx\n", efi.smbios);
+ 		offset += sysfs_emit_at(buf, offset, "SMBIOS=0x%lx\n", efi.smbios);
  
 +	if (IS_ENABLED(CONFIG_IA64))
-+		str = efi_systab_show_arch(str);
++		offset = efi_systab_show_arch(offset, buf);
 +
- 	return str - buf;
+ 	return offset;
  }
  
 diff --git a/include/linux/efi.h b/include/linux/efi.h
-index 1da8c84bbe26..70a6efda6f12 100644
+index 9b9174a4c3e7..ce8e8f2f0de9 100644
 --- a/include/linux/efi.h
 +++ b/include/linux/efi.h
-@@ -1280,6 +1280,8 @@ struct linux_efi_memreserve {
+@@ -1326,6 +1326,8 @@ struct linux_efi_memreserve {
  
  void __init efi_arch_mem_reserve(phys_addr_t addr, u64 size);
  
-+char *efi_systab_show_arch(char *str);
++int efi_systab_show_arch(int offset, char *buf);
 +
  /*
   * The LINUX_EFI_MOK_VARIABLE_TABLE_GUID config table can be provided
   * to the kernel by an EFI boot loader. The table contains a packed
 -- 
-2.25.1
+2.34.1
 

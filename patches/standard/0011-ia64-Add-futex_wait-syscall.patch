@@ -1,7 +1,7 @@
-From a13256fc5862a8a9a65485b7e980e173f17a0be9 Mon Sep 17 00:00:00 2001
+From 9c23c626154f75c241e4bdcd86f931d65348d1aa Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 9 Nov 2023 17:31:05 +0100
-Subject: [PATCH 011/136] ia64: Add futex_wait() syscall
+Subject: [PATCH 011/203] ia64: Add futex_wait() syscall
 
 futex_wait() was added after ia64 was removed from the kernel.
 
@@ -20,5 +20,5 @@ index 99f3ff75e7fc..915146e745fc 100644
  454	common	futex_wake			sys_futex_wake
 +455	common	futex_wait			sys_futex_wait
 -- 
-2.25.1
+2.34.1
 

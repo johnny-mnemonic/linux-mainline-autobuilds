@@ -1,7 +1,7 @@
-From 365506dba16f658027581631626f4733d3e78b02 Mon Sep 17 00:00:00 2001
+From 6aaa70b8016af5220f3d78761866fe7532f65aed Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Wed, 26 Mar 2025 12:46:45 +0100
-Subject: [PATCH 067/136] ia64: handle "cpufreq: Remove cpufreq_generic_attrs"
+Subject: [PATCH 067/203] ia64: handle "cpufreq: Remove cpufreq_generic_attrs"
 
 See 486729c6012042c486db2a5e4d5dd034fb1d3f3c.
 
@@ -23,5 +23,5 @@ index f692729068f5..a996633ba093 100644
  
  
 -- 
-2.25.1
+2.34.1
 

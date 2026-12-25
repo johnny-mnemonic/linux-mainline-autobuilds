@@ -1,0 +1,33 @@
+From 925ab2ba622f867c21afa8f49ca482122bb77297 Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Wed, 23 Dec 2026 15:04:52 +0100
+Subject: [PATCH 191/203] ia64: perf: Sync perf_reg_validate() prototype for
+ extra argument
+
+Commit a2c64c74c029 ("perf: Enhance perf_reg_validate() with
+simd_enabled argument") added an extra argument to the
+perf_reg_validate() prototype, "simd_enabled".
+
+Add this argument to the ia64 implementation of perf_regs to fix build.
+
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ arch/ia64/kernel/perf_regs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/ia64/kernel/perf_regs.c b/arch/ia64/kernel/perf_regs.c
+index fbd2383cc14b..a779310ab3ea 100644
+--- a/arch/ia64/kernel/perf_regs.c
++++ b/arch/ia64/kernel/perf_regs.c
+@@ -20,7 +20,7 @@ u64 perf_reg_abi(struct task_struct *tsk)
+ 	return PERF_SAMPLE_REGS_ABI_64;
+ }
+ 
+-int perf_reg_validate(u64 mask)
++int perf_reg_validate(u64 mask, bool simd_enabled)
+ {
+ 	if (!mask)
+ 		return -EINVAL;
+-- 
+2.34.1
+

@@ -1,7 +1,7 @@
-From 3ca63a9adfaa9d73562874f6523fddd7633c4b63 Mon Sep 17 00:00:00 2001
+From 0364951d4b66c43c61ab57567583fc6954a4c74a Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 20 Mar 2026 20:10:33 +0100
-Subject: [PATCH 112/136] ia64: Add xattr *at family syscalls
+Subject: [PATCH 112/203] ia64: Add xattr *at family syscalls
 
 setxattrat(), getxattrat(), listxattrat(), and removexattrat() were
 added after ia64 was removed from the kernel.
@@ -25,5 +25,5 @@ index f3e0ece43d34..88b694ac4540 100644
 +465	common	listxattrat			sys_listxattrat
 +466	common	removexattrat			sys_removexattrat
 -- 
-2.25.1
+2.34.1
 

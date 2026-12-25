@@ -1,7 +1,7 @@
-From f193e7e635a2b8e3e286c5a6d67bc800db718e69 Mon Sep 17 00:00:00 2001
+From 4b790323ba953ed4641af8eb80cb0fd8f659453c Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Sun, 2 Jun 2024 10:03:49 +0200
-Subject: [PATCH 026/136] Revert "mm: remove guard around pgd_offset_k() macro"
+Subject: [PATCH 026/203] Revert "mm: remove guard around pgd_offset_k() macro"
 
 This reverts commit 5b0a67008b0d608bb7585fe4c3c0c09d5ceaf1c9.
 ---
@@ -9,10 +9,10 @@ This reverts commit 5b0a67008b0d608bb7585fe4c3c0c09d5ceaf1c9.
  1 file changed, 2 insertions(+)
 
 diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-index 2981e386da7b..734a95b3394d 100644
+index 31fa789c6c1e..ca60ad115bbb 100644
 --- a/include/linux/pgtable.h
 +++ b/include/linux/pgtable.h
-@@ -153,7 +153,9 @@ static inline pgd_t *pgd_offset_pgd(pgd_t *pgd, unsigned long address)
+@@ -154,7 +154,9 @@ static inline pgd_t *pgd_offset_pgd(pgd_t *pgd, unsigned long address)
   * a shortcut which implies the use of the kernel's pgd, instead
   * of a process's
   */
@@ -23,5 +23,5 @@ index 2981e386da7b..734a95b3394d 100644
  /*
   * In many cases it is known that a virtual address is mapped at PMD or PTE
 -- 
-2.25.1
+2.34.1
 

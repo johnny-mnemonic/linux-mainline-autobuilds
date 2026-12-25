@@ -1,7 +1,7 @@
-From 0a48800cea2c894612ad2e3307d9c2bee16e4098 Mon Sep 17 00:00:00 2001
+From 809c6ebcfbea621bf3f75cfd34a0e8e10570c008 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Wed, 17 Dec 2025 22:08:25 +0100
-Subject: [PATCH 095/136] ia64/mm: Remove redundant VM_*_BIT declarations
+Subject: [PATCH 095/203] ia64/mm: Remove redundant VM_*_BIT declarations
 
 Commit 2b6a3f061f11 ("mm: declare VMA flags by bit") declares VMA
 flags by bit.
@@ -53,5 +53,5 @@ index 9024a29207b1..eb70dd91195b 100644
  		goto bad_area;
  
 -- 
-2.25.1
+2.34.1
 

@@ -1,7 +1,7 @@
-From 690813e8caa9e32e294cc344efd07fddb823274a Mon Sep 17 00:00:00 2001
+From a9e80a7e8aa1c68a61ed829f4f197aeaceb0fedd Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 31 Oct 2023 19:51:09 +0100
-Subject: [PATCH 007/136] ia64: Remove unused syscall_lookup_dcookie
+Subject: [PATCH 007/203] ia64: Remove unused syscall_lookup_dcookie
 
 lookup_dcookie was removed on other architectures after ia64 was
 dropped.
@@ -23,5 +23,5 @@ index 83d8609aec03..ee4311d08593 100644
  215	common	io_destroy			sys_io_destroy
  216	common	io_getevents			sys_io_getevents
 -- 
-2.25.1
+2.34.1
 

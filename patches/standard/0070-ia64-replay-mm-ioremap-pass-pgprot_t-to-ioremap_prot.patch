@@ -1,7 +1,7 @@
-From f28f2cbac0e1ae96dd17463a631839002ef60338 Mon Sep 17 00:00:00 2001
+From c0cdcdc7654c55f40c6f76bbba2e03d2a3209c31 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Thu, 3 Apr 2025 00:12:58 +0200
-Subject: [PATCH 070/136] ia64: replay "mm/ioremap: pass pgprot_t to
+Subject: [PATCH 070/203] ia64: replay "mm/ioremap: pass pgprot_t to
  ioremap_prot() instead [...]"
 
 See 86758b504864913233f6a16076184ba784cd4466.
@@ -32,5 +32,5 @@ index 711b6abc822e..58f9456914d6 100644
  	return __ioremap_uc(phys_addr);
  }
 -- 
-2.25.1
+2.34.1
 

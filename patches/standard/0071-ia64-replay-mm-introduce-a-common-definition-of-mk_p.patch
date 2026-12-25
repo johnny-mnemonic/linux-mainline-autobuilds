@@ -1,7 +1,7 @@
-From 10cabea403c82845453e5469ec13d3c38dc5b578 Mon Sep 17 00:00:00 2001
+From b115d426c1a350cae355ad4106e473d605f67cf4 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Thu, 5 Jun 2025 15:54:08 +0200
-Subject: [PATCH 071/136] ia64: replay "mm: introduce a common definition of
+Subject: [PATCH 071/203] ia64: replay "mm: introduce a common definition of
  mk_pte()"
 
 See cb5b13cd6c9237fe5ac978b22453eb3fa098a8d6.
@@ -49,5 +49,5 @@ index 9be2d2ba6016..7542a4badf06 100644
  #define mk_pte_phys(physpage, pgprot) \
  ({ pte_t __pte; pte_val(__pte) = physpage + pgprot_val(pgprot); __pte; })
 -- 
-2.25.1
+2.34.1
 

@@ -1,0 +1,46 @@
+From 367558030d0e8423cad2391dccc1e876c8826f6b Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Tue, 17 Nov 2026 15:39:05 +0100
+Subject: [PATCH 173/203] ia64: unwind: Refuse a nested unwind on a CPU that
+ holds unw.lock
+
+find_save_locs() takes unw.lock with interrupts off and calls kmalloc
+in build_script(). With a kmem tracepoint enabled, that kmalloc fires
+the probe, and a probe that unwinds, such as ftrace's stacktrace option,
+takes unw.lock again on the same CPU and deadlocks. The perf callchain
+guard only covers perf, so it does not help here.
+
+Check unw_lock_held_this_cpu() on entry to find_save_locs() and fail the
+step with -1, the same result as a bad ip. The outer walk ends and
+stacks for events fired inside the unwinder come back empty.
+
+Assisted-by: Claude:claude-haiku-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ arch/ia64/kernel/unwind.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/arch/ia64/kernel/unwind.c b/arch/ia64/kernel/unwind.c
+index 4efb2e62e0cb..17f9e1704733 100644
+--- a/arch/ia64/kernel/unwind.c
++++ b/arch/ia64/kernel/unwind.c
+@@ -1901,6 +1901,16 @@ find_save_locs (struct unw_frame_info *info)
+ 	struct unw_script *scr;
+ 	unsigned long flags = 0;
+ 
++	/*
++	 * Nested unwind: this CPU already holds unw.lock in build_script() (a
++	 * kmalloc there can fire a tracepoint whose stacktrace unwinds again).
++	 * Taking unw.lock again would deadlock on this CPU, so fail the step.
++	 */
++	if (unw_lock_held_this_cpu()) {
++		info->rp_loc = NULL;
++		return -1;
++	}
++
+ 	if ((info->ip & (local_cpu_data->unimpl_va_mask | 0xf)) || info->ip < TASK_SIZE) {
+ 		/* don't let obviously bad addresses pollute the cache */
+ 		/* FIXME: should really be level 0 but it occurs too often. KAO */
+-- 
+2.34.1
+

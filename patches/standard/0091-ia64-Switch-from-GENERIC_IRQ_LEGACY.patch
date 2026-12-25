@@ -1,7 +1,7 @@
-From 314fb347d9daaf8aeef857ab7450dbc48d2fc085 Mon Sep 17 00:00:00 2001
+From ca7535619cf9dc8bd11f083af8f55f4c3d932bff Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 14 Nov 2025 19:37:51 +0100
-Subject: [PATCH 091/136] ia64: Switch from GENERIC_IRQ_LEGACY
+Subject: [PATCH 091/203] ia64: Switch from GENERIC_IRQ_LEGACY
 
 GENERIC_IRQ_LEGACY was removed in commit 3c716487936a ("genirq: Remove
 GENERIC_IRQ_LEGACY").
@@ -57,5 +57,5 @@ index c94e0bec3d72..8a0171d947e4 100644
  }
  
 -- 
-2.25.1
+2.34.1
 

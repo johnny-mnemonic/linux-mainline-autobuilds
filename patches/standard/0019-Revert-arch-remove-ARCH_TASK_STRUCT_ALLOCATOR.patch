@@ -1,7 +1,7 @@
-From df06a2dd26502b1af96a65ddf76522ea2fa05524 Mon Sep 17 00:00:00 2001
+From b8f01f96e8e2c3197c64d0335e483335fb702ce2 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 11 Jan 2024 16:45:16 +0100
-Subject: [PATCH 019/136] Revert "arch: remove ARCH_TASK_STRUCT_ALLOCATOR"
+Subject: [PATCH 019/203] Revert "arch: remove ARCH_TASK_STRUCT_ALLOCATOR"
 
 This reverts commit 3888750e21ccb909051c810cc79fcc0650a740f8.
 ---
@@ -10,10 +10,10 @@ This reverts commit 3888750e21ccb909051c810cc79fcc0650a740f8.
  2 files changed, 13 insertions(+)
 
 diff --git a/arch/Kconfig b/arch/Kconfig
-index 956b78d33a49..d0427da035f3 100644
+index 4ac4868c814d..e40f3def0c70 100644
 --- a/arch/Kconfig
 +++ b/arch/Kconfig
-@@ -368,8 +368,17 @@ config ARCH_HAS_CPU_PASID
+@@ -391,8 +391,17 @@ config ARCH_HAS_CPU_PASID
  	bool
  	select IOMMU_MM_DATA
  
@@ -32,10 +32,10 @@ index 956b78d33a49..d0427da035f3 100644
  	  An architecture should select this to provide hardened usercopy
  	  knowledge about what region of the thread_struct should be
 diff --git a/kernel/fork.c b/kernel/fork.c
-index 4c34d7a308c9..9b60b091d19d 100644
+index 329c1b255ba4..2893ec21b373 100644
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -857,6 +857,7 @@ static void __init set_max_threads(unsigned int max_threads_suggested)
+@@ -843,6 +843,7 @@ static void __init set_max_threads(unsigned int max_threads_suggested)
  int arch_task_struct_size __read_mostly;
  #endif
  
@@ -43,7 +43,7 @@ index 4c34d7a308c9..9b60b091d19d 100644
  static void __init task_struct_whitelist(unsigned long *offset, unsigned long *size)
  {
  	/* Fetch thread_struct whitelist for the architecture. */
-@@ -871,10 +872,12 @@ static void __init task_struct_whitelist(unsigned long *offset, unsigned long *s
+@@ -857,10 +858,12 @@ static void __init task_struct_whitelist(unsigned long *offset, unsigned long *s
  	else
  		*offset += offsetof(struct task_struct, thread);
  }
@@ -56,7 +56,7 @@ index 4c34d7a308c9..9b60b091d19d 100644
  #ifndef ARCH_MIN_TASKALIGN
  #define ARCH_MIN_TASKALIGN	0
  #endif
-@@ -887,6 +890,7 @@ void __init fork_init(void)
+@@ -874,6 +877,7 @@ void __init fork_init(void)
  			arch_task_struct_size, align,
  			SLAB_PANIC|SLAB_ACCOUNT,
  			useroffset, usersize, NULL);
@@ -65,5 +65,5 @@ index 4c34d7a308c9..9b60b091d19d 100644
  	/* do the arch specific task caches init */
  	arch_task_cache_init();
 -- 
-2.25.1
+2.34.1
 

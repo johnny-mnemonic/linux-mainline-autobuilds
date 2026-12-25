@@ -1,7 +1,7 @@
-From f800815ef1bb12a1e9230a1c0507d92c21ac707d Mon Sep 17 00:00:00 2001
+From 5114a06ba7d4bc259e99eb3b0bf6d70ec65a1d43 Mon Sep 17 00:00:00 2001
 From: Mingcong Bai <jeffbai@aosc.io>
 Date: Thu, 4 Sep 2025 15:37:32 +0800
-Subject: [PATCH 083/136] ACPI: processor_idle: Fix build with CONFIG_WERROR
+Subject: [PATCH 083/203] ACPI: processor_idle: Fix build with CONFIG_WERROR
 
 When WERROR is enabled, build fails with the following error:
 
@@ -18,10 +18,10 @@ Signed-off-by: Mingcong Bai <jeffbai@aosc.io>
  1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/acpi/processor_idle.c b/drivers/acpi/processor_idle.c
-index 4482cf28f56a..6a034ecd9c4c 100644
+index 264739a35aa8..93af71aebd25 100644
 --- a/drivers/acpi/processor_idle.c
 +++ b/drivers/acpi/processor_idle.c
-@@ -695,8 +695,9 @@ static int __cpuidle acpi_idle_enter(struct cpuidle_device *dev,
+@@ -699,8 +699,9 @@ static int __cpuidle acpi_idle_enter(struct cpuidle_device *dev,
  		}
  	}
  
@@ -34,5 +34,5 @@ index 4482cf28f56a..6a034ecd9c4c 100644
  	acpi_idle_do_entry(cx);
  
 -- 
-2.25.1
+2.34.1
 

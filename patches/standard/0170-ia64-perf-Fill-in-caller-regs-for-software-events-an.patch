@@ -1,0 +1,43 @@
+From 1a3505d6a786413534083ef376a4f4847583283c Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Tue, 17 Nov 2026 14:01:37 +0100
+Subject: [PATCH 170/203] ia64: perf: Fill in caller regs for software events
+ and tracepoints
+
+Software events and tracepoints call perf_arch_fetch_caller_regs() to
+build a fake pt_regs for the sample. Without an ia64 definition the
+generic empty stub leaves the regs unset, so these samples had ip 0.
+
+Set cr_iip to the bundle-aligned caller address and cr_ipsr to 0
+(cpl 0, not user, ri 0). Only those two fields are read from fake regs.
+
+Assisted-by: Claude:claude-haiku-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ arch/ia64/include/asm/perf_event.h | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/arch/ia64/include/asm/perf_event.h b/arch/ia64/include/asm/perf_event.h
+index 40a51bc07b99..23de27a83019 100644
+--- a/arch/ia64/include/asm/perf_event.h
++++ b/arch/ia64/include/asm/perf_event.h
+@@ -38,4 +38,16 @@ extern void ia64_pmu_init_percpu(void);
+ static inline void ia64_pmu_init_percpu(void) { }
+ #endif
+ 
++/*
++ * Fake pt_regs for software events and tracepoints, which have no interrupt
++ * frame.  Only cr_iip and cr_ipsr are ever read from them: instruction_pointer(),
++ * user_mode() and the callchain match.  cr_ipsr = 0 means cpl 0 (not user) and
++ * ri 0.  The per-CPU buffer is not zeroed between uses, so no other field may
++ * be relied on.
++ */
++#define perf_arch_fetch_caller_regs(regs, __ip) do {		\
++	(regs)->cr_iip  = (__ip) & ~0xfUL;			\
++	(regs)->cr_ipsr = 0;					\
++} while (0)
++
+ #endif /* _ASM_IA64_PERF_EVENT_H */
+-- 
+2.34.1
+

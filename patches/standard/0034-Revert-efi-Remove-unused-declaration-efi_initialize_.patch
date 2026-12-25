@@ -1,7 +1,7 @@
-From bbeb930ad467b3737bbf525affff27299ce82bc0 Mon Sep 17 00:00:00 2001
+From 917ebe0b5db07df574301db0188928a5940844d2 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 27 Sep 2024 14:54:38 +0200
-Subject: [PATCH 034/136] Revert "efi: Remove unused declaration
+Subject: [PATCH 034/203] Revert "efi: Remove unused declaration
  efi_initialize_iomem_resources()"
 
 This reverts commit 21b91d40575fb64f3f280f6c3af586e32a704a92.
@@ -10,10 +10,10 @@ This reverts commit 21b91d40575fb64f3f280f6c3af586e32a704a92.
  1 file changed, 2 insertions(+)
 
 diff --git a/include/linux/efi.h b/include/linux/efi.h
-index c6349f5c2c3d..1da8c84bbe26 100644
+index cfd8369cd044..9b9174a4c3e7 100644
 --- a/include/linux/efi.h
 +++ b/include/linux/efi.h
-@@ -761,6 +761,8 @@ extern int efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md);
+@@ -767,6 +767,8 @@ extern int efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md);
  extern int __efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md);
  extern void efi_mem_reserve(phys_addr_t addr, u64 size);
  extern int efi_mem_reserve_persistent(phys_addr_t addr, u64 size);
@@ -23,5 +23,5 @@ index c6349f5c2c3d..1da8c84bbe26 100644
  extern struct kobject *efi_kobj;
  
 -- 
-2.25.1
+2.34.1
 

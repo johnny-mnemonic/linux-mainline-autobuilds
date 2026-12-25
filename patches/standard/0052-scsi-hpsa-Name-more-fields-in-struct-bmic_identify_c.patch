@@ -1,7 +1,7 @@
-From 21d5ae6bff0273e0b7f08f069ba55c5cfc52fd63 Mon Sep 17 00:00:00 2001
+From ebfbd5cac8e5324238c2c986f889791f9dbc2d21 Mon Sep 17 00:00:00 2001
 From: Ivan Mironov <mironov.ivan@gmail.com>
 Date: Mon, 10 Dec 2018 18:26:32 +0500
-Subject: [PATCH 052/136] scsi: hpsa: Name more fields in "struct
+Subject: [PATCH 052/203] scsi: hpsa: Name more fields in "struct
  bmic_identify_controller"
 
 Based on information from "struct identify_controller" from
@@ -15,10 +15,10 @@ Signed-off-by: Ivan Mironov <mironov.ivan@gmail.com>
  1 file changed, 106 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/scsi/hpsa_cmd.h b/drivers/scsi/hpsa_cmd.h
-index ba6a3aa8d954..61d1757253f1 100644
+index 0dbfbec37ce2..840a4f2d0ced 100644
 --- a/drivers/scsi/hpsa_cmd.h
 +++ b/drivers/scsi/hpsa_cmd.h
-@@ -710,11 +710,114 @@ struct hpsa_pci_info {
+@@ -687,11 +687,114 @@ struct hpsa_pci_info {
  
  struct bmic_identify_controller {
  	u8	configured_logical_drive_count;	/* offset 0 */
@@ -137,5 +137,5 @@ index ba6a3aa8d954..61d1757253f1 100644
  
  
 -- 
-2.25.1
+2.34.1
 

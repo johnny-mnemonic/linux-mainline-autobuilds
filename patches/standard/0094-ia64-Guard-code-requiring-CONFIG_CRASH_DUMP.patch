@@ -1,7 +1,7 @@
-From 654147c5f9228596e1be2c845da20c5228c5a4a1 Mon Sep 17 00:00:00 2001
+From 7f4a857b32c4eb397f957d1e7d96cddb4d1e83ff Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 18 Nov 2025 21:19:34 +0100
-Subject: [PATCH 094/136] ia64: Guard code requiring CONFIG_CRASH_DUMP
+Subject: [PATCH 094/203] ia64: Guard code requiring CONFIG_CRASH_DUMP
 
 Both crash_notes and parse_crashconfig() depend on CONFIG_CRASH_DUMP.
 
@@ -54,5 +54,5 @@ index f43bedab6649..3dbd37da666a 100644
  /*
   * This function checks if the reserved crashkernel is allowed on the specific
 -- 
-2.25.1
+2.34.1
 

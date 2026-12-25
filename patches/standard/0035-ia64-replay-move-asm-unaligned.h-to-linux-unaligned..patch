@@ -1,7 +1,7 @@
-From e389bcafbd0d439d801cffc3ef8c630ed497c624 Mon Sep 17 00:00:00 2001
+From 0ac12879e3843ff613cdff2dcc21b99ed4f3c592 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 4 Oct 2024 20:50:34 +0200
-Subject: [PATCH 035/136] ia64: replay "move asm/unaligned.h to
+Subject: [PATCH 035/203] ia64: replay "move asm/unaligned.h to
  linux/unaligned.h"
 
 See 5f60d5f6bbc12e782fac78110b0ee62698f3b576.
@@ -51,5 +51,5 @@ index 0acb5a0cd7ab..9cc894b76661 100644
  extern int die_if_kernel(char *str, struct pt_regs *regs, long err);
  
 -- 
-2.25.1
+2.34.1
 

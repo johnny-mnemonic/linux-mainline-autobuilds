@@ -1,0 +1,46 @@
+From acd14ec33d23bccff42fd90662f196158e067000 Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Fri, 20 Nov 2026 20:46:36 +0100
+Subject: [PATCH 186/203] ia64: unwind: Turn the script cache back on when
+ UNW_DEBUG is off
+
+Commit dda09e8e087c ("ia64: unwind: properly guard UNW_DPRINT calls with
+UNW_DEBUG") changed UNW_DEBUG_ON(n) to 1 for builds without UNW_DEBUG.
+It had been 0. script_lookup() starts with
+
+	if (UNW_DEBUG_ON(0))
+		return NULL;	/* Always regenerate scripts in debug mode */
+
+so on every non-debug kernel the script cache never hits. Each step of
+each unwind then takes the global unw.lock with interrupts off, searches
+the unwind table, decodes the descriptors and kmallocs the state stacks
+again. Unwinders on all CPUs serialize on unw.lock. A perf kernel
+callchain cost about 200 us per sample on an rx2620.
+
+Define UNW_DEBUG_ON(n) as 0 again. Every UNW_DPRINT() call is inside
+#ifdef UNW_DEBUG since that commit, so the empty-body warning it fixed
+does not come back.
+
+Fixes: dda09e8e087c ("ia64: unwind: properly guard UNW_DPRINT calls with UNW_DEBUG")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ arch/ia64/kernel/unwind.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/ia64/kernel/unwind.c b/arch/ia64/kernel/unwind.c
+index 17f9e1704733..87fb8ded3330 100644
+--- a/arch/ia64/kernel/unwind.c
++++ b/arch/ia64/kernel/unwind.c
+@@ -59,7 +59,7 @@
+ static unsigned int unw_debug_level = UNW_DEBUG;
+ #define UNW_DEBUG_ON(n)	unw_debug_level >= n
+ #else
+-#define UNW_DEBUG_ON(n)	1
++#define UNW_DEBUG_ON(n)	0
+ #endif
+ /* Do not code a printk level, not all debug lines end in newline */
+ #define UNW_DPRINT(n, ...)  if (UNW_DEBUG_ON(n)) printk(__VA_ARGS__)
+-- 
+2.34.1
+

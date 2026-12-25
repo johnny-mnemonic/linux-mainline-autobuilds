@@ -1,7 +1,7 @@
-From 5906fb8d3e2a4c9403fee8b3063c9e342bdb91f1 Mon Sep 17 00:00:00 2001
+From 288519ec201319179eb43645a130c3728beef307 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Sat, 14 Feb 2026 16:13:45 +0100
-Subject: [PATCH 100/136] ia64: drop zero_page_memmap_ptr and paging_init()
+Subject: [PATCH 100/203] ia64: drop zero_page_memmap_ptr and paging_init()
 
 d49004c5f0c140bb83c87fab46dcf449cf00eb24 and/or the then required ia64
 adaptation for it created an issue for HP-Sim/Ski kernels running in Ski
@@ -131,5 +131,5 @@ index 401bbe14ecbb..f6e8f2de2ba4 100644
  __ia64_sync_icache_dcache (pte_t pte)
  {
 -- 
-2.25.1
+2.34.1
 

@@ -1,7 +1,7 @@
-From c4fe0bf5a8535dd373b2ad72ba3d0afa86655b88 Mon Sep 17 00:00:00 2001
+From 55fb6ef65d6b37d632a1045a2d33e061a5067ed9 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 10 Feb 2025 15:17:38 +0100
-Subject: [PATCH 059/136] Partially revert "Documentation: Remove IA-64 from
+Subject: [PATCH 059/203] Partially revert "Documentation: Remove IA-64 from
  kernel-parameters"
 
 Keep the following removals of:
@@ -13,14 +13,14 @@ Keep the following removals of:
 
 This partially reverts commit 661404644db468f0f56c1dd8c4085358c1c35ba0.
 ---
- .../admin-guide/kernel-parameters.txt         | 40 +++++++++++++++++--
- 1 file changed, 37 insertions(+), 3 deletions(-)
+ .../admin-guide/kernel-parameters.txt         | 43 +++++++++++++++++--
+ 1 file changed, 39 insertions(+), 4 deletions(-)
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 3023ed738c37..f7d88ac763ec 100644
+index 3ac40dbb44f6..2fec244ea96d 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -20,6 +20,7 @@
+@@ -22,6 +22,7 @@
  	HIBERNATION HIBERNATION is enabled.
  	HW	Appropriate hardware is enabled.
  	HYPER_V HYPERV support is enabled.
@@ -28,7 +28,7 @@ index 3023ed738c37..f7d88ac763ec 100644
  	IMA     Integrity measurement architecture is enabled.
  	IP_PNP	IP DHCP, BOOTP, or RARP is enabled.
  	IPV6	IPv6 support is enabled.
-@@ -2885,7 +2886,7 @@ Kernel parameters
+@@ -2982,7 +2983,7 @@ Kernel parameters
  
  	keepinitrd	[HW,ARM] See retain_initrd.
  
@@ -37,9 +37,9 @@ index 3023ed738c37..f7d88ac763ec 100644
  			Format: nn[KMGTPE] | nn% | "mirror"
  			This parameter specifies the amount of memory usable by
  			the kernel for non-movable allocations.  The requested
-@@ -3720,6 +3721,9 @@ Kernel parameters
- 			different yeeloong laptops.
- 			Example: machtype=lemote-yeeloong-2f-7inch
+@@ -3860,6 +3861,9 @@ Kernel parameters
+ 			The parameter can also be changed at run time, but
+ 			setting it to 1 has no effect if it was 0 at boot.
  
 +	max_addr=nn[KMG]	[KNL,BOOT,IA-64] All physical memory greater
 +			than or equal to this physical address is ignored.
@@ -47,17 +47,17 @@ index 3023ed738c37..f7d88ac763ec 100644
  	maxcpus=	[SMP,EARLY] Maximum number of processors that an SMP kernel
  			will bring up during bootup.  maxcpus=n : n >= 0 limits
  			the kernel to bring up 'n' processors. Surely after
-@@ -4029,6 +4033,9 @@ Kernel parameters
+@@ -4154,6 +4158,9 @@ Kernel parameters
  			Enable or disable the microcode minimal revision
  			enforcement for the runtime microcode loader.
  
 +	min_addr=nn[KMG]	[KNL,BOOT,IA-64] All physical memory below this
 +			physical address is ignored.
 +
- 	mini2440=	[ARM,HW,KNL]
- 			Format:[0..2][b][c][t]
- 			Default: "0tb"
-@@ -4200,7 +4207,7 @@ Kernel parameters
+ 	mitigations=
+ 			[X86,PPC,S390,ARM64,EARLY] Control optional mitigations for
+ 			CPU vulnerabilities.  This is a set of curated,
+@@ -4304,7 +4311,7 @@ Kernel parameters
  	mousedev.yres=	[MOUSE] Vertical screen resolution, used for devices
  			reporting absolute coordinates, such as tablets
  
@@ -66,7 +66,7 @@ index 3023ed738c37..f7d88ac763ec 100644
  			Format: nn[KMGTPE] | nn%
  			This parameter is the complement to kernelcore=, it
  			specifies the amount of memory used for migratable
-@@ -4458,6 +4465,8 @@ Kernel parameters
+@@ -4562,6 +4569,8 @@ Kernel parameters
  
  	no_entry_flush  [PPC,EARLY] Don't flush the L1-D cache when entering the kernel.
  
@@ -75,7 +75,7 @@ index 3023ed738c37..f7d88ac763ec 100644
  	noexec32	[X86-64]
  			This affects only 32-bit executables.
  			noexec32=on: enable non-executable mappings (default)
-@@ -4479,6 +4488,13 @@ Kernel parameters
+@@ -4583,6 +4592,13 @@ Kernel parameters
  
  	nogbpages	[X86] Do not use GB pages for kernel direct mappings.
  
@@ -89,7 +89,7 @@ index 3023ed738c37..f7d88ac763ec 100644
  	no_hash_pointers
  			[KNL,EARLY]
  			Alias for "hash_pointers=never".
-@@ -4526,6 +4542,8 @@ Kernel parameters
+@@ -4630,6 +4646,8 @@ Kernel parameters
  			remapping.
  			[Deprecated - use intremap=off]
  
@@ -98,7 +98,7 @@ index 3023ed738c37..f7d88ac763ec 100644
  	noinvpcid	[X86,EARLY] Disable the INVPCID cpu feature.
  
  	noiotrap	[SH] Disables trapped I/O port accesses.
-@@ -4535,6 +4553,8 @@ Kernel parameters
+@@ -4639,6 +4657,8 @@ Kernel parameters
  
  	noisapnp	[ISAPNP] Disables ISA PnP code.
  
@@ -107,7 +107,7 @@ index 3023ed738c37..f7d88ac763ec 100644
  	nokaslr		[KNL,EARLY]
  			When CONFIG_RANDOMIZE_BASE is set, this disables
  			kernel and module base offset ASLR (Address Space
-@@ -4549,6 +4569,8 @@ Kernel parameters
+@@ -4653,6 +4673,8 @@ Kernel parameters
  
  	nolapic_timer	[X86-32,APIC,EARLY] Do not use the local APIC timer.
  
@@ -115,8 +115,8 @@ index 3023ed738c37..f7d88ac763ec 100644
 +
  	nomce		[X86-32] Disable Machine Check Exception
  
- 	nomfgpt		[X86-32] Disable Multi-Function General Purpose
-@@ -4600,6 +4622,8 @@ Kernel parameters
+ 	nomodeset	Disable kernel modesetting. Most systems' firmware
+@@ -4698,6 +4720,8 @@ Kernel parameters
  	noresume	[SWSUSP] Disables resume and restores original swap
  			space.
  
@@ -125,7 +125,7 @@ index 3023ed738c37..f7d88ac763ec 100644
  	no-scroll	[VGA] Disables scrollback.
  			This is required for the Braillex ib80-piezo Braille
  			reader made by F.H. Papenmeier (Germany).
-@@ -4702,6 +4726,10 @@ Kernel parameters
+@@ -4800,6 +4824,10 @@ Kernel parameters
  			parameter, xsave area per process might occupy more
  			memory on xsaves enabled systems.
  
@@ -136,26 +136,28 @@ index 3023ed738c37..f7d88ac763ec 100644
  	nr_cpus=	[SMP,EARLY] Maximum number of processors that an SMP kernel
  			could support.  nr_cpus=n : n >= 1 limits the kernel to
  			support 'n' processors. It could be larger than the
-@@ -6923,6 +6951,9 @@ Kernel parameters
+@@ -7071,7 +7099,10 @@ Kernel parameters
  			apic=verbose is specified.
  			Example: apic=debug show_lapic=all
  
+-	slab_debug[=options[,slabs][;[options[,slabs]]...]]	[MM]
 +	simeth=		[IA-64]
 +	simscsi=
 +
- 	slab_debug[=options[,slabs][;[options[,slabs]]...]	[MM]
++	slab_debug[=options[,slabs][;[options[,slabs]]...]	[MM]
  			Enabling slab_debug allows one to determine the
  			culprit if slab objects become corrupted. Enabling
-@@ -7483,7 +7514,7 @@ Kernel parameters
+ 			slab_debug can create guard zones around objects and
+@@ -7618,7 +7649,7 @@ Kernel parameters
  			This parameter controls use of the Protected
  			Execution Facility on pSeries.
  
 -	swiotlb=	[ARM,PPC,MIPS,X86,S390,EARLY]
 +	swiotlb=	[ARM,IA-64,PPC,MIPS,X86,S390,EARLY]
- 			Format: { <int> [,<int>] | force | noforce }
+ 			Format: { <int> [,<int>] | force | noforce | track_hiwater}
  			<int> -- Number of I/O TLB slabs
  			<int> -- Second integer after comma. Number of swiotlb
-@@ -8279,6 +8310,9 @@ Kernel parameters
+@@ -8458,6 +8489,9 @@ Kernel parameters
  			Try vdso32=0 if you encounter an error that says:
  			dl_main: Assertion `(void *) ph->p_vaddr == _rtld_local._dl_sysinfo_dso' failed!
  
@@ -165,6 +167,11 @@ index 3023ed738c37..f7d88ac763ec 100644
  	video=		[FB,EARLY] Frame buffer configuration
  			See Documentation/fb/modedb.rst.
  
+@@ -8846,3 +8880,4 @@ Kernel parameters
+ 				memory, and other data can't be written using
+ 				xmon commands.
+ 			off	xmon is disabled.
++
 -- 
-2.25.1
+2.34.1
 

@@ -1,0 +1,83 @@
+From e0fa7c69ba1ef5aa105d026c4f80cf065bb22223 Mon Sep 17 00:00:00 2001
+From: Nathan Safran <nsafran1217@gmail.com>
+Date: Fri, 30 Oct 2026 16:49:06 -0400
+Subject: [PATCH 160/203] ia64: fix TLB purge when mm is a lazy active_mm
+
+__flush_tlb_range() uses a local ptc.l when mm is the active_mm and
+mm_cpumask(mm) has one bit set, without checking that the bit is this
+CPU's. A kernel thread that borrows mm as a lazy active_mm can pass that
+test with the mask pointing at another CPU, and the region registers it
+has loaded can belong to an old context of mm:
+
+  CPU0                              CPU1
+  task A runs
+  kcompactd runs, keeps A's mm
+  as its lazy active_mm
+                                    A moves here and forks
+                                    flush_tlb_mm(): A is single threaded,
+                                    so smp_flush_tlb_mm() sends no IPI
+                                    get_mmu_context(): new context,
+                                    mm_cpumask(mm) is now just CPU1
+  migrates a page of A
+  ptc.l under the old RID
+  purges nothing useful
+                                    A keeps its TLB entry for the old
+                                    page
+
+A then reads and writes the old page, which has been freed, while the
+page tables point at the copy. Updates are lost when the stale entry
+goes away, and the freed page can be in use by someone else by then.
+It shows up as random heap corruption: malloc() aborts, segfaults and
+internal compiler errors in gcc, ld and shells during large builds, with
+kcompactd purging pages of the victim while it runs on the other CPU.
+
+Take the local path only if this CPU is the only one in the mask.
+
+That alone is not enough, as ia64_global_tlb_purge() only loads the
+region registers of mm when mm != active_mm, so ptc.ga would go out with
+the same old RID. Reload them for a lazy mm as well. There is nothing to
+restore afterwards, since mm stays the active_mm with current RIDs.
+
+Tested on a 2-CPU Itanium 9020 with a kthread forcing the sequence above,
+write protecting the PTE and calling flush_tlb_page() in place of the
+migration. The task's next store should fault. Out of 20000 rounds it
+went through the stale entry about 19970 times with neither change or
+with only one of them, and never in 80000 rounds with both. Without that
+thread, 10 minutes of compaction, forks and compiles hit the wrong CPU
+case 9 times, all with stale region IDs, so it does happen on its own.
+
+Fixes: ce9eed5a98ef ("[IA64] optimize flush_tlb_range on large numa box")
+---
+ arch/ia64/mm/tlb.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/arch/ia64/mm/tlb.c b/arch/ia64/mm/tlb.c
+index cb3b3a729130..ce58e1ca7576 100644
+--- a/arch/ia64/mm/tlb.c
++++ b/arch/ia64/mm/tlb.c
+@@ -253,7 +253,11 @@ ia64_global_tlb_purge (struct mm_struct *mm, unsigned long start,
+ 
+ 	toolatetochangeptcgsem = 1;
+ 
+-	if (mm != active_mm) {
++	/*
++	 * A kernel thread borrowing mm as a lazy active_mm can still have the
++	 * region IDs of an old context of mm loaded, so reload those as well.
++	 */
++	if (mm != active_mm || !current->mm) {
+ 		/* Restore region IDs for mm */
+ 		if (mm && active_mm) {
+ 			activate_context(mm);
+@@ -332,7 +336,8 @@ __flush_tlb_range (struct vm_area_struct *vma, unsigned long start,
+ 
+ 	preempt_disable();
+ #ifdef CONFIG_SMP
+-	if (mm != current->active_mm || cpumask_weight(mm_cpumask(mm)) != 1) {
++	if (mm != current->active_mm ||
++	    !cpumask_equal(mm_cpumask(mm), cpumask_of(smp_processor_id()))) {
+ 		ia64_global_tlb_purge(mm, start, end, nbits);
+ 		preempt_enable();
+ 		return;
+-- 
+2.34.1
+

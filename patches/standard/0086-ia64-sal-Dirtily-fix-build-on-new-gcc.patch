@@ -1,7 +1,7 @@
-From 55853f8e5d25c4ff5cacbb4020d598e5cb5647ed Mon Sep 17 00:00:00 2001
+From 14b89a2726f90d44942f27a6d300a0b3e33cc259 Mon Sep 17 00:00:00 2001
 From: Mingcong Bai <jeffbai@aosc.io>
 Date: Sat, 6 Sep 2025 00:16:05 +0800
-Subject: [PATCH 086/136] ia64: sal: Dirtily fix build on new gcc
+Subject: [PATCH 086/203] ia64: sal: Dirtily fix build on new gcc
 
 When -Werror is enabled, it does not allow arbitrary function pointer
 casts, so return a dummy struct instead.
@@ -36,5 +36,5 @@ index e4f0705c0282..13139db54942 100644
  
  ia64_sal_handler ia64_sal = (ia64_sal_handler) default_handler;
 -- 
-2.25.1
+2.34.1
 

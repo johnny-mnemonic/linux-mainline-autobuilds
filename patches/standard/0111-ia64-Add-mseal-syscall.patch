@@ -1,7 +1,7 @@
-From 28c174b8d7258b0b0b15fbba3aeb246ef9401879 Mon Sep 17 00:00:00 2001
+From a7a8dcfc7ddfc7815a37e6c483cb7e24c9acd63d Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 20 Mar 2026 20:06:39 +0100
-Subject: [PATCH 111/136] ia64: Add mseal() syscall
+Subject: [PATCH 111/203] ia64: Add mseal() syscall
 
 mseal() was added after ia64 was removed from the kernel.
 
@@ -21,5 +21,5 @@ index 636854b52b8a..f3e0ece43d34 100644
  461	common	lsm_list_modules		sys_lsm_list_modules
 +462	common	mseal				sys_mseal
 -- 
-2.25.1
+2.34.1
 

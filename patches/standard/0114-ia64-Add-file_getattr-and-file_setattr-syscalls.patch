@@ -1,7 +1,7 @@
-From 3fd3c167d8e8026296361326d652c07d3eaaca06 Mon Sep 17 00:00:00 2001
+From b53d0aa5101f71972453667913c03d90da3676aa Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 20 Mar 2026 20:30:09 +0100
-Subject: [PATCH 114/136] ia64: Add file_getattr() and file_setattr() syscalls
+Subject: [PATCH 114/203] ia64: Add file_getattr() and file_setattr() syscalls
 
 file_getattr() and file_setattr() were added after ia64 was removed
 from the kernel.
@@ -23,5 +23,5 @@ index c0a31d05b10b..75b3d45c4815 100644
 +468	common	file_getattr			sys_file_getattr
 +469	common	file_setattr			sys_file_setattr
 -- 
-2.25.1
+2.34.1
 

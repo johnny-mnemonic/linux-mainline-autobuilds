@@ -1,0 +1,129 @@
+From 00dbab250002565d4ae71816cc6cca398198dd35 Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Tue, 17 Nov 2026 17:00:19 +0100
+Subject: [PATCH 180/203] perf build: Probe libunwind-ia64 on ia64
+
+The generic native libunwind probe links test-libunwind.c, which needs the
+dwarf unwind symbols. libunwind-ia64 has none, so on ia64 the probe failed
+and libunwind was silently disabled.
+
+On ia64, check the ia64 entry points instead (unw_create_addr_space,
+unw_init_remote, unw_search_ia64_unwind_table) with a new probe,
+test-libunwind-ia64.c, and define HAVE_LIBUNWIND_IA64_SUPPORT.
+
+Link the libunwind-ia64 static archive. The shared libunwind-ia64 needs
+libunwind.so.8, whose generic symbols include _ULia64_init_local2, and no
+installed library exports that symbol, so the link fails.
+
+Assisted-by: Claude:claude-haiku-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ tools/build/feature/Makefile              |  4 ++++
+ tools/build/feature/test-libunwind-ia64.c | 23 +++++++++++++++++++++++
+ tools/perf/Makefile.config                | 17 ++++++++++++++++-
+ 3 files changed, 43 insertions(+), 1 deletion(-)
+ create mode 100644 tools/build/feature/test-libunwind-ia64.c
+
+diff --git a/tools/build/feature/Makefile b/tools/build/feature/Makefile
+index 359da8b98bc5..763c69ead857 100644
+--- a/tools/build/feature/Makefile
++++ b/tools/build/feature/Makefile
+@@ -39,6 +39,7 @@ FILES=                                          \
+          test-libtracefs.bin                    \
+          test-libunwind.bin                     \
+          test-libunwind-debug-frame.bin         \
++         test-libunwind-ia64.bin                \
+          $(foreach arch,$(LIBUNWIND_ARCHS),test-libunwind-$(arch).bin test-libunwind-debug-frame-$(arch).bin) \
+          test-pthread-attr-setaffinity-np.bin   \
+          test-pthread-barrier.bin		\
+@@ -215,6 +216,9 @@ $(OUTPUT)test-libunwind.bin:
+ $(OUTPUT)test-libunwind-debug-frame.bin:
+ 	$(BUILD) -include libunwind.h -lelf -llzma -lunwind
+ 
++$(OUTPUT)test-libunwind-ia64.bin:
++	$(BUILD) -include libunwind-ia64.h -lelf -llzma -lz -l:libunwind-ia64.a
++
+ define LIBUNWIND_RULE
+ $$(OUTPUT)test-libunwind-$(1).bin:
+ 	$$(CC) $$(CFLAGS) -MD -Wall -Werror -include libunwind-$(1).h -o $$@ \
+diff --git a/tools/build/feature/test-libunwind-ia64.c b/tools/build/feature/test-libunwind-ia64.c
+new file mode 100644
+index 000000000000..4db018f60c4c
+--- /dev/null
++++ b/tools/build/feature/test-libunwind-ia64.c
+@@ -0,0 +1,23 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <stdlib.h>
++
++/*
++ * ia64 has no dwarf_search_unwind_table in libunwind-ia64, so probe the
++ * entry points that perf's ia64 backend uses instead: address space and
++ * remote cursor creation, and the ia64 unwind-table search.
++ */
++static unw_accessors_t accessors;
++
++int main(void)
++{
++	unw_addr_space_t addr_space;
++
++	addr_space = unw_create_addr_space(&accessors, 0);
++	if (addr_space)
++		return 0;
++
++	unw_init_remote(NULL, addr_space, NULL);
++	unw_search_ia64_unwind_table(addr_space, 0, NULL, NULL, 0, NULL);
++
++	return 0;
++}
+diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
+index 576afb8ebfb6..6afbaeb8720b 100644
+--- a/tools/perf/Makefile.config
++++ b/tools/perf/Makefile.config
+@@ -107,6 +107,9 @@ endif
+ ifeq ($(SRCARCH),loongarch)
+   LIBUNWIND_LIBS = -lunwind -lunwind-loongarch64
+ endif
++ifeq ($(SRCARCH),ia64)
++  LIBUNWIND_LIBS = -l:libunwind-ia64.a -llzma -lz
++endif
+ ifeq ($(ARCH),mips)
+   LIBUNWIND_LIBS = -lunwind -lunwind-mips
+ endif
+@@ -141,6 +144,8 @@ endif
+ LIBUNWIND_ARCHS:=aarch64 arm loongarch64 mips ppc32 ppc64 riscv s390x x86 x86_64
+ 
+ # "Local" (no arch specified) feature test flags.
++FEATURE_CHECK_CFLAGS-libunwind-ia64 = $(LIBUNWIND_CFLAGS)
++FEATURE_CHECK_LDFLAGS-libunwind-ia64 = $(LIBUNWIND_LDFLAGS) $(LIBUNWIND_LIBS)
+ FEATURE_CHECK_CFLAGS-libunwind = $(LIBUNWIND_CFLAGS)
+ FEATURE_CHECK_LDFLAGS-libunwind = $(LIBUNWIND_LDFLAGS) $(LIBUNWIND_LIBS)
+ FEATURE_CHECK_CFLAGS-libunwind-debug-frame = $(LIBUNWIND_CFLAGS)
+@@ -753,7 +758,14 @@ endif
+ ifndef NO_LIBUNWIND
+   have_libunwind :=
+ 
+-  $(call feature_check,libunwind)
++  # ia64 has no dwarf unwind symbols in libunwind-ia64, so the generic
++  # probe fails there: check the ia64 entry points instead.
++  ifeq ($(SRCARCH),ia64)
++    $(call feature_check,libunwind-ia64)
++    feature-libunwind := $(feature-libunwind-ia64)
++  else
++    $(call feature_check,libunwind)
++  endif
+   ifneq ($(feature-libunwind), 1)
+     $(warning No libunwind found. Please install libunwind-dev[el] >= 1.1 and/or set LIBUNWIND_DIR and set LIBUNWIND=1 in the make command line as it is opt-in now)
+     NO_LOCAL_LIBUNWIND := 1
+@@ -761,6 +773,9 @@ ifndef NO_LIBUNWIND
+     have_libunwind := 1
+     $(call detected,CONFIG_LOCAL_LIBUNWIND)
+     CFLAGS  += -DHAVE_LIBUNWIND_SUPPORT
++    ifeq ($(SRCARCH),ia64)
++      CFLAGS += -DHAVE_LIBUNWIND_IA64_SUPPORT
++    endif
+     CFLAGS  += $(LIBUNWIND_CFLAGS)
+     LDFLAGS += $(LIBUNWIND_LDFLAGS)
+     EXTLIBS_LIBUNWIND := $(LIBUNWIND_LIBS)
+-- 
+2.34.1
+

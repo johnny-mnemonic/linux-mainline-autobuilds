@@ -1,7 +1,7 @@
-From 60f51b57be1cadc3cd2db8e534deb92301546cd8 Mon Sep 17 00:00:00 2001
+From 981c9c1881a90314c869271c35964554b469260b Mon Sep 17 00:00:00 2001
 From: Benjamin Gray <bgray@linux.ibm.com>
 Date: Tue, 12 Sep 2023 16:07:55 +1000
-Subject: [PATCH 030/136] ia64: fix Python string escapes
+Subject: [PATCH 030/203] ia64: fix Python string escapes
 
 Python 3.6 introduced a DeprecationWarning for invalid escape sequences.
 This is upgraded to a SyntaxWarning in Python 3.12, and will eventually
@@ -28,5 +28,5 @@ index 9581742f0db2..adc24152d3b9 100644
  
  def check_func (func, slots, rlen_sum):
 -- 
-2.25.1
+2.34.1
 

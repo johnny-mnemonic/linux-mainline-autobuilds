@@ -1,7 +1,7 @@
-From f19683f8b08ecadf05d9a1c8f1347f8e3cc3a42f Mon Sep 17 00:00:00 2001
+From 18912ee3dd99b681fc7c200a3bbe0a8daa5deac1 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 9 Nov 2023 17:32:42 +0100
-Subject: [PATCH 012/136] ia64: Add futex_requeue() syscall
+Subject: [PATCH 012/203] ia64: Add futex_requeue() syscall
 
 futex_requeue() was added after ia64 was removed from the kernel.
 
@@ -20,5 +20,5 @@ index 915146e745fc..6db5e2f51435 100644
  455	common	futex_wait			sys_futex_wait
 +456	common	futex_requeue			sys_futex_requeue
 -- 
-2.25.1
+2.34.1
 
