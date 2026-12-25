@@ -23,25 +23,15 @@ jobs:
           ref: master
           path: linux
 
-      - uses: actions/checkout@v4
-        with:
-          repository: johnny-mnemonic/ski
-          ref: hp-sim-for-linux
-          path: hp-sim-for-linux
-
-      - uses: actions/checkout@v4
-        with:
-          repository: johnny-mnemonic/ski
-          ref: master
-          path: ski
-
       - name: prepare_step
         run: |
           BASE_DIR=$( pwd )
           BUILD_DIR="$( pwd )/linux"
           TOOLS_DIR="$( pwd )/tools"
-          HP_SIM_DIR="$( pwd )/hp-sim-for-linux"
-          SKI_DIR="$( pwd )/ski"
+          #HP_SIM_DIR="$( pwd )/hp-sim-for-linux"
+          #SKI_DIR="$( pwd )/ski"
+          # not existing yet, as downloaded later
+          #QEMU_DIR="$( pwd)/qemu-system-ia64"
           BRANCH="master"
           SUMMARY_FILE="${BASE_DIR}/summary.md"
           touch ${SUMMARY_FILE}
@@ -57,10 +47,33 @@ jobs:
           echo "****"
           lspci
           echo "****"
+          # check support libs for qemu-system-ia64
+          ls /lib/x86_64-linux-gnu/libgio-2.0.so.0 || echo "^ missing"
+          ls /lib/x86_64-linux-gnu/libgobject-2.0.so.0 || echo "^ missing"
+          ls /lib/x86_64-linux-gnu/libglib-2.0.so.0 || echo "^ missing"
+          ls /lib/x86_64-linux-gnu/libz.so.1 || echo "^ missing"
+          ls /lib/x86_64-linux-gnu/libgmodule-2.0.so.0 || echo "^ missing"
+          ls /lib/x86_64-linux-gnu/libm.so.6 || echo "^ missing"
+          ls /lib/x86_64-linux-gnu/libc.so.6 || echo "^ missing"
+          ls /lib/x86_64-linux-gnu/libmount.so.1 || echo "^ missing"
+          ls /lib/x86_64-linux-gnu/libselinux.so.1 || echo "^ missing"
+          ls /lib/x86_64-linux-gnu/libffi.so.8 || echo "^ missing"
+          ls /lib/x86_64-linux-gnu/libpcre2-8.so.0 || echo "^ missing"
+          ls /lib/x86_64-linux-gnu/libblkid.so.1 || echo "^ missing"
+          echo ****
           # prepare tools ######################################################
           cd ${TOOLS_DIR}
           CROSS_COMPILER_URL=$( cat ./config/compiler-url )
-          wget -nv "${CROSS_COMPILER_URL}" -O - | unxz | tar -xf -
+          CROSS_COMPILER_TARBALL=$( basename ${CROSS_COMPILER_URL} )
+          if wget "${CROSS_COMPILER_URL}" -O - 2>download.log | tee "${CROSS_COMPILER_TARBALL}" | sha256sum -c "./config/${CROSS_COMPILER_TARBALL}.SHA256"; then
+            tail -2 download.log | head -1
+            tar -xf "${CROSS_COMPILER_TARBALL}"
+          else
+            tail download.log
+            echo "E: Problem when downloading cross-compiler. Cannot continue."
+            false
+          fi
+          rm -f download.log
           CROSS_COMPILER_PATH=$( echo gcc-*/*-linux )
           PATH=$PATH:$PWD/${CROSS_COMPILER_PATH}/bin
           CROSS_COMPILER=$( basename ${CROSS_COMPILER_PATH}/bin/*-linux-gcc )
@@ -71,6 +84,7 @@ jobs:
           echo "TOOLS_DIR=${TOOLS_DIR}" >> $GITHUB_ENV
           echo "HP_SIM_DIR=${HP_SIM_DIR}" >> $GITHUB_ENV
           echo "SKI_DIR=${SKI_DIR}" >> $GITHUB_ENV
+          echo "QEMU_DIR=${QEMU_DIR}" >> $GITHUB_ENV
           echo "BRANCH=${BRANCH}" >> $GITHUB_ENV
           echo "MODPATH=${PATH}" >> $GITHUB_ENV
           echo "CROSS_COMPILER_AND_VERSION=${CROSS_COMPILER_AND_VERSION}" >> $GITHUB_ENV
@@ -79,21 +93,26 @@ jobs:
 
       - name: regular_build_step
         run: |
-          echo "| STATUS | BASE COMMIT | TYPE | USED PATCHES | COMPILER | DOWNLOAD |" >> ${SUMMARY_FILE}
-          echo "| ------ | ----------- | ---- | ------------ | -------- | -------- |" >> ${SUMMARY_FILE}
           USED_PATCHES="see [patches/](https://github.com/johnny-mnemonic/linux-mainline-autobuilds/tree/main/patches/)"
           # apply patches ######################################################
           PATH=${MODPATH}
           cd ${BUILD_DIR}
           BASE_COMMIT_ID_SHORT=$( git rev-parse --short HEAD )
           echo "| @@STATUS@@ | [${BASE_COMMIT_ID_SHORT}](/torvalds/linux/commit/${BASE_COMMIT_ID_SHORT}) | @@TYPE@@ | ${USED_PATCHES} | ${CROSS_COMPILER_AND_VERSION} | @@DOWNLOAD@@ |" >> ${SUMMARY_FILE}
+          HUNK_FAILED=0
           for patch in ${TOOLS_DIR}/patches/standard/*patch ${TOOLS_DIR}/patches/extra/*patch; do
-            [[ -e ${patch} ]] && echo "### ${patch} v ###"
-            [[ -e ${patch} ]] && patch -p1 < ${patch}
+            if [[ -e ${patch} ]]; then
+              echo "### ${patch} v ###"
+              patch -p1 < ${patch} || HUNK_FAILED=1
+            fi
           done
+          if [[ $HUNK_FAILED -eq 1 ]]; then
+            echo "patching failed for at least one patch!"
+            false
+          fi
           # build ##############################################################
           cd "${TOOLS_DIR}"
-          BUILD_COMMAND="time ./tools/make-kernel.bash ./config/kernel-config-default ia64 ${BUILD_DIR} gha tar-pkg"
+          BUILD_COMMAND="time ./tools/make-kernel.bash ./config/linux-for-hp-integrities-default ia64 ${BUILD_DIR} gha tar-pkg"
           if ${BUILD_COMMAND}; then
             mkdir build-artifacts && mv $( cat ${BUILD_DIR}/LINUX_BUILD_LOG ) $( cat ${BUILD_DIR}/LINUX_TARBALL ) build-artifacts/
             pushd build-artifacts/
@@ -116,12 +135,99 @@ jobs:
           name: "linux-at-${{ env.BASE_COMMIT_ID_SHORT }}-w-ia64.zip"
           path: ${{ env.BUILD_ARTIFACTS }}/
           compression-level: 0
-          retention-days: 2
+          retention-days: 7
 
-      - name: Output artifact ID
+      - name: Output artifact ID 1
         run: |
           sed -e "s|@@DOWNLOAD@@|[linux-at-${{ env.BASE_COMMIT_ID_SHORT }}-w-ia64.zip](${{ steps.artifact-upload-step.outputs.artifact-url }})|" -i ${SUMMARY_FILE}
+
+      - name: qemu_kernel_build_step
+        run: |
+          # apply any addiitonal patches #########################################
+          PATH=${MODPATH}
+          cd ${BUILD_DIR}
+          KERNEL_VERSION_QEMU=$( git log --oneline | head -n1 | grep -o "Linux\ .*" )
+          make mrproper
+          USED_PATCHES="no extra patches needed"
+          # also remove previous build log and tarball
+          rm -f ${BUILD_DIR}/LINUX_BUILD_LOG ${BUILD_DIR}/LINUX_TARBALL
+          # build ##############################################################
+          cd "${TOOLS_DIR}"
+          BUILD_COMMAND="time ./tools/make-kernel.bash ./config/linux-for-qemu-system-ia64-default ia64 ${BUILD_DIR} qemu-gha tar-pkg"
+          if ${BUILD_COMMAND}; then
+            mkdir build-artifacts-qemu && mv $( cat ${BUILD_DIR}/LINUX_BUILD_LOG ) $( cat ${BUILD_DIR}/LINUX_TARBALL ) build-artifacts-qemu/
+            pushd build-artifacts-qemu/
+            sha256sum * > SHA256
+            popd
+            # exports ##########################################################
+            echo "BUILD_ARTIFACTS_QEMU=${PWD}/build-artifacts-qemu" >> $GITHUB_ENV
+            echo "KERNEL_VERSION_QEMU=${KERNEL_VERSION_QEMU}-qemu" >> $GITHUB_ENV
+            ####################################################################
+            echo "| :white_check_mark: | ${BRANCH} | ${KERNEL_VERSION_QEMU} | QEMU | ${USED_PATCHES} | ${CROSS_COMPILER_AND_VERSION} | @@DOWNLOAD-2@@ |" >> ${SUMMARY_FILE}
+            true
+          else
+            echo "| :x: | ${BRANCH} | ${KERNEL_VERSION_QEMU} | QEMU | ${USED_PATCHES} |${CROSS_COMPILER_AND_VERSION} | |" >> ${SUMMARY_FILE}
+            true
+          fi
+
+      - uses: actions/upload-artifact@v4
+        id: artifact-upload-step-2
+        with:
+          name: ${{ env.KERNEL_VERSION_QEMU }}
+          path: ${{ env.BUILD_ARTIFACTS_QEMU }}/
+          compression-level: 0
+          retention-days: 7
+
+      - name: Output artifact ID 2
+        run: |
+          sed -e "s|@@DOWNLOAD-2@@|[build artifacts](${{ steps.artifact-upload-step-3.outputs.artifact-url }})|" -i ${SUMMARY_FILE}
+
+      - name: ski_kernel_build_step
+        run: |
+          # apply any additional patches #########################################
+          PATH=${MODPATH}
+          cd ${BUILD_DIR}
+          KERNEL_VERSION_SKI=$( git log --oneline | head -n1 | grep -o "Linux\ .*" )
+          make mrproper
+          USED_PATCHES="no extra patches needed"
+          # also remove previous build log and tarball
+          rm -f ${BUILD_DIR}/LINUX_BUILD_LOG ${BUILD_DIR}/LINUX_TARBALL
+          # build hp sim kernel ################################################
+          cd "${TOOLS_DIR}"
+          BUILD_COMMAND="time ./tools/make-kernel.bash ./config/linux-for-hp-ski-default ia64 ${BUILD_DIR} ski-gha tar-pkg"
+          if ${BUILD_COMMAND}; then
+            mkdir build-artifacts-ski && mv $( cat ${BUILD_DIR}/LINUX_BUILD_LOG ) $( cat ${BUILD_DIR}/LINUX_TARBALL ) build-artifacts-ski/
+            pushd build-artifacts-ski/
+            sha256sum * > SHA256
+            popd
+            # exports ##########################################################
+            echo "BUILD_ARTIFACTS_SKI=${PWD}/build-artifacts-ski" >> $GITHUB_ENV
+            echo "KERNEL_VERSION_SKI=${KERNEL_VERSION}-ski" >> $GITHUB_ENV
+            ####################################################################
+            echo "| :white_check_mark: | ${BRANCH} | ${KERNEL_VERSION_SKI} | Ski/hp_sim | ${USED_PATCHES} | ${CROSS_COMPILER_AND_VERSION} | @@DOWNLOAD-3@@ |" >> ${SUMMARY_FILE}
+            true
+          else
+            echo "| :x: | ${BRANCH} | ${KERNEL_VERSION_SKI} | Ski/hp_sim | ${USED_PATCHES} | ${CROSS_COMPILER_AND_VERSION} |" >> ${SUMMARY_FILE}
+            echo "EXIT_EARLY=1" >> $GITHUB_ENV
+            true
+          fi
+          HP_SIM_KERNEL="${BUILD_DIR}/vmlinux"
+          # exports ############################################################
+          echo "HP_SIM_KERNEL=${HP_SIM_KERNEL}" >> $GITHUB_ENV
+
+      - uses: actions/upload-artifact@v4
+        id: artifact-upload-step-3
+        with:
+          name: ${{ env.KERNEL_VERSION_SKI }}
+          path: ${{ env.BUILD_ARTIFACTS_SKI }}/
+          compression-level: 0
+          retention-days: 7
+
+      - name: Output artifact ID 3
+        run: |
+          sed -e "s|@@DOWNLOAD-3@@|[build artifacts](${{ steps.artifact-upload-step-2.outputs.artifact-url }})|" -i ${SUMMARY_FILE}
 
       - name: steps_summary
         run: |
           cat ${SUMMARY_FILE} >> $GITHUB_STEP_SUMMARY
+
