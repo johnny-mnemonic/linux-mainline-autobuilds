@@ -1,7 +1,7 @@
-From a078178423632473bd96db82f14ecf0044da43c0 Mon Sep 17 00:00:00 2001
+From d2a0a725c22f23d67dba1fc586af3f4501c6da6e Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 23 Dec 2024 13:53:53 +0100
-Subject: [PATCH 046/136] Revert "ACPI: processor_perflib: extend X86
+Subject: [PATCH 046/203] Revert "ACPI: processor_perflib: extend X86
  dependency"
 
 This reverts commit bf41bb57b2c1d305d594c15bab8d387b1f5b75dc.
@@ -10,7 +10,7 @@ This reverts commit bf41bb57b2c1d305d594c15bab8d387b1f5b75dc.
  1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/acpi/processor_perflib.c b/drivers/acpi/processor_perflib.c
-index fdf55c285c9a..33b88107c75a 100644
+index 535a0f9dd2cf..18f59867752e 100644
 --- a/drivers/acpi/processor_perflib.c
 +++ b/drivers/acpi/processor_perflib.c
 @@ -25,6 +25,8 @@
@@ -41,7 +41,7 @@ index fdf55c285c9a..33b88107c75a 100644
  /*
   * Some AMDs have 50MHz frequency multiples, but only provide 100MHz rounding
   * in their ACPI data. Calculate the real values and fix up the _PSS data.
-@@ -311,6 +310,9 @@ static void amd_fixup_frequency(struct acpi_processor_px *px, int i)
+@@ -312,6 +311,9 @@ static void amd_fixup_frequency(struct acpi_processor_px *px, int i)
  			px->core_frequency = (100 * (fid + 8)) >> did;
  	}
  }
@@ -51,7 +51,7 @@ index fdf55c285c9a..33b88107c75a 100644
  
  static int acpi_processor_get_performance_states(struct acpi_processor *pr)
  {
-@@ -448,11 +450,13 @@ int acpi_processor_get_performance_info(struct acpi_processor *pr)
+@@ -449,11 +451,13 @@ int acpi_processor_get_performance_info(struct acpi_processor *pr)
  	 * the BIOS is older than the CPU and does not know its frequencies
  	 */
   update_bios:
@@ -65,11 +65,11 @@ index fdf55c285c9a..33b88107c75a 100644
  	return result;
  }
  EXPORT_SYMBOL_GPL(acpi_processor_get_performance_info);
-@@ -794,4 +798,3 @@ void acpi_processor_unregister_performance(unsigned int cpu)
+@@ -795,4 +799,3 @@ void acpi_processor_unregister_performance(unsigned int cpu)
  	mutex_unlock(&performance_mutex);
  }
  EXPORT_SYMBOL(acpi_processor_unregister_performance);
 -#endif
 -- 
-2.25.1
+2.34.1
 

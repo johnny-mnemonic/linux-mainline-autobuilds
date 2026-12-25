@@ -1,7 +1,7 @@
-From f675715c18550dcdce84fd8ad44064f25a14fa67 Mon Sep 17 00:00:00 2001
+From e185c3902e87688ab85dd9650ace72bbea22f4d0 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sun, 24 Mar 2024 19:43:52 +0100
-Subject: [PATCH 022/136] Revert "mmap: remove the IA64-specific vma expansion
+Subject: [PATCH 022/203] Revert "mmap: remove the IA64-specific vma expansion
  implementation"
 
 This reverts commit 69e583eaca579d50ffc699b1f4358258e75fa008.
@@ -10,10 +10,10 @@ This reverts commit 69e583eaca579d50ffc699b1f4358258e75fa008.
  1 file changed, 36 insertions(+), 1 deletion(-)
 
 diff --git a/mm/mmap.c b/mm/mmap.c
-index 2311ae7c2ff4..c9413029322b 100644
+index 43e2a1ede9b8..4e9036d99553 100644
 --- a/mm/mmap.c
 +++ b/mm/mmap.c
-@@ -1000,7 +1000,42 @@ struct vm_area_struct *find_extend_vma_locked(struct mm_struct *mm, unsigned lon
+@@ -1015,7 +1015,42 @@ struct vm_area_struct *find_extend_vma_locked(struct mm_struct *mm, unsigned lon
  }
  #endif
  
@@ -58,5 +58,5 @@ index 2311ae7c2ff4..c9413029322b 100644
  #define vma_expand_up(vma,addr) expand_upwards(vma, addr)
  #define vma_expand_down(vma, addr) (-EFAULT)
 -- 
-2.25.1
+2.34.1
 

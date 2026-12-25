@@ -1,7 +1,7 @@
-From f49ac3a9027e31224d2d6ceeb1c5d444c878398b Mon Sep 17 00:00:00 2001
+From 9ce7af88c7b2d8b0664bd5f359f19038eb7b78ef Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Wed, 20 Nov 2024 11:15:14 +0100
-Subject: [PATCH 038/136] Revert "sched: remove unused __HAVE_THREAD_FUNCTIONS
+Subject: [PATCH 038/203] Revert "sched: remove unused __HAVE_THREAD_FUNCTIONS
  hook support"
 
 This reverts commit 5e9f0c4819deb9459f32f12c4fd2b47993b8c395.
@@ -11,10 +11,10 @@ This reverts commit 5e9f0c4819deb9459f32f12c4fd2b47993b8c395.
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 42ec64d23d31..cb757ab54077 100644
+index b6d2baebab35..8f2842684c3d 100644
 --- a/include/linux/sched.h
 +++ b/include/linux/sched.h
-@@ -1988,7 +1988,7 @@ extern unsigned long init_stack[THREAD_SIZE / sizeof(unsigned long)];
+@@ -2021,7 +2021,7 @@ extern unsigned long init_stack[THREAD_SIZE / sizeof(unsigned long)];
  
  #ifdef CONFIG_THREAD_INFO_IN_TASK
  # define task_thread_info(task)	(&(task)->thread_info)
@@ -37,5 +37,5 @@ index 1fab7e9043a3..786e327e4785 100644
  #define task_stack_page(task)	((void *)(task)->stack)
  
 -- 
-2.25.1
+2.34.1
 

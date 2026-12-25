@@ -1,7 +1,7 @@
-From 8e96a2063f417e9da56fb264d78653054516c81c Mon Sep 17 00:00:00 2001
+From 7cb2433506ba8d86ac2442270da2d6d850bac4ca Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 1 Aug 2025 16:36:28 +0200
-Subject: [PATCH 076/136] Revert "workqueue: Remove unused work_on_cpu_safe"
+Subject: [PATCH 076/203] Revert "workqueue: Remove unused work_on_cpu_safe"
 
 ia64 is still using this in `arch/ia64/kernel/salinfo.c`, so we keep that.
 
@@ -24,10 +24,10 @@ This reverts commit fc2898ea793a48bc4b74b61cde2d8656f20efdf4.
  2 files changed, 38 insertions(+)
 
 diff --git a/include/linux/workqueue.h b/include/linux/workqueue.h
-index a283766a192a..3d1eeeec85cc 100644
+index 1caacdb5bc8e..da24af307dae 100644
 --- a/include/linux/workqueue.h
 +++ b/include/linux/workqueue.h
-@@ -879,6 +879,19 @@ long work_on_cpu_key(int cpu, long (*fn)(void *),
+@@ -878,6 +878,19 @@ long work_on_cpu_key(int cpu, long (*fn)(void *),
  	work_on_cpu_key(_cpu, _fn, _arg, &__key);	\
  })
  
@@ -48,10 +48,10 @@ index a283766a192a..3d1eeeec85cc 100644
  
  #ifdef CONFIG_FREEZER
 diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index 78068ae8f28a..bc9bf4b4397e 100644
+index 5f46b6e7475c..9fb72a267fb3 100644
 --- a/kernel/workqueue.c
 +++ b/kernel/workqueue.c
-@@ -6961,6 +6961,31 @@ long work_on_cpu_key(int cpu, long (*fn)(void *),
+@@ -7380,6 +7380,31 @@ long work_on_cpu_key(int cpu, long (*fn)(void *),
  	return wfc.ret;
  }
  EXPORT_SYMBOL_GPL(work_on_cpu_key);
@@ -84,5 +84,5 @@ index 78068ae8f28a..bc9bf4b4397e 100644
  
  #ifdef CONFIG_FREEZER
 -- 
-2.25.1
+2.34.1
 

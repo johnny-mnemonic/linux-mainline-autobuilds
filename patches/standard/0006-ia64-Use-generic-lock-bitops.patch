@@ -1,7 +1,7 @@
-From 127dc332d74a86bd6d3e082b993d502a69fc7c31 Mon Sep 17 00:00:00 2001
+From f4203ab6a6d6fb3574c6ee5f18882bd039089492 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 31 Oct 2023 19:49:13 +0100
-Subject: [PATCH 006/136] ia64: Use generic lock bitops
+Subject: [PATCH 006/203] ia64: Use generic lock bitops
 
 ia64 is missing the function xor_unlock_is_negative_byte. Resolve this
 by including asm-generic/bitops/lock.h and removing clear_bit_unlock
@@ -87,5 +87,5 @@ index 1accb7842f58..39841b8e6efc 100644
  
  #include <asm-generic/bitops/ext2-atomic-setbit.h>
 -- 
-2.25.1
+2.34.1
 

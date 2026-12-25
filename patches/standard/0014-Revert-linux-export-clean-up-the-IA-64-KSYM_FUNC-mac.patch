@@ -1,7 +1,7 @@
-From cda356d23f57dd0c463e78a21431b178f50c7904 Mon Sep 17 00:00:00 2001
+From 13d35f5233d690cf8f606cc2e23d3c2283d7a91e Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Mon, 20 Nov 2023 17:08:57 +0100
-Subject: [PATCH 014/136] Revert "linux/export: clean up the IA-64 KSYM_FUNC
+Subject: [PATCH 014/203] Revert "linux/export: clean up the IA-64 KSYM_FUNC
  macro"
 
 This reverts commit 9e0be3f50c0e8517d0238b62409c20bcb8cd8785.
@@ -25,5 +25,5 @@ index 726054614752..07d8e3e18e68 100644
  #else
  #define KSYM_FUNC(name)		name
 -- 
-2.25.1
+2.34.1
 

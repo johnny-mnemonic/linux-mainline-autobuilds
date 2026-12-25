@@ -1,7 +1,7 @@
-From 39e00c69694133541d00264f21f68416158f7b20 Mon Sep 17 00:00:00 2001
+From 7a0c93ac42609c784a70dc651c4ecb4f6162e801 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 12 Jan 2024 18:54:34 +0100
-Subject: [PATCH 018/136] Revert "arch: remove ARCH_THREAD_STACK_ALLOCATOR"
+Subject: [PATCH 018/203] Revert "arch: remove ARCH_THREAD_STACK_ALLOCATOR"
 
 This reverts commit f72709ab69430d986dfc5a08c9a86f625e3fed33.
 ---
@@ -10,10 +10,10 @@ This reverts commit f72709ab69430d986dfc5a08c9a86f625e3fed33.
  2 files changed, 25 insertions(+)
 
 diff --git a/arch/Kconfig b/arch/Kconfig
-index fa7507ac8e13..956b78d33a49 100644
+index 302a70a9388b..4ac4868c814d 100644
 --- a/arch/Kconfig
 +++ b/arch/Kconfig
-@@ -378,6 +378,10 @@ config HAVE_ARCH_THREAD_STRUCT_WHITELIST
+@@ -401,6 +401,10 @@ config HAVE_ARCH_THREAD_STRUCT_WHITELIST
  	  should be implemented. Without this, the entire thread_struct
  	  field in task_struct will be left whitelisted.
  
@@ -25,10 +25,10 @@ index fa7507ac8e13..956b78d33a49 100644
  config ARCH_WANTS_DYNAMIC_TASK_STRUCT
  	bool
 diff --git a/kernel/fork.c b/kernel/fork.c
-index 594c24cb6adf..4c34d7a308c9 100644
+index 8c35c41e1e1e..329c1b255ba4 100644
 --- a/kernel/fork.c
 +++ b/kernel/fork.c
-@@ -181,6 +181,7 @@ void __weak arch_release_task_struct(struct task_struct *tsk)
+@@ -182,6 +182,7 @@ void __weak arch_release_task_struct(struct task_struct *tsk)
  {
  }
  
@@ -36,7 +36,7 @@ index 594c24cb6adf..4c34d7a308c9 100644
  static struct kmem_cache *task_struct_cachep;
  
  static inline struct task_struct *alloc_task_struct_node(int node)
-@@ -192,7 +193,9 @@ static inline void free_task_struct(struct task_struct *tsk)
+@@ -193,7 +194,9 @@ static inline void free_task_struct(struct task_struct *tsk)
  {
  	kmem_cache_free(task_struct_cachep, tsk);
  }
@@ -46,7 +46,7 @@ index 594c24cb6adf..4c34d7a308c9 100644
  #ifdef CONFIG_VMAP_STACK
  /*
   * vmalloc() is a bit slow, and calling vfree() enough times will force a TLB
-@@ -466,6 +469,24 @@ void thread_stack_cache_init(void)
+@@ -467,6 +470,24 @@ void thread_stack_cache_init(void)
  
  #endif /* THREAD_SIZE >= PAGE_SIZE */
  #endif /* CONFIG_VMAP_STACK */
@@ -72,5 +72,5 @@ index 594c24cb6adf..4c34d7a308c9 100644
  /* SLAB cache for signal_struct structures (tsk->signal) */
  static struct kmem_cache *signal_cachep;
 -- 
-2.25.1
+2.34.1
 

@@ -1,7 +1,7 @@
-From 510d4ac68cb210258d5b82e57e82a67994d0750f Mon Sep 17 00:00:00 2001
+From d1e0c647d4620599e6d8c594acf43a7dd5007d25 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Mon, 23 Feb 2026 18:58:09 +0100
-Subject: [PATCH 104/136] scripts/gen-btf.sh: Add -mconstant-gp on ia64
+Subject: [PATCH 104/203] scripts/gen-btf.sh: Add -mconstant-gp on ia64
 
 On ia64, the BTF object file has to be compiled with -mconstant-gp
 in order to avoid linker failure.
@@ -17,10 +17,10 @@ Signed-off-by: Tomas Glozar <tglozar@gmail.com>
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/scripts/gen-btf.sh b/scripts/gen-btf.sh
-index 8ca96eb10a69..2da7109cb88b 100755
+index af40d746f218..a6990621fff7 100755
 --- a/scripts/gen-btf.sh
 +++ b/scripts/gen-btf.sh
-@@ -87,7 +87,8 @@ gen_btf_o()
+@@ -98,7 +98,8 @@ gen_btf_o()
  	# SHF_ALLOC because .BTF will be part of the vmlinux image. --strip-all
  	# deletes all symbols including __start_BTF and __stop_BTF, which will
  	# be redefined in the linker script.
@@ -29,7 +29,7 @@ index 8ca96eb10a69..2da7109cb88b 100755
 +	echo "" | ${CC} ${CLANG_FLAGS} ${KBUILD_CPPFLAGS} ${KBUILD_CFLAGS} ${BTF_CFLAGS} -fno-lto -c -x c -o ${btf_data} -
  	${OBJCOPY} --add-section .BTF=${ELF_FILE}.BTF \
  		--set-section-flags .BTF=alloc,readonly ${btf_data}
- 	${OBJCOPY} --only-section=.BTF --strip-all ${btf_data}
+ 	ONLY_SEC="--only-section=.BTF"
 -- 
-2.25.1
+2.34.1
 

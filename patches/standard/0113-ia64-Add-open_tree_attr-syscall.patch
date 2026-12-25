@@ -1,7 +1,7 @@
-From d6f151081ea73c0ac4a45e7c5ba59800ef3f96e3 Mon Sep 17 00:00:00 2001
+From 3edfce4ed04ff75bcc0733486199668255000151 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 20 Mar 2026 20:24:54 +0100
-Subject: [PATCH 113/136] ia64: Add open_tree_attr() syscall
+Subject: [PATCH 113/203] ia64: Add open_tree_attr() syscall
 
 open_tree_attr() was added after ia64 was removed from the kernel.
 
@@ -21,5 +21,5 @@ index 88b694ac4540..c0a31d05b10b 100644
  466	common	removexattrat			sys_removexattrat
 +467	common	open_tree_attr			sys_open_tree_attr
 -- 
-2.25.1
+2.34.1
 

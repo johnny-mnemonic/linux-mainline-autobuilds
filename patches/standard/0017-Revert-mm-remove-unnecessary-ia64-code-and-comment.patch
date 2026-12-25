@@ -1,7 +1,7 @@
-From 17c671eee9219a2a2c04cbac41ece4c505c556ed Mon Sep 17 00:00:00 2001
+From 8f0527dc3cfdb17a5509a43989fd1428479e486e Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 11 Jan 2024 14:21:54 +0100
-Subject: [PATCH 017/136] Revert "mm: remove unnecessary ia64 code and comment"
+Subject: [PATCH 017/203] Revert "mm: remove unnecessary ia64 code and comment"
 
 This reverts commit e99fb98d478a0480d50e334df21bef12fb74e17f.
 ---
@@ -11,10 +11,10 @@ This reverts commit e99fb98d478a0480d50e334df21bef12fb74e17f.
  3 files changed, 34 insertions(+), 18 deletions(-)
 
 diff --git a/mm/Kconfig b/mm/Kconfig
-index 9e0ca4824905..5ca5da26422f 100644
+index d6131fb7c1e6..eb5808dbefb2 100644
 --- a/mm/Kconfig
 +++ b/mm/Kconfig
-@@ -761,7 +761,7 @@ config DEFAULT_MMAP_MIN_ADDR
+@@ -733,7 +733,7 @@ config DEFAULT_MMAP_MIN_ADDR
  	  from userspace allocation.  Keeping a user from writing to low pages
  	  can help reduce the impact of kernel NULL pointer bugs.
  
@@ -24,10 +24,10 @@ index 9e0ca4824905..5ca5da26422f 100644
  	  On arm and other archs it should not be higher than 32768.
  	  Programs which use vm86 functionality or have some need to map
 diff --git a/mm/mm_init.c b/mm/mm_init.c
-index 0f64909e8d20..a73f502cea48 100644
+index 1bd93a8b3f36..240b27b3e813 100644
 --- a/mm/mm_init.c
 +++ b/mm/mm_init.c
-@@ -1510,7 +1510,8 @@ void __init set_pageblock_order(void)
+@@ -1479,7 +1479,8 @@ static void __init set_pageblock_order(void)
  
  	/*
  	 * Assume the largest contiguous order of interest is a huge page.
@@ -37,7 +37,7 @@ index 0f64909e8d20..a73f502cea48 100644
  	 */
  	pageblock_order = order;
  }
-@@ -1632,8 +1633,9 @@ void __init *memmap_alloc(phys_addr_t size, phys_addr_t align,
+@@ -1610,8 +1611,9 @@ void __init *memmap_alloc(phys_addr_t size, phys_addr_t align,
  #ifdef CONFIG_FLATMEM
  static void __init alloc_node_mem_map(struct pglist_data *pgdat)
  {
@@ -49,7 +49,7 @@ index 0f64909e8d20..a73f502cea48 100644
  
  	/* Skip empty nodes */
  	if (!pgdat->node_spanned_pages)
-@@ -1641,20 +1643,26 @@ static void __init alloc_node_mem_map(struct pglist_data *pgdat)
+@@ -1619,20 +1621,26 @@ static void __init alloc_node_mem_map(struct pglist_data *pgdat)
  
  	start = pgdat->node_start_pfn & ~(MAX_ORDER_NR_PAGES - 1);
  	offset = pgdat->node_start_pfn - start;
@@ -61,7 +61,7 @@ index 0f64909e8d20..a73f502cea48 100644
 -	end = ALIGN(pgdat_end_pfn(pgdat), MAX_ORDER_NR_PAGES);
 -	size =  (end - start) * sizeof(struct page);
 -	map = memmap_alloc(size, SMP_CACHE_BYTES, MEMBLOCK_LOW_LIMIT,
--			   pgdat->node_id, false);
+-			   pgdat->node_id);
 -	if (!map)
 -		panic("Failed to allocate %ld bytes for node %d memory map\n",
 -		      size, pgdat->node_id);
@@ -80,7 +80,7 @@ index 0f64909e8d20..a73f502cea48 100644
 +		end = ALIGN(pgdat_end_pfn(pgdat), MAX_ORDER_NR_PAGES);
 +		size =  (end - start) * sizeof(struct page);
 +		map = memmap_alloc(size, SMP_CACHE_BYTES, MEMBLOCK_LOW_LIMIT,
-+				   pgdat->node_id, false);
++				   pgdat->node_id);
 +		if (!map)
 +			panic("Failed to allocate %ld bytes for node %d memory map\n",
 +			      size, pgdat->node_id);
@@ -91,10 +91,10 @@ index 0f64909e8d20..a73f502cea48 100644
  		 __func__, pgdat->node_id, (unsigned long)pgdat,
  		 (unsigned long)pgdat->node_mem_map);
 diff --git a/mm/page_owner.c b/mm/page_owner.c
-index 2dddcb6510aa..5295e7328efc 100644
+index 8b7efa49449f..ed6b05511ccf 100644
 --- a/mm/page_owner.c
 +++ b/mm/page_owner.c
-@@ -158,6 +158,14 @@ static noinline depot_stack_handle_t save_stack(gfp_t flags)
+@@ -176,6 +176,14 @@ static noinline depot_stack_handle_t save_stack(gfp_t flags)
  	depot_stack_handle_t handle;
  	unsigned int nr_entries;
  
@@ -110,5 +110,5 @@ index 2dddcb6510aa..5295e7328efc 100644
  		return dummy_handle;
  
 -- 
-2.25.1
+2.34.1
 

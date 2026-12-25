@@ -1,0 +1,86 @@
+From 8a0335db1b421d90a5fd6be52d6d6dc01264df87 Mon Sep 17 00:00:00 2001
+From: Johnny Mnemonic <jm@machine-hall.org>
+Date: Fri, 25 Dec 2026 15:25:39 +0100
+Subject: [PATCH 194/203] ixgb: replace obsolete __MODULE_STRING() with
+ __stringify()
+
+276e6db5122ae83342bcba17ef8a4c75fe9783d2 ("module: Remove obsolete
+__MODULE_STRING()") removed the __MODULE_STRING alias for __stringify.
+Switch over the last remaining user - ixgb, since its recovery - to
+__stringify(), too.
+
+Fixes: 276e6db5122ae83342bcba17ef8a4c75fe9783d2 ("module: Remove obsolete __MODULE_STRING()")
+---
+ drivers/net/ethernet/intel/ixgb/ixgb_param.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/ixgb/ixgb_param.c b/drivers/net/ethernet/intel/ixgb/ixgb_param.c
+index d40f96250691..1e2439d31946 100644
+--- a/drivers/net/ethernet/intel/ixgb/ixgb_param.c
++++ b/drivers/net/ethernet/intel/ixgb/ixgb_param.c
+@@ -243,7 +243,7 @@ ixgb_check_options(struct ixgb_adapter *adapter)
+ 		static const struct ixgb_option opt = {
+ 			.type = range_option,
+ 			.name = "Transmit Descriptors",
+-			.err  = "using default of " __MODULE_STRING(DEFAULT_TXD),
++			.err  = "using default of " __stringify(DEFAULT_TXD),
+ 			.def  = DEFAULT_TXD,
+ 			.arg  = { .r = { .min = MIN_TXD,
+ 					 .max = MAX_TXD}}
+@@ -262,7 +262,7 @@ ixgb_check_options(struct ixgb_adapter *adapter)
+ 		static const struct ixgb_option opt = {
+ 			.type = range_option,
+ 			.name = "Receive Descriptors",
+-			.err  = "using default of " __MODULE_STRING(DEFAULT_RXD),
++			.err  = "using default of " __stringify(DEFAULT_RXD),
+ 			.def  = DEFAULT_RXD,
+ 			.arg  = { .r = { .min = MIN_RXD,
+ 					 .max = MAX_RXD}}
+@@ -324,7 +324,7 @@ ixgb_check_options(struct ixgb_adapter *adapter)
+ 		static const struct ixgb_option opt = {
+ 			.type = range_option,
+ 			.name = "Rx Flow Control High Threshold",
+-			.err  = "using default of " __MODULE_STRING(DEFAULT_FCRTH),
++			.err  = "using default of " __stringify(DEFAULT_FCRTH),
+ 			.def  = DEFAULT_FCRTH,
+ 			.arg  = { .r = { .min = MIN_FCRTH,
+ 					 .max = MAX_FCRTH}}
+@@ -343,7 +343,7 @@ ixgb_check_options(struct ixgb_adapter *adapter)
+ 		static const struct ixgb_option opt = {
+ 			.type = range_option,
+ 			.name = "Rx Flow Control Low Threshold",
+-			.err  = "using default of " __MODULE_STRING(DEFAULT_FCRTL),
++			.err  = "using default of " __stringify(DEFAULT_FCRTL),
+ 			.def  = DEFAULT_FCRTL,
+ 			.arg  = { .r = { .min = MIN_FCRTL,
+ 					 .max = MAX_FCRTL}}
+@@ -362,7 +362,7 @@ ixgb_check_options(struct ixgb_adapter *adapter)
+ 		static const struct ixgb_option opt = {
+ 			.type = range_option,
+ 			.name = "Flow Control Pause Time Request",
+-			.err  = "using default of "__MODULE_STRING(DEFAULT_FCPAUSE),
++			.err  = "using default of "__stringify(DEFAULT_FCPAUSE),
+ 			.def  = DEFAULT_FCPAUSE,
+ 			.arg = { .r = { .min = MIN_FCPAUSE,
+ 					.max = MAX_FCPAUSE}}
+@@ -392,7 +392,7 @@ ixgb_check_options(struct ixgb_adapter *adapter)
+ 		static const struct ixgb_option opt = {
+ 			.type = range_option,
+ 			.name = "Receive Interrupt Delay",
+-			.err  = "using default of " __MODULE_STRING(DEFAULT_RDTR),
++			.err  = "using default of " __stringify(DEFAULT_RDTR),
+ 			.def  = DEFAULT_RDTR,
+ 			.arg  = { .r = { .min = MIN_RDTR,
+ 					 .max = MAX_RDTR}}
+@@ -409,7 +409,7 @@ ixgb_check_options(struct ixgb_adapter *adapter)
+ 		static const struct ixgb_option opt = {
+ 			.type = range_option,
+ 			.name = "Transmit Interrupt Delay",
+-			.err  = "using default of " __MODULE_STRING(DEFAULT_TIDV),
++			.err  = "using default of " __stringify(DEFAULT_TIDV),
+ 			.def  = DEFAULT_TIDV,
+ 			.arg  = { .r = { .min = MIN_TIDV,
+ 					 .max = MAX_TIDV}}
+-- 
+2.34.1
+

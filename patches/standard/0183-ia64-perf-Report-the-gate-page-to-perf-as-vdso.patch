@@ -1,0 +1,63 @@
+From 7107c7928d6fe71d234070759e0c3faef7d7c880 Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Tue, 17 Nov 2026 17:33:02 +0100
+Subject: [PATCH 183/203] ia64: perf: Report the gate page to perf as [vdso]
+
+The gate page (signal trampolines, the break syscall stub) is not a VMA
+in the process mm: get_gate_vma() returns a static VMA that only /proc
+uses. The kernel therefore never emits an mmap event for it, and perf
+has no map for gate addresses. A user sample or unwind that goes through
+the gate (a signal handler's caller is __kernel_sigtramp) then cannot find
+its frame, and the chain is lost.
+
+Report the gate at exec with perf_event_mmap(), and name it [vdso] with
+arch_vma_name(), so /proc and perf agree.
+
+Assisted-by: Claude:claude-haiku-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ arch/ia64/mm/init.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/arch/ia64/mm/init.c b/arch/ia64/mm/init.c
+index 7bef5c56077c..a22454982238 100644
+--- a/arch/ia64/mm/init.c
++++ b/arch/ia64/mm/init.c
+@@ -17,6 +17,7 @@
+ #include <linux/sched/signal.h>
+ #include <linux/mmzone.h>
+ #include <linux/module.h>
++#include <linux/perf_event.h>
+ #include <linux/personality.h>
+ #include <linux/reboot.h>
+ #include <linux/slab.h>
+@@ -149,6 +150,13 @@ ia64_init_addr_space (void)
+ 			mmap_write_unlock(current->mm);
+ 		}
+ 	}
++
++	/*
++	 * The gate page is not a VMA in the mm, so the kernel does not report it
++	 * to perf on its own.  Report it here, as [vdso], so user samples and
++	 * unwinds in the gate (sigtramp, the break syscall stub) resolve.
++	 */
++	perf_event_mmap(get_gate_vma(current->mm));
+ }
+ 
+ void
+@@ -303,6 +311,12 @@ struct vm_area_struct *get_gate_vma(struct mm_struct *mm)
+ 	return &gate_vma;
+ }
+ 
++/* The gate page is reported to perf and /proc as the [vdso] mapping. */
++const char *arch_vma_name(struct vm_area_struct *vma)
++{
++	return vma == &gate_vma ? "[vdso]" : NULL;
++}
++
+ int in_gate_area_no_mm(unsigned long addr)
+ {
+ 	if ((addr >= FIXADDR_USER_START) && (addr < FIXADDR_USER_END))
+-- 
+2.34.1
+

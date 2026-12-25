@@ -1,7 +1,7 @@
-From 272d610d23ecff077461b15ae2d251bb372df87c Mon Sep 17 00:00:00 2001
+From 5f7b69fff08a30c8ae02438e966f5add71cf5acf Mon Sep 17 00:00:00 2001
 From: Mingcong Bai <jeffbai@aosc.io>
 Date: Fri, 5 Sep 2025 23:57:30 +0800
-Subject: [PATCH 085/136] ia64: unwind: correct typed argument for UNW_DPRINT()
+Subject: [PATCH 085/203] ia64: unwind: correct typed argument for UNW_DPRINT()
 
 Fix the following error during build (with CONFIG_WERROR):
 
@@ -47,5 +47,5 @@ index 44620c781ac9..f8b835919516 100644
  	for (r = sr.curr.reg; r < sr.curr.reg + UNW_NUM_REGS; ++r) {
  		if (r->where != UNW_WHERE_NONE || r->when != UNW_WHEN_NEVER) {
 -- 
-2.25.1
+2.34.1
 

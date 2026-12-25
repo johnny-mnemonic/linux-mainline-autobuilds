@@ -1,0 +1,26 @@
+From 02258df7dda7b1f840055a4bf5a74c174b47cc68 Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Sat, 31 Oct 2026 14:40:28 +0100
+Subject: [PATCH 165/203] ia64: Add fchroot() syscall
+
+fchroot() was added after ia64 was removed from the kernel.
+
+Fixes: 79d27fd71854 ("arch: hookup fchroot() system call")
+Assisted-by: DeepSeek:deepseek-v4.1-flash-1017
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ arch/ia64/kernel/syscalls/syscall.tbl | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/ia64/kernel/syscalls/syscall.tbl b/arch/ia64/kernel/syscalls/syscall.tbl
+index 1be92094dbc0..2cb49e8d47fb 100644
+--- a/arch/ia64/kernel/syscalls/syscall.tbl
++++ b/arch/ia64/kernel/syscalls/syscall.tbl
+@@ -392,3 +392,4 @@
+ 469	common	file_setattr			sys_file_setattr
+ 470	common	listns				sys_listns
+ 471	common	rseq_slice_yield		sys_rseq_slice_yield
++472	common	fchroot				sys_fchroot
+-- 
+2.34.1
+

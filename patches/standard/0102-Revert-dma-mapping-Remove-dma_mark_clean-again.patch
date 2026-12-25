@@ -1,7 +1,7 @@
-From dd52f07f567072503f76aab6d7fd20a95238ead9 Mon Sep 17 00:00:00 2001
+From 164bd9b4678e50b648498e013872db42dc5762bb Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Mon, 23 Feb 2026 14:12:14 +0100
-Subject: [PATCH 102/136] Revert "dma-mapping: Remove dma_mark_clean (again)"
+Subject: [PATCH 102/203] Revert "dma-mapping: Remove dma_mark_clean (again)"
 
 This reverts commit 8a840ab0567ff2b7d382694ba24a58a893d2c7af.
 
@@ -14,10 +14,10 @@ Signed-off-by: Tomas Glozar <tglozar@gmail.com>
  4 files changed, 20 insertions(+)
 
 diff --git a/include/linux/dma-map-ops.h b/include/linux/dma-map-ops.h
-index bcb5b5428aea..5dafd7793ed4 100644
+index 1b3152197034..e266f3e2d0d7 100644
 --- a/include/linux/dma-map-ops.h
 +++ b/include/linux/dma-map-ops.h
-@@ -378,6 +378,14 @@ static inline void arch_dma_prep_coherent(struct page *page, size_t size)
+@@ -391,6 +391,14 @@ static inline void arch_dma_prep_coherent(struct page *page, size_t size)
  }
  #endif /* CONFIG_ARCH_HAS_DMA_PREP_COHERENT */
  
@@ -33,7 +33,7 @@ index bcb5b5428aea..5dafd7793ed4 100644
  void arch_dma_clear_uncached(void *addr, size_t size);
  
 diff --git a/kernel/dma/Kconfig b/kernel/dma/Kconfig
-index 0a4ba21a57a7..80edd5181ba6 100644
+index c73f28073aac..8db80213c569 100644
 --- a/kernel/dma/Kconfig
 +++ b/kernel/dma/Kconfig
 @@ -47,6 +47,12 @@ config ARCH_HAS_DMA_SET_MASK
@@ -50,10 +50,10 @@ index 0a4ba21a57a7..80edd5181ba6 100644
  	bool
  
 diff --git a/kernel/dma/direct.c b/kernel/dma/direct.c
-index 4391b797d4db..c9807c0173a5 100644
+index 67ae6376948f..a2680a6988ea 100644
 --- a/kernel/dma/direct.c
 +++ b/kernel/dma/direct.c
-@@ -427,6 +427,9 @@ void dma_direct_sync_sg_for_cpu(struct device *dev,
+@@ -562,6 +562,9 @@ void dma_direct_sync_sg_for_cpu(struct device *dev,
  			arch_sync_dma_for_cpu(paddr, sg->length, dir);
  
  		swiotlb_sync_single_for_cpu(dev, paddr, sg->length, dir);
@@ -64,10 +64,10 @@ index 4391b797d4db..c9807c0173a5 100644
  
  	if (!dev_is_dma_coherent(dev)) {
 diff --git a/kernel/dma/direct.h b/kernel/dma/direct.h
-index 7140c208c123..b1452fe757e3 100644
+index a7adadb1b2a5..daf5796232bd 100644
 --- a/kernel/dma/direct.h
 +++ b/kernel/dma/direct.h
-@@ -80,6 +80,9 @@ static inline void dma_direct_sync_single_for_cpu(struct device *dev,
+@@ -83,6 +83,9 @@ static inline void dma_direct_sync_single_for_cpu(struct device *dev,
  	}
  
  	swiotlb_sync_single_for_cpu(dev, paddr, size, dir);
@@ -76,7 +76,7 @@ index 7140c208c123..b1452fe757e3 100644
 +		arch_dma_mark_clean(paddr, size);
  }
  
- static inline dma_addr_t dma_direct_map_phys(struct device *dev,
+ static inline void dma_direct_unmap_phys(struct device *dev, dma_addr_t addr,
 -- 
-2.25.1
+2.34.1
 

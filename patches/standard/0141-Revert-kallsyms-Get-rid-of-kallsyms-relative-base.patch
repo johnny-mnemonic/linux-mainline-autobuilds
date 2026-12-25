@@ -1,0 +1,209 @@
+From 3b26dc77a23f6f6c704128fd860aba11d8988638 Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Mon, 24 Aug 2026 22:13:40 +0200
+Subject: [PATCH 141/203] Revert "kallsyms: Get rid of kallsyms relative base"
+
+This reverts commit a081b5789255d27b76cd2cbab85676b2a31dbde1.
+
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ kernel/kallsyms.c                   |  6 +--
+ kernel/kallsyms_internal.h          |  1 +
+ kernel/vmcore_info.c                |  1 +
+ scripts/kallsyms.c                  | 63 +++++++++++++++++++++--------
+ scripts/link-vmlinux.sh             |  4 --
+ tools/perf/tests/vmlinux-kallsyms.c |  1 +
+ 6 files changed, 52 insertions(+), 24 deletions(-)
+
+diff --git a/kernel/kallsyms.c b/kernel/kallsyms.c
+index 38f27406f0e3..91a356d6ca1a 100644
+--- a/kernel/kallsyms.c
++++ b/kernel/kallsyms.c
+@@ -155,10 +155,8 @@ static unsigned int get_symbol_offset(unsigned long pos)
+ 
+ unsigned long kallsyms_sym_address(int idx)
+ {
+-	/* non-relocatable 32-bit kernels just embed the value directly */
+-	if (!IS_ENABLED(CONFIG_64BIT) && !IS_ENABLED(CONFIG_RELOCATABLE))
+-		return (u32)kallsyms_offsets[idx];
+-	return (unsigned long)offset_to_ptr(kallsyms_offsets + idx);
++	/* values are unsigned offsets */
++	return kallsyms_relative_base + (u32)kallsyms_offsets[idx];
+ }
+ 
+ static unsigned int get_symbol_seq(int index)
+diff --git a/kernel/kallsyms_internal.h b/kernel/kallsyms_internal.h
+index ffe4c658067e..c71bbab03e11 100644
+--- a/kernel/kallsyms_internal.h
++++ b/kernel/kallsyms_internal.h
+@@ -8,6 +8,7 @@ extern const int kallsyms_offsets[];
+ extern const u8 kallsyms_names[];
+ 
+ extern const unsigned int kallsyms_num_syms;
++extern const unsigned long kallsyms_relative_base;
+ 
+ extern const char kallsyms_token_table[];
+ extern const u16 kallsyms_token_index[];
+diff --git a/kernel/vmcore_info.c b/kernel/vmcore_info.c
+index 7833a36064a8..d1afdec23e37 100644
+--- a/kernel/vmcore_info.c
++++ b/kernel/vmcore_info.c
+@@ -242,6 +242,7 @@ static int __init crash_save_vmcoreinfo_init(void)
+ 	VMCOREINFO_SYMBOL(kallsyms_token_table);
+ 	VMCOREINFO_SYMBOL(kallsyms_token_index);
+ 	VMCOREINFO_SYMBOL(kallsyms_offsets);
++	VMCOREINFO_SYMBOL(kallsyms_relative_base);
+ #endif /* CONFIG_KALLSYMS */
+ 
+ 	arch_crash_save_vmcoreinfo();
+diff --git a/scripts/kallsyms.c b/scripts/kallsyms.c
+index 756f2fdd0a69..c03356393ce7 100644
+--- a/scripts/kallsyms.c
++++ b/scripts/kallsyms.c
+@@ -53,6 +53,7 @@ struct addr_range {
+ };
+ 
+ static unsigned long long _text;
++static unsigned long long relative_base;
+ static struct addr_range text_ranges[] = {
+ 	{ "_stext",     "_etext"     },
+ 	{ "_sinittext", "_einittext" },
+@@ -327,7 +328,7 @@ static void read_elf(const char *path, FILE *sysmap_out)
+ static void output_label(const char *label)
+ {
+ 	printf(".globl %s\n", label);
+-	printf("\t.balign 4\n");
++	printf("\tALGN\n");
+ 	printf("%s:\n", label);
+ }
+ 
+@@ -411,6 +412,15 @@ static void write_src(FILE *out_bin_file, const char *out_bin_name)
+ 	long bin_start;
+ 	char buf[KSYM_NAME_LEN];
+ 
++	printf("#include <asm/bitsperlong.h>\n");
++	printf("#if BITS_PER_LONG == 64\n");
++	printf("#define PTR .quad\n");
++	printf("#define ALGN .balign 8\n");
++	printf("#else\n");
++	printf("#define PTR .long\n");
++	printf("#define ALGN .balign 4\n");
++	printf("#endif\n");
++
+ 	printf("\t.section .rodata, \"a\"\n");
+ 
+ 	output_label("kallsyms_num_syms");
+@@ -497,25 +507,35 @@ static void write_src(FILE *out_bin_file, const char *out_bin_name)
+ 	output_label("kallsyms_offsets");
+ 
+ 	for (i = 0; i < table_cnt; i++) {
+-		if (pc_relative) {
+-			long long offset = table[i]->addr - _text;
+-
+-			if (offset < INT_MIN || offset > INT_MAX) {
+-				fprintf(stderr, "kallsyms failure: "
+-					"relative symbol value %#llx out of range\n",
+-					table[i]->addr);
+-				exit(EXIT_FAILURE);
+-			}
+-			printf("\t.long\t_text - . + (%d)\t/* %s */\n",
+-			       (int)offset, table[i]->sym);
+-		} else {
+-			printf("\t.long\t%#x\t/* %s */\n",
+-			       (unsigned int)table[i]->addr, table[i]->sym);
++		/*
++		 * Use the offset relative to the lowest value
++		 * encountered of all relative symbols, and emit
++		 * non-relocatable fixed offsets that will be fixed
++		 * up at runtime.
++		 */
++
++		long long offset;
++
++		offset = table[i]->addr - relative_base;
++		if (offset < 0 || offset > UINT_MAX) {
++			fprintf(stderr, "kallsyms failure: "
++				"relative symbol value %#llx out of range\n",
++				table[i]->addr);
++			exit(EXIT_FAILURE);
+ 		}
++		printf("\t.long\t%#x\t/* %s */\n", (int)offset, table[i]->sym);
+ 	}
+ 	printf(".size kallsyms_offsets, . - kallsyms_offsets\n");
+ 	printf("\n");
+ 
++	output_label("kallsyms_relative_base");
++	/* Provide proper symbols relocatability by their '_text' relativeness. */
++	if (_text <= relative_base)
++		printf("\tPTR\t_text + %#llx\n", relative_base - _text);
++	else
++		printf("\tPTR\t_text - %#llx\n", _text - relative_base);
++	printf("\n");
++
+ 	sort_symbols_by_name();
+ 	output_label("kallsyms_seqs_of_names");
+ 	bin_start = bin_pos(out_bin_file);
+@@ -833,6 +853,17 @@ static void sort_symbols(void)
+ 	qsort(table, table_cnt, sizeof(table[0]), compare_symbols);
+ }
+ 
++/* find the minimum non-absolute symbol address */
++static void record_relative_base(void)
++{
++	/*
++	 * The table is sorted by address.
++	 * Take the first symbol value.
++	 */
++	if (table_cnt)
++		relative_base = table[0]->addr;
++}
++
+ int main(int argc, char **argv)
+ {
+ 	const char *in, *sysmap = NULL, *out_bin_name;
+@@ -841,7 +872,6 @@ int main(int argc, char **argv)
+ 	while (1) {
+ 		static const struct option long_options[] = {
+ 			{"all-symbols",     no_argument, &all_symbols,     1},
+-			{"pc-relative",     no_argument, &pc_relative,     1},
+ 			{"sysmap",    required_argument, NULL,           's'},
+ 			{},
+ 		};
+@@ -891,6 +921,7 @@ int main(int argc, char **argv)
+ 	}
+ 	shrink_table();
+ 	sort_symbols();
++	record_relative_base();
+ 	optimize_token_table();
+ 	write_src(out_bin_file, out_bin_name);
+ 
+diff --git a/scripts/link-vmlinux.sh b/scripts/link-vmlinux.sh
+index e3b416fb1e99..ecaf87966ae4 100755
+--- a/scripts/link-vmlinux.sh
++++ b/scripts/link-vmlinux.sh
+@@ -136,10 +136,6 @@ kallsyms()
+ 		kallsymopt="${kallsymopt} --all-symbols"
+ 	fi
+ 
+-	if is_enabled CONFIG_64BIT || is_enabled CONFIG_RELOCATABLE; then
+-		kallsymopt="${kallsymopt} --pc-relative"
+-	fi
+-
+ 	info KSYMS "${2}.S"
+ 	scripts/kallsyms ${kallsymopt} "${1}" "${2}.bin" > "${2}.S"
+ 
+diff --git a/tools/perf/tests/vmlinux-kallsyms.c b/tools/perf/tests/vmlinux-kallsyms.c
+index 38f5c9584e15..745b19e5aaf6 100644
+--- a/tools/perf/tests/vmlinux-kallsyms.c
++++ b/tools/perf/tests/vmlinux-kallsyms.c
+@@ -27,6 +27,7 @@ static bool is_ignored_symbol(const char *name, char type)
+ 		 * stable symbol list.
+ 		 */
+ 		"kallsyms_offsets",
++		"kallsyms_relative_base",
+ 		"kallsyms_num_syms",
+ 		"kallsyms_names",
+ 		"kallsyms_markers",
+-- 
+2.34.1
+

@@ -1,7 +1,7 @@
-From b475d884b5cc4d530959ad6f17082398d563857b Mon Sep 17 00:00:00 2001
+From 61fc507f414e13a8abdd8c370454c9e069339be7 Mon Sep 17 00:00:00 2001
 From: Rene Rebe <rene@exactcode.de>
 Date: Sun, 1 Dec 2024 19:27:07 +0100
-Subject: [PATCH 045/136] ia64: Make acpi_cpufreq_cpu_exit return void
+Subject: [PATCH 045/203] ia64: Make acpi_cpufreq_cpu_exit return void
 
 Commit b4b1ddc9dfe9 ("cpufreq: Make cpufreq_driver->exit() return
 void") changed the type of the cpufreq_driver->exit() interface to
@@ -38,5 +38,5 @@ index c6bdc455517f..f692729068f5 100644
  
  
 -- 
-2.25.1
+2.34.1
 

@@ -1,0 +1,55 @@
+From 668acc2df223f989bbb1b769cf7324128dfbbc09 Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Wed, 23 Dec 2026 15:11:04 +0100
+Subject: [PATCH 192/203] ia64: Do not map address zero NaT page with VM_IO
+
+Since commit 99fd6bf43d5d ("mm/vma: enforce that mm-managed mappings may
+not set VMA_IO_BIT"), it is not longer allowed for mm-managed mappings
+to set VM_IO / VMA_IO_BIT.
+
+ia64's zero page NaT mapping speculative access optimization thus causes
+the following splat:
+
+   WARNING: mm/vma.c:2872 at mmap_validate_vma_flags+0xf0/0x140, CPU#0: init/1
+   Call Trace:
+    [<a00000010004d6b0>] show_stack.part.0+0x30/0x80
+   ...
+    [<a0000001000b3850>] warn_slowpath_fmt+0x350/0x5c0
+    [<a0000001006ed7f0>] mmap_validate_vma_flags+0xf0/0x140
+    [<a0000001006fd760>] insert_vm_struct+0x60/0x4c0
+    [<a0000001000a0430>] ia64_init_addr_space+0x5f0/0x880
+    [<a0000001008dd7e0>] load_elf_binary+0x1d60/0x2c40
+    [<a0000001007bd940>] bprm_execve+0x4c0/0xe00
+    [<a0000001007c1490>] kernel_execve+0x290/0x400
+    [<a0000001000098d0>] run_init_process+0x1d0/0x200
+    [<a00000010194f4c0>] kernel_init+0x120/0x320
+    [<a000000100044250>] call_payload+0x50/0x80
+
+together with the mapping being refused and the optimization no longer
+functioning as intended.
+
+Fix the issue by removing VM_IO from the list of flags used when
+allocating the page.
+
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ arch/ia64/mm/init.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/arch/ia64/mm/init.c b/arch/ia64/mm/init.c
+index a22454982238..b040aa4ad520 100644
+--- a/arch/ia64/mm/init.c
++++ b/arch/ia64/mm/init.c
+@@ -139,8 +139,7 @@ ia64_init_addr_space (void)
+ 			vma_set_anonymous(vma);
+ 			vma->vm_end = PAGE_SIZE;
+ 			vma->vm_page_prot = __pgprot(pgprot_val(PAGE_READONLY) | _PAGE_MA_NAT);
+-			vm_flags_init(vma, VM_READ | VM_MAYREAD | VM_IO |
+-				      VM_DONTEXPAND | VM_DONTDUMP);
++			vm_flags_init(vma, VM_READ | VM_MAYREAD | VM_DONTEXPAND | VM_DONTDUMP);
+ 			mmap_write_lock(current->mm);
+ 			if (insert_vm_struct(current->mm, vma)) {
+ 				mmap_write_unlock(current->mm);
+-- 
+2.34.1
+

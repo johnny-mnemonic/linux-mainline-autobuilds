@@ -1,7 +1,7 @@
-From 308d3d433f942780b645e0ca0f7787ef49cdc1a6 Mon Sep 17 00:00:00 2001
+From d87d834ba581ac604ba775671ea21249440c8a1f Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sun, 12 Apr 2026 16:56:54 +0200
-Subject: [PATCH 118/136] ia64: Replace "braindead" strnlen_user() with
+Subject: [PATCH 118/203] ia64: Replace "braindead" strnlen_user() with
  pipelined loop
 
 Implement pipelined loop for strnlen_user() in place of trivial
@@ -94,5 +94,5 @@ index a7eb56e840a9..85a934e8c803 100644
  END(__strnlen_user)
  EXPORT_SYMBOL(__strnlen_user)
 -- 
-2.25.1
+2.34.1
 

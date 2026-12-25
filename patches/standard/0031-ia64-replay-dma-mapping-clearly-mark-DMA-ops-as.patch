@@ -1,7 +1,7 @@
-From fcec86960402acf535d03336357b606609bb3cdf Mon Sep 17 00:00:00 2001
+From 6859a43382526f3ba2b9b7d88471c40e6472f149 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Thu, 19 Sep 2024 22:50:12 +0200
-Subject: [PATCH 031/136] ia64: replay "dma-mapping: clearly mark DMA ops as
+Subject: [PATCH 031/203] ia64: replay "dma-mapping: clearly mark DMA ops as
  [...]"
 
 See de6c85bf918ea52d5c680f0d130b37ee2ff152d6.
@@ -30,5 +30,5 @@ index efd4af4b930e..4bb993f8321d 100644
  	help
  	  Say Y here to add support for the SBA IOMMU found on HP zx1 and
 -- 
-2.25.1
+2.34.1
 

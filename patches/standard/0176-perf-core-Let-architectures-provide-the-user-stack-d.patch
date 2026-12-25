@@ -1,0 +1,90 @@
+From 41800cfcdd26b3ef232462ab3954dc203585b76c Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Tue, 17 Nov 2026 15:47:56 +0100
+Subject: [PATCH 176/203] perf/core: Let architectures provide the user stack
+ dump
+
+perf_output_sample_ustack() dumped the memory stack from the user stack
+pointer and nothing else. An arch whose user stack has more than one part
+has no way to dump the second part through that path.
+
+Route the dump through perf_arch_output_ustack(), which defaults to the
+old behaviour: copy the memory stack from perf_user_stack_pointer(). The
+hook returns the bytes it actually wrote, and the core skips the rest of
+the static size. The default is the same as before, so no other arch
+changes.
+
+ia64 will use the hook to dump the register backing store with the
+memory stack in a later commit.
+
+Assisted-by: Claude:claude-haiku-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ kernel/events/core.c     | 13 ++++++-------
+ kernel/events/internal.h | 20 ++++++++++++++++++++
+ 2 files changed, 26 insertions(+), 7 deletions(-)
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index d9fad65f4c40..804e11ce1cf4 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -8131,8 +8131,6 @@ perf_output_sample_ustack(struct perf_output_handle *handle, u64 dump_size,
+ 		u64 size = 0;
+ 		perf_output_put(handle, size);
+ 	} else {
+-		unsigned long sp;
+-		unsigned int rem;
+ 		u64 dyn_size;
+ 
+ 		/*
+@@ -8149,12 +8147,13 @@ perf_output_sample_ustack(struct perf_output_handle *handle, u64 dump_size,
+ 		/* Static size. */
+ 		perf_output_put(handle, dump_size);
+ 
+-		/* Data. */
+-		sp = perf_user_stack_pointer(regs);
+-		rem = __output_copy_user(handle, (void *) sp, dump_size);
+-		dyn_size = dump_size - rem;
++		/*
++		 * Data.  The arch hook returns the bytes it actually wrote;
++		 * the rest of the static size is skipped.
++		 */
++		dyn_size = perf_arch_output_ustack(handle, regs, dump_size);
+ 
+-		perf_output_skip(handle, rem);
++		perf_output_skip(handle, dump_size - dyn_size);
+ 
+ 		/* Dynamic size. */
+ 		perf_output_put(handle, dyn_size);
+diff --git a/kernel/events/internal.h b/kernel/events/internal.h
+index c03c4f2eea57..39309b45c486 100644
+--- a/kernel/events/internal.h
++++ b/kernel/events/internal.h
+@@ -246,4 +246,24 @@ static inline bool arch_perf_have_user_stack_dump(void)
+ #define perf_user_stack_pointer(regs) 0
+ #endif /* CONFIG_HAVE_PERF_USER_STACK_DUMP */
+ 
++/*
++ * User stack dump for PERF_SAMPLE_STACK_USER.  The default dumps the memory
++ * stack from the user stack pointer.  An arch that needs more than that (for
++ * example a second stack, such as the ia64 register backing store) defines
++ * perf_arch_output_ustack() in its asm/perf_event.h.
++ *
++ * Returns the number of bytes actually written, not the number not copied, so
++ * the caller can skip the rest of the static size.
++ */
++#ifndef perf_arch_output_ustack
++static inline u64
++perf_arch_output_ustack(struct perf_output_handle *handle,
++			struct pt_regs *regs, u64 dump_size)
++{
++	return dump_size - __output_copy_user(handle,
++					      (void *)perf_user_stack_pointer(regs),
++					      dump_size);
++}
++#endif
++
+ #endif /* _KERNEL_EVENTS_INTERNAL_H */
+-- 
+2.34.1
+

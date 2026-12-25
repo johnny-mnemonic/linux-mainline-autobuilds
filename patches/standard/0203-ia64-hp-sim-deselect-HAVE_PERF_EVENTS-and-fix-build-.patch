@@ -1,0 +1,62 @@
+From 4227f260dca3155167c2ab980f38041393149af7 Mon Sep 17 00:00:00 2001
+From: Johnny Mnemonic <jm@machine-hall.org>
+Date: Thu, 24 Dec 2026 00:58:20 +0100
+Subject: [PATCH 203/203] ia64/hp-sim: deselect HAVE_PERF_EVENTS and fix build
+ with empty prototype
+
+5ee4e4705748cf7f8bdb322b0544b85fe39c410b selects HAVE_PERF_EVENTS
+unconditionally for IA64. hp-sim (i.e. Ski) does not have support for
+these, so only select it for non-Ski kernels.
+
+When deselected, there still remain two function calls (introduced with
+63b2947150e3bf74d29a944c53ebdcab08a271f3) for ia64_pmu_switch_task() in
+arch/ia64/kernel/process.c that are (1) not guarded and (2) don't have an
+empty definition in this case, which breaks the kernel build for Ski:
+
+```
+[...]
+arch/ia64/kernel/process.c: In function 'ia64_save_extra':
+arch/ia64/kernel/process.c:265:17: error: implicit declaration of function 'ia64_pmu_switch_task'; did you mean 'ia64_switch_to'? [-Wimplicit-function-declaration]
+  265 |                 ia64_pmu_switch_task(task, 0);
+      |                 ^~~~~~~~~~~~~~~~~~~~
+      |                 ia64_switch_to
+[...]
+```
+
+Add an empty definition for ia64_pmu_switch_task() to fix the kernel build
+for Ski.
+
+Fixes: 5ee4e4705748cf7f8bdb322b0544b85fe39c410b ("ia64: Add a perf_events driver for the IA-64 PMU")
+---
+ arch/ia64/Kconfig                 | 2 +-
+ arch/ia64/include/asm/switch_to.h | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/arch/ia64/Kconfig b/arch/ia64/Kconfig
+index 740a8c57c184..21fc4e7e2f85 100644
+--- a/arch/ia64/Kconfig
++++ b/arch/ia64/Kconfig
+@@ -37,7 +37,7 @@ config IA64
+ 	select HAVE_FTRACE_MCOUNT_RECORD
+ 	select HAVE_DYNAMIC_FTRACE if (!ITANIUM)
+ 	select HAVE_FUNCTION_TRACER
+-	select HAVE_PERF_EVENTS
++	select HAVE_PERF_EVENTS if (!IA64_HP_SIM)
+ 	select HAVE_PERF_REGS
+ 	select HAVE_PERF_USER_STACK_DUMP
+ 	select HAVE_SYSCALL_TRACEPOINTS
+diff --git a/arch/ia64/include/asm/switch_to.h b/arch/ia64/include/asm/switch_to.h
+index 29e255076ea2..6fd2b5788d10 100644
+--- a/arch/ia64/include/asm/switch_to.h
++++ b/arch/ia64/include/asm/switch_to.h
+@@ -37,6 +37,7 @@ extern void ia64_load_spec_defer(struct task_struct *task);
+   extern void ia64_pmu_switch_task(struct task_struct *task, int sched_in);
+ # define IA64_PMU_COUNTS_USER()	(__this_cpu_read(ia64_pmu_pp_users) != 0)
+ #else
++  static inline void ia64_pmu_switch_task(struct task_struct *task, int sched_in) { }
+ # define IA64_PMU_COUNTS_USER()	(0)
+ #endif
+ 
+-- 
+2.34.1
+

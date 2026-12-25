@@ -1,7 +1,7 @@
-From 32b5216f40de8a04eee218a19ab19cae187249a7 Mon Sep 17 00:00:00 2001
+From 46a59c1ad732ef39365f6039f8d32ee1ad75b159 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 10 Feb 2025 10:58:27 +0100
-Subject: [PATCH 058/136] Revert "iommu/vt-d: Remove unused dmar_msi_read"
+Subject: [PATCH 058/203] Revert "iommu/vt-d: Remove unused dmar_msi_read"
 
 This reverts commit 95e2eaf5b91aae6c3a433cd7882733bd806fa3c8.
 ---
@@ -10,10 +10,10 @@ This reverts commit 95e2eaf5b91aae6c3a433cd7882733bd806fa3c8.
  2 files changed, 14 insertions(+)
 
 diff --git a/drivers/iommu/intel/dmar.c b/drivers/iommu/intel/dmar.c
-index 767ec092accd..60208eca27fb 100644
+index 12abe7ded4f8..4d2fe4e9a39e 100644
 --- a/drivers/iommu/intel/dmar.c
 +++ b/drivers/iommu/intel/dmar.c
-@@ -1884,6 +1884,19 @@ void dmar_msi_write(int irq, struct msi_msg *msg)
+@@ -2010,6 +2010,19 @@ void dmar_msi_write(int irq, struct msi_msg *msg)
  	raw_spin_unlock_irqrestore(&iommu->register_lock, flag);
  }
  
@@ -34,10 +34,10 @@ index 767ec092accd..60208eca27fb 100644
  		u8 fault_reason, u32 pasid, u16 source_id,
  		unsigned long long addr)
 diff --git a/include/linux/dmar.h b/include/linux/dmar.h
-index 692b2b445761..499bb2c63483 100644
+index 63e35df2cef4..91a0288e5b3c 100644
 --- a/include/linux/dmar.h
 +++ b/include/linux/dmar.h
-@@ -292,6 +292,7 @@ static inline void dmar_copy_shared_irte(struct irte *dst, struct irte *src)
+@@ -293,6 +293,7 @@ static inline void dmar_copy_shared_irte(struct irte *dst, struct irte *src)
  struct irq_data;
  extern void dmar_msi_unmask(struct irq_data *data);
  extern void dmar_msi_mask(struct irq_data *data);
@@ -46,5 +46,5 @@ index 692b2b445761..499bb2c63483 100644
  extern int dmar_set_interrupt(struct intel_iommu *iommu);
  extern irqreturn_t dmar_fault(int irq, void *dev_id);
 -- 
-2.25.1
+2.34.1
 

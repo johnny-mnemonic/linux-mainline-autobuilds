@@ -1,7 +1,7 @@
-From 7a5a3b9397582e26ba0117f8532ed8da17640c1d Mon Sep 17 00:00:00 2001
+From 9f0cf22b1b058216085d7d3819bdf94d342a41df Mon Sep 17 00:00:00 2001
 From: Ivan Mironov <mironov.ivan@gmail.com>
 Date: Mon, 10 Dec 2018 17:44:37 +0500
-Subject: [PATCH 051/136] scsi: hpsa: Ignore HBA flag from NVRAM if logical
+Subject: [PATCH 051/203] scsi: hpsa: Ignore HBA flag from NVRAM if logical
  devices exist
 
 Simultaneous use of physical devices and logical RAID devices may be
@@ -13,10 +13,10 @@ Signed-off-by: Ivan Mironov <mironov.ivan@gmail.com>
  1 file changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/scsi/hpsa.c b/drivers/scsi/hpsa.c
-index 73176735eb0b..d51bfbaa78fa 100644
+index 4ae71a872f27..28c1ca31bebf 100644
 --- a/drivers/scsi/hpsa.c
 +++ b/drivers/scsi/hpsa.c
-@@ -4384,10 +4384,11 @@ static int hpsa_nvram_hba_flag_enabled(struct ctlr_info *h, bool *flag_enabled)
+@@ -4385,10 +4385,11 @@ static int hpsa_nvram_hba_flag_enabled(struct ctlr_info *h, bool *flag_enabled)
  	return rc;
  }
  
@@ -29,7 +29,7 @@ index 73176735eb0b..d51bfbaa78fa 100644
  
  	if (!hpsa_use_nvram_hba_flag)
  		return 0;
-@@ -4398,10 +4399,13 @@ static int hpsa_update_nvram_hba_mode(struct ctlr_info *h)
+@@ -4399,10 +4400,13 @@ static int hpsa_update_nvram_hba_mode(struct ctlr_info *h)
  	if (rc)
  		return rc;
  
@@ -46,7 +46,7 @@ index 73176735eb0b..d51bfbaa78fa 100644
  
  	return 0;
  }
-@@ -4460,7 +4464,7 @@ static void hpsa_update_scsi_devices(struct ctlr_info *h)
+@@ -4461,7 +4465,7 @@ static void hpsa_update_scsi_devices(struct ctlr_info *h)
  			__func__);
  	}
  
@@ -56,5 +56,5 @@ index 73176735eb0b..d51bfbaa78fa 100644
  		goto out;
  	}
 -- 
-2.25.1
+2.34.1
 

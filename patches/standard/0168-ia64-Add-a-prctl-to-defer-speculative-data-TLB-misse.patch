@@ -1,0 +1,223 @@
+From 686f6bf922164013dfd18c82f9a6d999afd9c35b Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Fri, 13 Nov 2026 23:14:13 +0100
+Subject: [PATCH 168/203] ia64: Add a prctl to defer speculative data TLB
+ misses
+
+cpu_init() sets every dcr deferral bit except dcr.dm, so a speculative
+load whose VHPT walk fails, because no page table exists for the address,
+raises a Data TLB fault.  ia64_do_page_fault() finds no VMA and bad_area
+sets psr.ed so the load restarts and returns the NaT it would have
+produced anyway.  A JIT that hoists ld.s above the loop exits and guards
+that keep the address valid can hit this on every iteration: the
+SpiderMonkey Ion backend lost 40% on Octane Crypto to such faults.
+
+Add PR_IA64_SET_SPEC_DEFER/PR_IA64_GET_SPEC_DEFER.  The argument is a
+mask of extra fault classes to defer; the only one defined so far,
+PR_IA64_SPEC_DEFER_TLB, runs the thread with dcr.dm set.  The processor
+still walks the VHPT first (late deferral), so only misses the walker
+cannot resolve become NaTs.  The setting is per thread, inherited by
+clone() and fork() and kept across execve(), like PR_SET_UNALIGN.
+
+dcr is per CPU.  A new thread flag, IA64_THREAD_SPEC_DEFER_TLB, records
+the setting.  dcr.dm on each CPU always matches the flag of the task
+running there: __switch_to() rewrites dcr only when the flag differs
+between prev and next, and the prctl updates flag and dcr together with
+interrupts off.  The kernel keeps the user's setting while it runs; its
+own speculative loads all have recovery code, as cpu_init() requires.
+
+On a Montecito, an ld8.s from a region-0 address with nothing mapped
+within 1 GB costs about 440 cycles and a page fault by default, and 5.8
+cycles and no fault with PR_IA64_SPEC_DEFER_TLB.
+
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ arch/ia64/include/asm/processor.h |  7 ++++
+ arch/ia64/include/asm/switch_to.h |  5 +++
+ arch/ia64/kernel/process.c        | 60 +++++++++++++++++++++++++++++++
+ include/uapi/linux/prctl.h        |  9 +++++
+ kernel/sys.c                      | 16 +++++++++
+ 5 files changed, 97 insertions(+)
+
+diff --git a/arch/ia64/include/asm/processor.h b/arch/ia64/include/asm/processor.h
+index baf77845a6a7..a12c48ebbf35 100644
+--- a/arch/ia64/include/asm/processor.h
++++ b/arch/ia64/include/asm/processor.h
+@@ -49,6 +49,8 @@
+ 							   sync at ctx sw */
+ #define IA64_THREAD_FPEMU_NOPRINT (__IA64_UL(1) << 6)	/* don't log any fpswa faults */
+ #define IA64_THREAD_FPEMU_SIGFPE  (__IA64_UL(1) << 7)	/* send a SIGFPE for fpswa faults */
++#define IA64_THREAD_SPEC_DEFER_TLB (__IA64_UL(1) << 8)	/* run with dcr.dm set (defer
++							   speculative TLB misses) */
+ 
+ #define IA64_THREAD_UAC_SHIFT	3
+ #define IA64_THREAD_UAC_MASK	(IA64_THREAD_UAC_NOPRINT | IA64_THREAD_UAC_SIGBUS)
+@@ -267,6 +269,11 @@ extern void print_cpu_info (struct cpuinfo_ia64 *);
+ 		 (int __user *) (addr));							\
+ })
+ 
++extern int ia64_get_spec_defer(struct task_struct *task);
++extern int ia64_set_spec_defer(struct task_struct *task, unsigned long ctl);
++#define IA64_GET_SPEC_DEFER(task)	ia64_get_spec_defer(task)
++#define IA64_SET_SPEC_DEFER(task,ctl)	ia64_set_spec_defer(task, ctl)
++
+ struct thread_struct {
+ 	__u32 flags;			/* various thread flags (see IA64_THREAD_*) */
+ 	/* writing on_ustack is performance-critical, so it's worth spending 8 bits on it... */
+diff --git a/arch/ia64/include/asm/switch_to.h b/arch/ia64/include/asm/switch_to.h
+index 1202b3160dac..29e255076ea2 100644
+--- a/arch/ia64/include/asm/switch_to.h
++++ b/arch/ia64/include/asm/switch_to.h
+@@ -30,6 +30,7 @@ extern struct task_struct *ia64_switch_to (void *next_task);
+ 
+ extern void ia64_save_extra (struct task_struct *task);
+ extern void ia64_load_extra (struct task_struct *task);
++extern void ia64_load_spec_defer(struct task_struct *task);
+ 
+ #ifdef CONFIG_PERF_EVENTS
+   DECLARE_PER_CPU(unsigned int, ia64_pmu_pp_users);
+@@ -48,6 +49,10 @@ extern void ia64_load_extra (struct task_struct *task);
+ 		ia64_save_extra(prev);								 \
+ 	if (IA64_HAS_EXTRA_STATE(next))								 \
+ 		ia64_load_extra(next);								 \
++	/* dcr.dm always follows the thread running on this CPU */				 \
++	if (unlikely(((prev)->thread.flags ^ (next)->thread.flags)				 \
++		     & IA64_THREAD_SPEC_DEFER_TLB))						 \
++		ia64_load_spec_defer(next);							 \
+ 	ia64_psr(task_pt_regs(next))->dfh = !ia64_is_local_fpu_owner(next);			 \
+ 	(last) = ia64_switch_to((next));							 \
+ } while (0)
+diff --git a/arch/ia64/kernel/process.c b/arch/ia64/kernel/process.c
+index 66ada705391b..ef60685831ef 100644
+--- a/arch/ia64/kernel/process.c
++++ b/arch/ia64/kernel/process.c
+@@ -19,6 +19,7 @@
+ #include <linux/module.h>
+ #include <linux/notifier.h>
+ #include <linux/personality.h>
++#include <linux/prctl.h>
+ #include <linux/reboot.h>
+ #include <linux/sched.h>
+ #include <linux/sched/debug.h>
+@@ -275,6 +276,65 @@ ia64_load_extra (struct task_struct *task)
+ 		ia64_pmu_switch_task(task, 1);
+ }
+ 
++/*
++ * Speculative TLB-miss deferral (PR_IA64_SET_SPEC_DEFER).
++ *
++ * cpu_init() leaves dcr.dm clear, so a speculative load (ld.s, lfetch) that
++ * misses the TLB and that the VHPT walker cannot resolve raises a Data TLB
++ * fault.  For an address with no mapping that means the whole page-fault
++ * path, which only sets psr.ed in bad_area so that the load is retried and
++ * gets its NaT.  A thread whose code speculates loads past the guards that
++ * keep them valid (a JIT hoisting loads over a loop exit) can ask for dcr.dm
++ * instead: the processor then defers those faults itself, after the walker
++ * gives up, at the cost of a NaT, and so a recovery, for valid pages the
++ * walker does not find.  The kernel's own speculative loads all have
++ * recovery code, so it does not care which setting it runs under.
++ *
++ * dcr is per CPU.  The invariant is that dcr.dm on a CPU matches
++ * IA64_THREAD_SPEC_DEFER_TLB of the task running on it: cpu_init() starts
++ * with dm clear under a task without the flag, __switch_to() rewrites dcr when
++ * the flag differs between prev and next, and the prctl updates dcr together
++ * with the flag with interrupts off.
++ */
++void
++ia64_load_spec_defer (struct task_struct *task)
++{
++	unsigned long dcr = ia64_getreg(_IA64_REG_CR_DCR);
++
++	if (task->thread.flags & IA64_THREAD_SPEC_DEFER_TLB)
++		dcr |= IA64_DCR_DM;
++	else
++		dcr &= ~IA64_DCR_DM;
++	ia64_setreg(_IA64_REG_CR_DCR, dcr);
++	ia64_srlz_d();
++}
++
++int
++ia64_get_spec_defer (struct task_struct *task)
++{
++	return (task->thread.flags & IA64_THREAD_SPEC_DEFER_TLB) ?
++		PR_IA64_SPEC_DEFER_TLB : 0;
++}
++
++int
++ia64_set_spec_defer (struct task_struct *task, unsigned long ctl)
++{
++	unsigned long flags;
++
++	if (ctl & ~PR_IA64_SPEC_DEFER_TLB)
++		return -EINVAL;
++
++	/* task == current; keep the CPU and its dcr until both agree again */
++	local_irq_save(flags);
++	if (ctl & PR_IA64_SPEC_DEFER_TLB)
++		task->thread.flags |= IA64_THREAD_SPEC_DEFER_TLB;
++	else
++		task->thread.flags &= ~IA64_THREAD_SPEC_DEFER_TLB;
++	ia64_load_spec_defer(task);
++	local_irq_restore(flags);
++	return 0;
++}
++
+ /*
+  * Copy the state of an ia-64 thread.
+  *
+diff --git a/include/uapi/linux/prctl.h b/include/uapi/linux/prctl.h
+index b6ec6f693719..2612e7d7d1d7 100644
+--- a/include/uapi/linux/prctl.h
++++ b/include/uapi/linux/prctl.h
+@@ -416,4 +416,13 @@ struct prctl_mm_map {
+ # define PR_CFI_DISABLE		_BITUL(1)
+ # define PR_CFI_LOCK		_BITUL(2)
+ 
++/*
++ * IA-64 control speculation: which faults of a speculative load (ld.s,
++ * lfetch) the processor defers to a NaT instead of raising, for this
++ * thread.  Inherited by fork() and kept across execve().
++ */
++#define PR_IA64_GET_SPEC_DEFER		82
++#define PR_IA64_SET_SPEC_DEFER		83
++# define PR_IA64_SPEC_DEFER_TLB		(1UL << 0) /* Data TLB misses (DCR.dm) */
++
+ #endif /* _LINUX_PRCTL_H */
+diff --git a/kernel/sys.c b/kernel/sys.c
+index 3af1032e0d65..cb0661380b5b 100644
+--- a/kernel/sys.c
++++ b/kernel/sys.c
+@@ -158,6 +158,12 @@
+ #ifndef PPC_SET_DEXCR_ASPECT
+ # define PPC_SET_DEXCR_ASPECT(a, b, c)	(-EINVAL)
+ #endif
++#ifndef IA64_GET_SPEC_DEFER
++# define IA64_GET_SPEC_DEFER(a)		(-EINVAL)
++#endif
++#ifndef IA64_SET_SPEC_DEFER
++# define IA64_SET_SPEC_DEFER(a, b)	(-EINVAL)
++#endif
+ 
+ /*
+  * this is where the system-wide overflow UID and GID are defined, for
+@@ -2821,6 +2827,16 @@ SYSCALL_DEFINE5(prctl, int, option, unsigned long, arg2, unsigned long, arg3,
+ 			return -EINVAL;
+ 		error = PPC_SET_DEXCR_ASPECT(me, arg2, arg3);
+ 		break;
++	case PR_IA64_GET_SPEC_DEFER:
++		if (arg2 || arg3 || arg4 || arg5)
++			return -EINVAL;
++		error = IA64_GET_SPEC_DEFER(me);
++		break;
++	case PR_IA64_SET_SPEC_DEFER:
++		if (arg3 || arg4 || arg5)
++			return -EINVAL;
++		error = IA64_SET_SPEC_DEFER(me, arg2);
++		break;
+ 	case PR_SET_VMA:
+ 		error = prctl_set_vma(arg2, arg3, arg4, arg5);
+ 		break;
+-- 
+2.34.1
+

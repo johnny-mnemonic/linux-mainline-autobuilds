@@ -1,7 +1,7 @@
-From a8bdf4452bbd57056017de3b290b160828d550a5 Mon Sep 17 00:00:00 2001
+From 5281230f0a343fdabf027f732f8811bf91ef520f Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Sat, 14 Feb 2026 21:17:35 +0100
-Subject: [PATCH 101/136] Silence set-but-not-used warnings for
+Subject: [PATCH 101/203] Silence set-but-not-used warnings for
  clear_user_pages()
 
 clear_user_pages() is defined so that in the first case it uses a
@@ -24,7 +24,7 @@ https://en.cppreference.com/w/c/language/attributes/maybe_unused.html
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/include/linux/highmem.h b/include/linux/highmem.h
-index d7aac9de1c8a..46448ac998ae 100644
+index c3240f70471d..21d28ba1790c 100644
 --- a/include/linux/highmem.h
 +++ b/include/linux/highmem.h
 @@ -231,7 +231,7 @@ static inline void clear_user_page(void *addr, unsigned long vaddr, struct page
@@ -37,5 +37,5 @@ index d7aac9de1c8a..46448ac998ae 100644
  {
  
 -- 
-2.25.1
+2.34.1
 

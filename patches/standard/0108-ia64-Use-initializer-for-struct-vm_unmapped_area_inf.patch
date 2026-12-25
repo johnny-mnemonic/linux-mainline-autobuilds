@@ -1,7 +1,7 @@
-From 931be95f522036b15fdec3c249e3c7d236127a68 Mon Sep 17 00:00:00 2001
+From 0d7d47eab5287ae8c0ab8339d05482ee1d4bb873 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sat, 14 Mar 2026 22:36:07 +0100
-Subject: [PATCH 108/136] ia64: Use initializer for struct
+Subject: [PATCH 108/203] ia64: Use initializer for struct
  vm_unmapped_area_info
 
 Make ia64 arch compatible with 44bd7ace9fd6 ("mm: take placement
@@ -35,5 +35,5 @@ index 9f4a579fb437..238f58f47c81 100644
  	info.low_limit = addr;
  	info.high_limit = TASK_SIZE;
 -- 
-2.25.1
+2.34.1
 

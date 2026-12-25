@@ -1,0 +1,67 @@
+From 78d7e68acb2ee2bc21c5af98d5720abfefbe5b0f Mon Sep 17 00:00:00 2001
+From: Johnny Mnemonic <jm@machine-hall.org>
+Date: Fri, 25 Dec 2026 14:38:47 +0100
+Subject: [PATCH 193/203] ia64: asm-offsets: Follow the vdso_time_data
+ clock_data rename
+
+Upstream commit 689868cc2af9 ("vdso/gettimeofday: Replace the clock_data
+array with regular members"), merged in c90927d10d3f ("Merge tag
+'timers-vdso-2026-12-23'"), removed clock_data[] and the
+CS_HRES_COARSE/CS_RAW/CS_BASES definitions in favour of the named members
+hres_coarse and raw.  ia64 is the only architecture describing the generic
+vDSO time data page in asm-offsets, so it is the only one needing an
+update:
+
+  arch/ia64/kernel/asm-offsets.c:272:17: error: 'struct vdso_time_data' has no member named 'clock_data'
+  arch/ia64/kernel/asm-offsets.c:272:61: error: 'CS_HRES_COARSE' undeclared
+
+The layout is unchanged - the former array element 0 is now the first
+named member - so all IA64_VDSO_* offsets are identical to before and
+fsys_gettimeofday keeps working, including its IA64_VDSO_SEQ_OFFSET == 0
+check.  No functional change intended.
+
+Assisted-by: Qwen:Qwen4-Max
+Signed-off-by: Johnny Mnemonic <jm@machine-hall.org>
+---
+ arch/ia64/kernel/asm-offsets.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/arch/ia64/kernel/asm-offsets.c b/arch/ia64/kernel/asm-offsets.c
+index 968ac94add29..1ad4727b7b46 100644
+--- a/arch/ia64/kernel/asm-offsets.c
++++ b/arch/ia64/kernel/asm-offsets.c
+@@ -269,23 +269,23 @@ void foo(void)
+ 
+ 	/* used by fsys_gettimeofday in arch/ia64/kernel/fsys.S */
+ 	DEFINE(IA64_VDSO_SEQ_OFFSET,
+-		offsetof (struct vdso_time_data, clock_data[CS_HRES_COARSE].seq));
++		offsetof (struct vdso_time_data, hres_coarse.seq));
+ 	DEFINE(IA64_VDSO_CLOCK_MODE_OFFSET,
+-		offsetof (struct vdso_time_data, clock_data[CS_HRES_COARSE].clock_mode));
++		offsetof (struct vdso_time_data, hres_coarse.clock_mode));
+ 	DEFINE(IA64_VDSO_CYCLE_LAST_OFFSET,
+-		offsetof (struct vdso_time_data, clock_data[CS_HRES_COARSE].cycle_last));
++		offsetof (struct vdso_time_data, hres_coarse.cycle_last));
+ 	DEFINE(IA64_VDSO_MASK_OFFSET,
+-		offsetof (struct vdso_time_data, clock_data[CS_HRES_COARSE].mask));
++		offsetof (struct vdso_time_data, hres_coarse.mask));
+ 	DEFINE(IA64_VDSO_MULT_OFFSET,
+-		offsetof (struct vdso_time_data, clock_data[CS_HRES_COARSE].mult));
++		offsetof (struct vdso_time_data, hres_coarse.mult));
+ 	DEFINE(IA64_VDSO_SHIFT_OFFSET,
+-		offsetof (struct vdso_time_data, clock_data[CS_HRES_COARSE].shift));
++		offsetof (struct vdso_time_data, hres_coarse.shift));
+ 	DEFINE(IA64_VDSO_WALL_TIME_OFFSET,
+ 		offsetof (struct vdso_time_data,
+-			  clock_data[CS_HRES_COARSE].basetime[CLOCK_REALTIME]));
++			  hres_coarse.basetime[CLOCK_REALTIME]));
+ 	DEFINE(IA64_VDSO_MONO_TIME_OFFSET,
+ 		offsetof (struct vdso_time_data,
+-			  clock_data[CS_HRES_COARSE].basetime[CLOCK_MONOTONIC]));
++			  hres_coarse.basetime[CLOCK_MONOTONIC]));
+ 	DEFINE(IA64_VDSO_TIMESTAMP_NSEC_OFFSET,
+ 		offsetof (struct vdso_timestamp, nsec));
+ 	DEFINE(IA64_VDSO_CLOCKMODE_NONE, VDSO_CLOCKMODE_NONE);
+-- 
+2.34.1
+

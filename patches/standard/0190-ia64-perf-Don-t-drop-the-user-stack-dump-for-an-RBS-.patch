@@ -1,0 +1,46 @@
+From 0abcc4a6c1b20890e18246fdcc830d730a57ae85 Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Sat, 21 Nov 2026 00:29:38 +0100
+Subject: [PATCH 190/203] ia64: perf: Don't drop the user stack dump for an RBS
+ below rbs_bot
+
+User space can switch to an RBS below thread.rbs_bot, e.g. on a
+sigaltstack or a makecontext() stack. ia64_perf_output_ustack() then
+emitted no dump at all and hit a user-triggerable WARN_ON_ONCE.
+
+rbs_bot is only used to clamp how far below the user RBS top the dump
+starts, and a faulting user chunk is already written as zeros. Drop the
+clamp in that case instead, and keep the warning only for an ar.bspstore
+above the RBS top, which would be a kernel bug.
+
+Fixes: dbd256f76c14 ("ia64: perf: Dump the register backing store with the user stack")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ arch/ia64/kernel/perf_regs.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/arch/ia64/kernel/perf_regs.c b/arch/ia64/kernel/perf_regs.c
+index 605325b27069..fbd2383cc14b 100644
+--- a/arch/ia64/kernel/perf_regs.c
++++ b/arch/ia64/kernel/perf_regs.c
+@@ -237,7 +237,15 @@ u64 ia64_perf_output_ustack(struct perf_output_handle *handle,
+ 	krbs = (unsigned long *)current + IA64_RBS_OFFSET / 8;
+ 	rbs_bot = current->thread.rbs_bot;
+ 
+-	if (bspstore_addr < rbs_bot || bspstore_addr > urbs_end) {
++	/*
++	 * User space can move its RBS below rbs_bot (sigaltstack,
++	 * makecontext).  rbs_bot is only a clamp, and a faulting user chunk
++	 * is dumped as zeros, so just drop the clamp then.
++	 */
++	if (bspstore_addr < rbs_bot)
++		rbs_bot = 0;
++
++	if (bspstore_addr > urbs_end) {
+ 		WARN_ON_ONCE(1);
+ 		return 0;
+ 	}
+-- 
+2.34.1
+

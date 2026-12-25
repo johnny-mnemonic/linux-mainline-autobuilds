@@ -1,0 +1,40 @@
+From c20c225b72cc7d40734fc23190abc7a2845084a0 Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Tue, 17 Nov 2026 15:44:57 +0100
+Subject: [PATCH 174/203] perf ia64: Suggest --call-graph dwarf for user call
+ chains
+
+With -g (fp mode) on ia64, perf records kernel call chains only: there is
+no frame-pointer user unwinding there, and --call-graph dwarf user
+unwinding is not implemented yet. Print a one-time warning from record
+so the empty user chains are not a surprise. The text says dwarf is not
+yet supported, so it stays accurate until the dwarf work lands.
+
+Assisted-by: Claude:claude-haiku-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ tools/perf/builtin-record.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
+index 6b3d71103370..35b86b47db15 100644
+--- a/tools/perf/builtin-record.c
++++ b/tools/perf/builtin-record.c
+@@ -4355,6 +4355,14 @@ int cmd_record(int argc, const char **argv)
+ 	if (callchain_param.enabled && callchain_param.record_mode == CALLCHAIN_FP) {
+ 		if (EM_HOST == EM_AARCH64)
+ 			add_leaf_frame_caller_opts_aarch64(&rec->opts);
++		/*
++		 * ia64 has no frame-pointer user chains. Kernel chains are
++		 * recorded, but user chains come back empty until
++		 * --call-graph dwarf is supported there.
++		 */
++		if (EM_HOST == EM_IA_64)
++			pr_warning("ia64: -g (fp) records kernel call chains only; "
++				   "user call chains need --call-graph dwarf, which is not yet supported on ia64.\n");
+ 	}
+ 
+ 	err = -ENOMEM;
+-- 
+2.34.1
+

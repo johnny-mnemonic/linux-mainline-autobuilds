@@ -1,0 +1,71 @@
+From 3dbf7c919eea92e570f34a14f3f9d3b62203188e Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Fri, 20 Nov 2026 20:46:21 +0100
+Subject: [PATCH 185/203] ia64: perf: Report the PMU interrupt duration to the
+ perf core
+
+ia64_pmu_interrupt() never calls perf_sample_event_took(), so the perf
+core cannot lower perf_event_max_sample_rate when samples get expensive.
+The only bound left is max_samples_per_tick, 100 per tick at HZ=1000.
+
+With kernel callchains, each sample walks the unwinder in the handler.
+Once 100 of those fill a tick, a PMU interrupt is always pending when
+ia64_handle_irq() reads ivr again. The CPU never leaves the drain loop,
+irq_exit() and softirqs never run, and the soft lockup detector fires.
+"perf record -a -g -- sleep 10" did this on all four CPUs of an idle
+rx2620.
+
+Time the handler with sched_clock() and pass the result to
+perf_sample_event_took(), as arm64, powerpc and sparc do. With it, the
+same command finishes. The core logged an average of about 200 us per
+sample and lowered the rate to its floor of 1000.
+
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ arch/ia64/kernel/perf_event.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/arch/ia64/kernel/perf_event.c b/arch/ia64/kernel/perf_event.c
+index ecdcf7f13fbe..c4a4d4a056d7 100644
+--- a/arch/ia64/kernel/perf_event.c
++++ b/arch/ia64/kernel/perf_event.c
+@@ -24,6 +24,7 @@
+ #include <linux/kernel.h>
+ #include <linux/percpu.h>
+ #include <linux/perf_event.h>
++#include <linux/sched/clock.h>
+ #include <linux/sched/task_stack.h>
+ #include <linux/smp.h>
+ #include <linux/sysfs.h>
+@@ -746,8 +747,11 @@ static irqreturn_t ia64_pmu_interrupt(int irq, void *arg)
+ 	struct perf_sample_data data;
+ 	bool etb_read = false;
+ 	unsigned long ovfl;
++	u64 start_clock;
+ 	int idx;
+ 
++	start_clock = sched_clock();
++
+ 	/*
+ 	 * An overflowing monitor with pmc.oi set freezes the whole PMU and
+ 	 * records itself in pmc0; the handler runs with all monitors stopped.
+@@ -790,6 +794,15 @@ static irqreturn_t ia64_pmu_interrupt(int irq, void *arg)
+ 	else
+ 		ia64_pmu_freeze();
+ 
++	/*
++	 * Let the core lower perf_event_max_sample_rate when samples get
++	 * expensive (kernel callchains walk the unwinder here).  Without this,
++	 * only max_samples_per_tick bounds the handler, and 100 samples per
++	 * tick with callchains can fill every tick and livelock the CPU in
++	 * ia64_handle_irq().
++	 */
++	perf_sample_event_took(sched_clock() - start_clock);
++
+ 	return IRQ_HANDLED;
+ }
+ 
+-- 
+2.34.1
+

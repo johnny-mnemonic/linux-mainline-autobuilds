@@ -1,7 +1,7 @@
-From 1c91aaedc35c3d20f8b5e895d8eba713e310e0fd Mon Sep 17 00:00:00 2001
+From 54cc58868d47b193fd70352a31bc10cbd60bb546 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sun, 24 Mar 2024 20:20:36 +0100
-Subject: [PATCH 023/136] Revert "hpet: remove hpets::hp_clocksource"
+Subject: [PATCH 023/203] Revert "hpet: remove hpets::hp_clocksource"
 
 This reverts commit b44abdd29423a77074a9edb462de37f1a09daaab.
 ---
@@ -21,5 +21,5 @@ index 4c8212c655a7..62a4fa9a8f2d 100644
  	unsigned long hp_delta;
  	unsigned int hp_ntimer;
 -- 
-2.25.1
+2.34.1
 

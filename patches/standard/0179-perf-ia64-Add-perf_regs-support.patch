@@ -1,0 +1,214 @@
+From 50557b3d048fee2885f516cf53971b5e423dc7d7 Mon Sep 17 00:00:00 2001
+From: Tomas Glozar <tglozar@gmail.com>
+Date: Tue, 17 Nov 2026 16:22:04 +0100
+Subject: [PATCH 179/203] perf ia64: Add perf_regs support
+
+Make --user-regs and --intr-regs work on ia64: the register names are
+listed by --user-regs=?, and the sampled values are shown by perf script.
+The names follow the kernel numbering: %r0-%r31, %b0-%b7, then ip, psr,
+cfm, pr, bsp, bspstore, rnat, pfs, unat, rsc, fpsr, ccv.
+
+Add EM_IA_64 to the five switches in util/perf_regs.c.
+
+DWARF_MINIMAL_REGS() is IP|SP for every other arch, which is not enough
+for an ia64 unwind (CFM, BSP, BSPSTORE and PFS are needed to step a frame).
+Use the set IP, PSR, CFM, PFS, BSP, BSPSTORE, PR, RNAT, UNAT, r1, r12,
+r13 and b0 for ia64.
+
+Assisted-by: Claude:claude-haiku-5-5
+Signed-off-by: Tomas Glozar <tglozar@gmail.com>
+---
+ tools/perf/arch/ia64/include/perf_regs.h      | 13 ++++
+ tools/perf/util/perf-regs-arch/Build          |  1 +
+ .../perf/util/perf-regs-arch/perf_regs_ia64.c | 59 +++++++++++++++++++
+ tools/perf/util/perf_regs.c                   | 13 ++++
+ tools/perf/util/perf_regs.h                   |  9 +++
+ 5 files changed, 95 insertions(+)
+ create mode 100644 tools/perf/arch/ia64/include/perf_regs.h
+ create mode 100644 tools/perf/util/perf-regs-arch/perf_regs_ia64.c
+
+diff --git a/tools/perf/arch/ia64/include/perf_regs.h b/tools/perf/arch/ia64/include/perf_regs.h
+new file mode 100644
+index 000000000000..720fbf8fd8da
+--- /dev/null
++++ b/tools/perf/arch/ia64/include/perf_regs.h
+@@ -0,0 +1,13 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef ARCH_PERF_REGS_H
++#define ARCH_PERF_REGS_H
++
++#include <stdlib.h>
++#include <linux/types.h>
++#include "../../../../arch/ia64/include/uapi/asm/perf_regs.h"
++
++#define PERF_REGS_MAX PERF_REG_IA64_MAX
++
++#define PERF_REGS_MASK ((1ULL << PERF_REG_IA64_MAX) - 1)
++
++#endif /* ARCH_PERF_REGS_H */
+diff --git a/tools/perf/util/perf-regs-arch/Build b/tools/perf/util/perf-regs-arch/Build
+index 1fbc299775f7..c88d436fac9e 100644
+--- a/tools/perf/util/perf-regs-arch/Build
++++ b/tools/perf/util/perf-regs-arch/Build
+@@ -3,6 +3,7 @@ perf-util-y += perf_regs_alpha.o
+ perf-util-y += perf_regs_arm.o
+ perf-util-y += perf_regs_csky.o
+ perf-util-y += perf_regs_loongarch.o
++perf-util-y += perf_regs_ia64.o
+ perf-util-y += perf_regs_mips.o
+ perf-util-y += perf_regs_powerpc.o
+ perf-util-y += perf_regs_riscv.o
+diff --git a/tools/perf/util/perf-regs-arch/perf_regs_ia64.c b/tools/perf/util/perf-regs-arch/perf_regs_ia64.c
+new file mode 100644
+index 000000000000..ede0ad20a16d
+--- /dev/null
++++ b/tools/perf/util/perf-regs-arch/perf_regs_ia64.c
+@@ -0,0 +1,59 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include "../perf_regs.h"
++#include "../../arch/ia64/include/perf_regs.h"
++
++uint64_t __perf_reg_mask_ia64(bool intr __maybe_unused)
++{
++	return PERF_REGS_MASK;
++}
++
++static const char *const ia64_reg_names[PERF_REG_IA64_MAX] = {
++	"%r0", "%r1", "%r2", "%r3", "%r4", "%r5", "%r6", "%r7",
++	"%r8", "%r9", "%r10", "%r11", "%r12", "%r13", "%r14", "%r15",
++	"%r16", "%r17", "%r18", "%r19", "%r20", "%r21", "%r22", "%r23",
++	"%r24", "%r25", "%r26", "%r27", "%r28", "%r29", "%r30", "%r31",
++	"%b0", "%b1", "%b2", "%b3", "%b4", "%b5", "%b6", "%b7",
++	"ip", "psr", "cfm", "pr", "bsp", "bspstore", "rnat", "pfs",
++	"unat", "rsc", "fpsr", "ccv",
++};
++
++const char *__perf_reg_name_ia64(int id)
++{
++	if (id < 0 || id >= PERF_REG_IA64_MAX)
++		return NULL;
++	return ia64_reg_names[id];
++}
++
++uint64_t __perf_reg_ip_ia64(void)
++{
++	return PERF_REG_IA64_IP;
++}
++
++uint64_t __perf_reg_sp_ia64(void)
++{
++	return PERF_REG_IA64_R12;
++}
++
++/*
++ * Registers that a frame-by-frame unwind needs first: IP and the RSE state
++ * (CFM, BSP, BSPSTORE, PFS), predicates, the NaT collections, the
++ * stack-pointer and gp, and the return pointer.  Used as the DWARF minimal
++ * set in place of IP|SP, which is not enough on ia64.
++ */
++uint64_t __perf_reg_minimal_ia64(void)
++{
++	return (1ULL << PERF_REG_IA64_IP) |
++	       (1ULL << PERF_REG_IA64_PSR) |
++	       (1ULL << PERF_REG_IA64_CFM) |
++	       (1ULL << PERF_REG_IA64_PFS) |
++	       (1ULL << PERF_REG_IA64_BSP) |
++	       (1ULL << PERF_REG_IA64_BSPSTORE) |
++	       (1ULL << PERF_REG_IA64_PR) |
++	       (1ULL << PERF_REG_IA64_RNAT) |
++	       (1ULL << PERF_REG_IA64_UNAT) |
++	       (1ULL << PERF_REG_IA64_R1) |
++	       (1ULL << PERF_REG_IA64_R12) |
++	       (1ULL << PERF_REG_IA64_R13) |
++	       (1ULL << PERF_REG_IA64_B0);
++}
+diff --git a/tools/perf/util/perf_regs.c b/tools/perf/util/perf_regs.c
+index 6eb5824f5521..b621564796d1 100644
+--- a/tools/perf/util/perf_regs.c
++++ b/tools/perf/util/perf_regs.c
+@@ -58,6 +58,9 @@ uint64_t perf_intr_reg_mask(uint16_t e_machine, int *abi /*inout*/)
+ 	case EM_LOONGARCH:
+ 		mask = __perf_reg_mask_loongarch(/*intr=*/true);
+ 		break;
++	case EM_IA_64:
++		mask = __perf_reg_mask_ia64(/*intr=*/true);
++		break;
+ 	case EM_MIPS:
+ 		mask = __perf_reg_mask_mips(/*intr=*/true);
+ 		break;
+@@ -104,6 +107,9 @@ uint64_t perf_user_reg_mask(uint16_t e_machine, int *abi /*inout*/)
+ 	case EM_LOONGARCH:
+ 		mask = __perf_reg_mask_loongarch(/*intr=*/false);
+ 		break;
++	case EM_IA_64:
++		mask = __perf_reg_mask_ia64(/*intr=*/false);
++		break;
+ 	case EM_MIPS:
+ 		mask = __perf_reg_mask_mips(/*intr=*/false);
+ 		break;
+@@ -150,6 +156,9 @@ const char *perf_reg_name(int id, uint16_t e_machine, uint32_t e_flags, int abi)
+ 	case EM_LOONGARCH:
+ 		reg_name = __perf_reg_name_loongarch(id);
+ 		break;
++	case EM_IA_64:
++		reg_name = __perf_reg_name_ia64(id);
++		break;
+ 	case EM_MIPS:
+ 		reg_name = __perf_reg_name_mips(id);
+ 		break;
+@@ -217,6 +226,8 @@ uint64_t perf_arch_reg_ip(uint16_t e_machine)
+ 		return __perf_reg_ip_csky();
+ 	case EM_LOONGARCH:
+ 		return __perf_reg_ip_loongarch();
++	case EM_IA_64:
++		return __perf_reg_ip_ia64();
+ 	case EM_MIPS:
+ 		return __perf_reg_ip_mips();
+ 	case EM_PPC:
+@@ -248,6 +259,8 @@ uint64_t perf_arch_reg_sp(uint16_t e_machine)
+ 		return __perf_reg_sp_csky();
+ 	case EM_LOONGARCH:
+ 		return __perf_reg_sp_loongarch();
++	case EM_IA_64:
++		return __perf_reg_sp_ia64();
+ 	case EM_MIPS:
+ 		return __perf_reg_sp_mips();
+ 	case EM_PPC:
+diff --git a/tools/perf/util/perf_regs.h b/tools/perf/util/perf_regs.h
+index 4134e4eed802..ea889da93d0b 100644
+--- a/tools/perf/util/perf_regs.h
++++ b/tools/perf/util/perf_regs.h
+@@ -2,6 +2,7 @@
+ #ifndef __PERF_REGS_H
+ #define __PERF_REGS_H
+ 
++#include <elf.h>
+ #include <linux/types.h>
+ #include <linux/compiler.h>
+ 
+@@ -54,6 +55,12 @@ const char *__perf_reg_name_loongarch(int id);
+ uint64_t __perf_reg_ip_loongarch(void);
+ uint64_t __perf_reg_sp_loongarch(void);
+ 
++uint64_t __perf_reg_mask_ia64(bool intr);
++const char *__perf_reg_name_ia64(int id);
++uint64_t __perf_reg_ip_ia64(void);
++uint64_t __perf_reg_sp_ia64(void);
++uint64_t __perf_reg_minimal_ia64(void);
++
+ uint64_t __perf_reg_mask_mips(bool intr);
+ const char *__perf_reg_name_mips(int id);
+ uint64_t __perf_reg_ip_mips(void);
+@@ -89,6 +96,8 @@ const char *__perf_simd_reg_class_name_x86(int id, bool pred);
+ 
+ static inline uint64_t DWARF_MINIMAL_REGS(uint16_t e_machine)
+ {
++	if (e_machine == EM_IA_64)
++		return __perf_reg_minimal_ia64();
+ 	return (1ULL << perf_arch_reg_ip(e_machine)) | (1ULL << perf_arch_reg_sp(e_machine));
+ }
+ 
+-- 
+2.34.1
+

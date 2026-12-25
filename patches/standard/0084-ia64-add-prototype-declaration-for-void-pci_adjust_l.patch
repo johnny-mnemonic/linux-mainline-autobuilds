@@ -1,7 +1,7 @@
-From 5eb8d1a41aa951dce0e95620dd0aefecebf29f0e Mon Sep 17 00:00:00 2001
+From 246f63adec6e34d01c6d26ff8957f9ec1960ddeb Mon Sep 17 00:00:00 2001
 From: Mingcong Bai <jeffbai@aosc.io>
 Date: Fri, 5 Sep 2025 23:36:54 +0800
-Subject: [PATCH 084/136] ia64: add prototype declaration for `void
+Subject: [PATCH 084/203] ia64: add prototype declaration for `void
  pci_adjust_legacy_attr()'
 
 Suppress a build error with `-Werror=missing-prototypes'.
@@ -27,5 +27,5 @@ index fa8f545c24c9..c95e17441549 100644
  extern int pci_mmap_legacy_page_range(struct pci_bus *bus,
  				      struct vm_area_struct *vma,
 -- 
-2.25.1
+2.34.1
 
