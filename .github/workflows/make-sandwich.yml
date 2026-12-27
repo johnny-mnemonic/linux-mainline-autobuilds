@@ -90,6 +90,8 @@ jobs:
           echo "CROSS_COMPILER_AND_VERSION=${CROSS_COMPILER_AND_VERSION}" >> $GITHUB_ENV
           echo "SUMMARY_FILE=${SUMMARY_FILE}" >> $GITHUB_ENV
           echo "EXIT_EARLY=0" >> $GITHUB_ENV
+          echo "| STATUS | BASE COMMIT | USED PATCHES | COMPILER | TYPE | DOWNLOAD |" > ${SUMMARY_FILE}
+          echo "| ------ | ----------- | ------------ | -------- | ---- | -------- |" >> ${SUMMARY_FILE}
 
       - name: regular_build_step
         run: |
@@ -177,7 +179,7 @@ jobs:
 
       - name: Output artifact ID 2
         run: |
-          sed -e "s|@@DOWNLOAD-2@@|[build artifacts](${{ steps.artifact-upload-step-2.outputs.artifact-url }})|" -i ${SUMMARY_FILE}
+          sed -e "s|@@DOWNLOAD-2@@|[linux-at-${{ env.BASE_COMMIT_ID_SHORT }}-w-ia64-qemu.zip](${{ steps.artifact-upload-step-2.outputs.artifact-url }})|" -i ${SUMMARY_FILE}
 
       - name: ski_kernel_build_step
         run: |
@@ -215,7 +217,7 @@ jobs:
 
       - name: Output artifact ID 3
         run: |
-          sed -e "s|@@DOWNLOAD-3@@|[build artifacts](${{ steps.artifact-upload-step-3.outputs.artifact-url }})|" -i ${SUMMARY_FILE}
+          sed -e "s|@@DOWNLOAD-3@@|[linux-at-${{ env.BASE_COMMIT_ID_SHORT }}-w-ia64-ski.zip](${{ steps.artifact-upload-step-3.outputs.artifact-url }})|" -i ${SUMMARY_FILE}
 
       - name: steps_summary
         run: |
