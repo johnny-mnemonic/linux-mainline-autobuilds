@@ -1,7 +1,7 @@
-From 50557b3d048fee2885f516cf53971b5e423dc7d7 Mon Sep 17 00:00:00 2001
+From e829cd1a7d04f49c52d2785db461cdc51f763127 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 17 Nov 2026 16:22:04 +0100
-Subject: [PATCH 179/203] perf ia64: Add perf_regs support
+Subject: [PATCH 179/204] perf ia64: Add perf_regs support
 
 Make --user-regs and --intr-regs work on ia64: the register names are
 listed by --user-regs=?, and the sampled values are shown by perf script.

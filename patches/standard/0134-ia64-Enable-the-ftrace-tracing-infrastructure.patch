@@ -1,7 +1,7 @@
-From f2b0e5171f47e90afb31eb503351e277adfb44b5 Mon Sep 17 00:00:00 2001
+From 1ac9d7d9786a0526bd3db9197675de262de56d16 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 10 Jul 2026 23:02:43 +0200
-Subject: [PATCH 134/203] ia64: Enable the ftrace/tracing infrastructure
+Subject: [PATCH 134/204] ia64: Enable the ftrace/tracing infrastructure
 
 The generic tracing core (CONFIG_TRACING and thus FTRACE, the trace event
 subsystem and tracepoint-based perf events) is gated behind

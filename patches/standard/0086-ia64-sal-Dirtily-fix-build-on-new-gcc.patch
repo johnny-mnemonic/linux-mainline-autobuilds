@@ -1,7 +1,7 @@
-From 14b89a2726f90d44942f27a6d300a0b3e33cc259 Mon Sep 17 00:00:00 2001
+From a7db67a8c65073fc0b24609c95acc4e0c3f27f3b Mon Sep 17 00:00:00 2001
 From: Mingcong Bai <jeffbai@aosc.io>
 Date: Sat, 6 Sep 2025 00:16:05 +0800
-Subject: [PATCH 086/203] ia64: sal: Dirtily fix build on new gcc
+Subject: [PATCH 086/204] ia64: sal: Dirtily fix build on new gcc
 
 When -Werror is enabled, it does not allow arbitrary function pointer
 casts, so return a dummy struct instead.

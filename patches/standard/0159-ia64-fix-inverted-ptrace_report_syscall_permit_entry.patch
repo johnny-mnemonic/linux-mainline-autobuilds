@@ -1,7 +1,7 @@
-From 1a4f1176b15c7857c35f72ead05a908d16f34d13 Mon Sep 17 00:00:00 2001
+From 45f4a806cb6f850c5bb82114afd30633a871f3d6 Mon Sep 17 00:00:00 2001
 From: Nathan Safran <nsafran1217@gmail.com>
 Date: Tue, 13 Oct 2026 16:21:27 -0400
-Subject: [PATCH 159/203] ia64: fix inverted
+Subject: [PATCH 159/204] ia64: fix inverted
  ptrace_report_syscall_permit_entry() check
 
 7.3 replaced ptrace_report_syscall_entry() (nonzero = abort the syscall)

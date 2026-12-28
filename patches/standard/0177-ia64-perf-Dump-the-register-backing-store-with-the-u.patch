@@ -1,7 +1,7 @@
-From 1276b27acc4b9d161866dfc16861c164e06258e3 Mon Sep 17 00:00:00 2001
+From 55b921a2caedb77c3cb539f36018cfb0c122b75d Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 17 Nov 2026 15:56:04 +0100
-Subject: [PATCH 177/203] ia64: perf: Dump the register backing store with the
+Subject: [PATCH 177/204] ia64: perf: Dump the register backing store with the
  user stack
 
 PERF_SAMPLE_STACK_USER on ia64 dumped only the memory stack, but the

@@ -1,7 +1,7 @@
-From 91c0c29df8870bd9a91f47388b74fbd4c40e4d9e Mon Sep 17 00:00:00 2001
+From ddd4f8262a1718c13046f770e1daa0327fedc28e Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Mon, 24 Aug 2026 22:22:47 +0200
-Subject: [PATCH 143/203] ia64: kallsyms: use absolute addresses
+Subject: [PATCH 143/204] ia64: kallsyms: use absolute addresses
 
 Make CONFIG_KALLSYMS_BASE_RELATIVE depend on !IA64 in order for ia64 to
 use the restored absolute adressing.

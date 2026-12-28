@@ -1,7 +1,7 @@
-From dbc272cf034e9b06b0089a90ee78f4c1a776e601 Mon Sep 17 00:00:00 2001
+From af2565d01eb2b5b3858806240394da3b51f746d6 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 27 Jan 2025 18:30:30 +0100
-Subject: [PATCH 056/203] ia64: Make expand_upwards() available again
+Subject: [PATCH 056/204] ia64: Make expand_upwards() available again
 
 "mm/vma: move stack expansion logic to mm/vma.c" (commit a9d1f3f2d7fecbc465bd4b16343a2ff8499cc558)
 didn't anticipate that ia64 also needs this when putting a guard around

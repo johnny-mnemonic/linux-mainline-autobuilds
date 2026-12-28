@@ -1,7 +1,7 @@
-From 45627517acb640d616e705375c45a3bdcc0f777a Mon Sep 17 00:00:00 2001
+From f3cb6b4686807a86b23f4dd436e7b0e8ed27e701 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 3 Sep 2026 22:46:07 +0200
-Subject: [PATCH 151/203] mm: re-export declaration of insert_vm_struct()
+Subject: [PATCH 151/204] mm: re-export declaration of insert_vm_struct()
 
 Commit 775659f8fc14 ("mm/vma: make vma_set_range() static, drop
 insert_vm_struct() decl") removed the declaration of insert_vm_struct()

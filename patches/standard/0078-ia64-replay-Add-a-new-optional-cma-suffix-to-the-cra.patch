@@ -1,7 +1,7 @@
-From 722e2b1fac6d38c1bf7ce6d3d055367a305b7038 Mon Sep 17 00:00:00 2001
+From 2ef1eed82f51086319b2cfecf8eaeb3aa1f37424 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 4 Aug 2025 11:21:09 +0200
-Subject: [PATCH 081/203] ia64: replay "Add a new optional ",cma" suffix to the
+Subject: [PATCH 078/204] ia64: replay "Add a new optional ",cma" suffix to the
  crashkernel= [...]"
 
 See 35c18f2933c596b4fd6a98baee36f3137d133a5f.

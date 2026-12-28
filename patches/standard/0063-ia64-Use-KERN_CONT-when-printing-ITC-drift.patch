@@ -1,7 +1,7 @@
-From 1048d047ce8aebf07b8433612a57cdab84d73fe7 Mon Sep 17 00:00:00 2001
+From 855bdb4b0b362a2946865bacb5d16ef3b7147277 Mon Sep 17 00:00:00 2001
 From: Rene Rebe <rene@exactcode.de>
 Date: Sun, 1 Dec 2024 19:13:37 +0100
-Subject: [PATCH 063/203] ia64: Use KERN_CONT when printing ITC drift
+Subject: [PATCH 063/204] ia64: Use KERN_CONT when printing ITC drift
 
 When printing ITC drift in ia64_init_itm, KERN_CONT was not used,
 leading to malformed output.

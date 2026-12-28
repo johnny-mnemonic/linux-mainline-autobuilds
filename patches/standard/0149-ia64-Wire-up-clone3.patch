@@ -1,7 +1,7 @@
-From f615dbc59c4d6dbceba5b3db4474b80fa083f5f3 Mon Sep 17 00:00:00 2001
+From cf7b135c163816739d10b4a1c6d082507938678b Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 27 Aug 2026 22:23:06 +0200
-Subject: [PATCH 149/203] ia64: Wire up clone3()
+Subject: [PATCH 149/204] ia64: Wire up clone3()
 
 Slot 435 has been reserved for clone3() ever since the syscall table was
 converted, but nothing was ever attached to it. The generic code has been

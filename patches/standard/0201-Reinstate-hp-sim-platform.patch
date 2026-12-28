@@ -1,7 +1,7 @@
-From 255acc47b011a897183b6c0e4ffea46cafff8086 Mon Sep 17 00:00:00 2001
+From 2781c46aa6f1a17e6caed863dc38fa66308e04b9 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Thu, 24 Dec 2026 00:49:49 +0100
-Subject: [PATCH 200/203] Reinstate hp-sim platform
+Subject: [PATCH 201/204] Reinstate hp-sim platform
 
 ---
  arch/ia64/Kconfig                |  56 +++-

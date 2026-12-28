@@ -1,7 +1,7 @@
-From 668acc2df223f989bbb1b769cf7324128dfbbc09 Mon Sep 17 00:00:00 2001
+From 63289330c3cbd989a1b9b3e594308f0d4506118e Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Wed, 23 Dec 2026 15:11:04 +0100
-Subject: [PATCH 192/203] ia64: Do not map address zero NaT page with VM_IO
+Subject: [PATCH 192/204] ia64: Do not map address zero NaT page with VM_IO
 
 Since commit 99fd6bf43d5d ("mm/vma: enforce that mm-managed mappings may
 not set VMA_IO_BIT"), it is not longer allowed for mm-managed mappings

@@ -1,7 +1,7 @@
-From 55fb6ef65d6b37d632a1045a2d33e061a5067ed9 Mon Sep 17 00:00:00 2001
+From 6a0aaaeabda0bfd5957ff8441999deb712da8fb1 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 10 Feb 2025 15:17:38 +0100
-Subject: [PATCH 059/203] Partially revert "Documentation: Remove IA-64 from
+Subject: [PATCH 059/204] Partially revert "Documentation: Remove IA-64 from
  kernel-parameters"
 
 Keep the following removals of:
@@ -17,7 +17,7 @@ This partially reverts commit 661404644db468f0f56c1dd8c4085358c1c35ba0.
  1 file changed, 39 insertions(+), 4 deletions(-)
 
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 3ac40dbb44f6..2fec244ea96d 100644
+index 7b1c79c5d666..3fac35ff484d 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
 @@ -22,6 +22,7 @@
@@ -167,7 +167,7 @@ index 3ac40dbb44f6..2fec244ea96d 100644
  	video=		[FB,EARLY] Frame buffer configuration
  			See Documentation/fb/modedb.rst.
  
-@@ -8846,3 +8880,4 @@ Kernel parameters
+@@ -8856,3 +8890,4 @@ Kernel parameters
  				memory, and other data can't be written using
  				xmon commands.
  			off	xmon is disabled.

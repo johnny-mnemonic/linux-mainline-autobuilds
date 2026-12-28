@@ -1,7 +1,7 @@
-From da329a533caf75fc483f39e30903509a40b5faa0 Mon Sep 17 00:00:00 2001
+From c869da4851bcc50cedefd0dc787992795413abf4 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Thu, 5 Jun 2025 15:58:01 +0200
-Subject: [PATCH 072/203] ia64: replay "syscall.h: introduce syscall_set_nr()"
+Subject: [PATCH 072/204] ia64: replay "syscall.h: introduce syscall_set_nr()"
 
 See cc6622730be77fa88acc4fb0942cd39e6fa5ca27.
 ---

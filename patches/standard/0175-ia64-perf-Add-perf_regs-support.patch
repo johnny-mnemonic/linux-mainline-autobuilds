@@ -1,7 +1,7 @@
-From be1ac687cb93808645ff8b7aed434635e628ea1b Mon Sep 17 00:00:00 2001
+From 1ed84bc743c704cb203bc12ed43d98ed288b5e1b Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 17 Nov 2026 15:46:14 +0100
-Subject: [PATCH 175/203] ia64: perf: Add perf_regs support
+Subject: [PATCH 175/204] ia64: perf: Add perf_regs support
 
 Let perf sample user registers (--user-regs, sample_regs_user and
 sample_regs_intr) on ia64. The numbering is in the new uapi

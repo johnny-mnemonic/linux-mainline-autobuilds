@@ -1,7 +1,7 @@
-From 862f80ebec34c843510d4243d5f794b18e85ba4e Mon Sep 17 00:00:00 2001
+From a5e82eb7ef9d9cc8e7d13a30b646e68747d16e24 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 10 Jul 2026 23:53:20 +0200
-Subject: [PATCH 136/203] perf trace: Add ia64 syscall table
+Subject: [PATCH 136/204] perf trace: Add ia64 syscall table
 
 perf maps a raw syscall number to a name via syscalltbl__name(), which
 indexes a per-e_machine table generated from each architecture's

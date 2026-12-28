@@ -1,7 +1,7 @@
-From 00dbab250002565d4ae71816cc6cca398198dd35 Mon Sep 17 00:00:00 2001
+From d874db0c184023eabb4ffe411eac704338d65202 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 17 Nov 2026 17:00:19 +0100
-Subject: [PATCH 180/203] perf build: Probe libunwind-ia64 on ia64
+Subject: [PATCH 180/204] perf build: Probe libunwind-ia64 on ia64
 
 The generic native libunwind probe links test-libunwind.c, which needs the
 dwarf unwind symbols. libunwind-ia64 has none, so on ia64 the probe failed

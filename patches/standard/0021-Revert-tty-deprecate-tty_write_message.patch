@@ -1,7 +1,7 @@
-From ef8b938820a828b9b2fa9b41d9600cd504f616b9 Mon Sep 17 00:00:00 2001
+From c020436f9ed9d72f55e738d42cc4dadf8774eae7 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 19 Jan 2024 20:18:07 +0100
-Subject: [PATCH 021/203] Revert "tty: deprecate tty_write_message()"
+Subject: [PATCH 021/204] Revert "tty: deprecate tty_write_message()"
 
 This reverts commit 4c74253b831e5a8eb87d4d8d4a0eae40c331e682.
 
@@ -12,10 +12,10 @@ Revert its conditional removal until a proper replacement is found.
  1 file changed, 23 insertions(+)
 
 diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
-index 913484fcf8f5..1dbdef208399 100644
+index a5839818941a..dd3d447fac99 100644
 --- a/drivers/tty/tty_io.c
 +++ b/drivers/tty/tty_io.c
-@@ -1034,6 +1034,29 @@ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
+@@ -986,6 +986,29 @@ static ssize_t iterate_tty_write(struct tty_ldisc *ld, struct tty_struct *tty,
  	return ret;
  }
  
@@ -42,9 +42,9 @@ index 913484fcf8f5..1dbdef208399 100644
 +	}
 +}
 +
- static ssize_t file_tty_write(struct file *file, struct kiocb *iocb, struct iov_iter *from)
+ static ssize_t file_tty_write(struct kiocb *iocb, struct iov_iter *from)
  {
- 	struct tty_struct *tty = file_tty(file);
+ 	struct file *file = iocb->ki_filp;
 -- 
 2.34.1
 

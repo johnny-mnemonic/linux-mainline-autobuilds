@@ -1,7 +1,7 @@
-From 5a71a2ee8893002fd40e9a953ecf843142faad9b Mon Sep 17 00:00:00 2001
+From 483f999f7f00444feb2dccd73658a7a67046df0a Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 20 Apr 2026 00:44:35 +0200
-Subject: [PATCH 124/203] Revert "efi: Drop unused efi_range_is_wc() function"
+Subject: [PATCH 124/204] Revert "efi: Drop unused efi_range_is_wc() function"
 
 ia64 is still using this in `arch/ia64/include/asm/fb.h`, so keeping that.
 

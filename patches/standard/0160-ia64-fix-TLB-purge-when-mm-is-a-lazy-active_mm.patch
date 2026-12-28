@@ -1,7 +1,7 @@
-From e0fa7c69ba1ef5aa105d026c4f80cf065bb22223 Mon Sep 17 00:00:00 2001
+From 52b8574d72e7e72c83a15ea8c63bab46d24f6697 Mon Sep 17 00:00:00 2001
 From: Nathan Safran <nsafran1217@gmail.com>
 Date: Fri, 30 Oct 2026 16:49:06 -0400
-Subject: [PATCH 160/203] ia64: fix TLB purge when mm is a lazy active_mm
+Subject: [PATCH 160/204] ia64: fix TLB purge when mm is a lazy active_mm
 
 __flush_tlb_range() uses a local ptc.l when mm is the active_mm and
 mm_cpumask(mm) has one bit set, without checking that the bit is this

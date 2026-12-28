@@ -1,7 +1,7 @@
-From a2f92a4b8d2a9af6c0b0b8dad8cbaf718f0d848d Mon Sep 17 00:00:00 2001
+From cf8d9d14aa6dde4d524430b146636e20615bbe1c Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 27 Aug 2026 21:30:17 +0200
-Subject: [PATCH 148/203] ia64: Add PMU descriptions for Itanium, Itanium 2 and
+Subject: [PATCH 148/204] ia64: Add PMU descriptions for Itanium, Itanium 2 and
  Montecito
 
 The architected PMU description only names the two events PAL reports, so

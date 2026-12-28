@@ -1,7 +1,7 @@
-From d1e0c647d4620599e6d8c594acf43a7dd5007d25 Mon Sep 17 00:00:00 2001
+From 2fa744b4cc2940ef9e52049eb6d358ccb50b9d9b Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Mon, 23 Feb 2026 18:58:09 +0100
-Subject: [PATCH 104/203] scripts/gen-btf.sh: Add -mconstant-gp on ia64
+Subject: [PATCH 104/204] scripts/gen-btf.sh: Add -mconstant-gp on ia64
 
 On ia64, the BTF object file has to be compiled with -mconstant-gp
 in order to avoid linker failure.

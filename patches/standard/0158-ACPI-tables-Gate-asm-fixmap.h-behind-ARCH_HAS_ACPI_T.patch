@@ -1,7 +1,7 @@
-From 2354b550f50a41ff2d9e041a52046643b3b541b1 Mon Sep 17 00:00:00 2001
+From a86e848d0a4a98392bd1e9c6e5e6143b26a8b07c Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sun, 13 Sep 2026 15:15:51 +0200
-Subject: [PATCH 158/203] ACPI: tables: Gate asm/fixmap.h behind
+Subject: [PATCH 158/204] ACPI: tables: Gate asm/fixmap.h behind
  ARCH_HAS_ACPI_TABLE_UPGRADE
 
 Commit d3436d33341b ("ACPI: tables: Add missing #include

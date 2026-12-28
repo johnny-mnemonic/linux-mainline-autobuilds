@@ -1,7 +1,7 @@
-From 51ccf26208097d09552c4d6bf12bcf5093139388 Mon Sep 17 00:00:00 2001
+From 3e5b1a4e415e81e9e59d62e88048d1123c91cf94 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 25 Dec 2026 20:32:59 +0100
-Subject: [PATCH 199/203] ia64: Also select CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE
+Subject: [PATCH 199/204] ia64: Also select CONFIG_HAVE_ARCH_TRAMPOLINE_KPROBE
 
 2bfe7e5b87100719a75135550618cd19798bb589 ("kprobes: Inline dummy
 arch_trampoline_kprobe() implementations") introduced a dummy stub for

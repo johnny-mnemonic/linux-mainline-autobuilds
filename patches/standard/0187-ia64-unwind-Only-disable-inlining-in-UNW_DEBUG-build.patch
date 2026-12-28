@@ -1,7 +1,7 @@
-From 97dbace0f715039b6f02c10a73e75cc9351a0535 Mon Sep 17 00:00:00 2001
+From 4177ebbfb98ca82f377d7c585b13c0af3e975373 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 20 Nov 2026 20:46:36 +0100
-Subject: [PATCH 187/203] ia64: unwind: Only disable inlining in UNW_DEBUG
+Subject: [PATCH 187/204] ia64: unwind: Only disable inlining in UNW_DEBUG
  builds
 
 Commit dda09e8e087c ("ia64: unwind: properly guard UNW_DPRINT calls with

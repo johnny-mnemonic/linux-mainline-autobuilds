@@ -1,7 +1,7 @@
-From 7107c7928d6fe71d234070759e0c3faef7d7c880 Mon Sep 17 00:00:00 2001
+From 822c0a14dd9373db091a62f5546121037ac4a365 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 17 Nov 2026 17:33:02 +0100
-Subject: [PATCH 183/203] ia64: perf: Report the gate page to perf as [vdso]
+Subject: [PATCH 183/204] ia64: perf: Report the gate page to perf as [vdso]
 
 The gate page (signal trampolines, the break syscall stub) is not a VMA
 in the process mm: get_gate_vma() returns a static VMA that only /proc

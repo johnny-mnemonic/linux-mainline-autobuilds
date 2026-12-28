@@ -1,7 +1,7 @@
-From c0cdcdc7654c55f40c6f76bbba2e03d2a3209c31 Mon Sep 17 00:00:00 2001
+From 3d8228924032ca2f821bb86dbd32a9bf77d4a625 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Thu, 3 Apr 2025 00:12:58 +0200
-Subject: [PATCH 070/203] ia64: replay "mm/ioremap: pass pgprot_t to
+Subject: [PATCH 070/204] ia64: replay "mm/ioremap: pass pgprot_t to
  ioremap_prot() instead [...]"
 
 See 86758b504864913233f6a16076184ba784cd4466.

@@ -1,7 +1,7 @@
-From 367558030d0e8423cad2391dccc1e876c8826f6b Mon Sep 17 00:00:00 2001
+From c8375dd816cb08d5dabcefb50b4cf8aad062fb9b Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 17 Nov 2026 15:39:05 +0100
-Subject: [PATCH 173/203] ia64: unwind: Refuse a nested unwind on a CPU that
+Subject: [PATCH 173/204] ia64: unwind: Refuse a nested unwind on a CPU that
  holds unw.lock
 
 find_save_locs() takes unw.lock with interrupts off and calls kmalloc

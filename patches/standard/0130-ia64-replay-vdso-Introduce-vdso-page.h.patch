@@ -1,7 +1,7 @@
-From 668b7bfd9067fc2a2aaf363d6f34c8e502b1e8ee Mon Sep 17 00:00:00 2001
+From 3a744cd8b04898eb8434d64d6326338f85c89fd7 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Sat, 20 Jun 2026 18:34:47 +0200
-Subject: [PATCH 130/203] ia64: replay "vdso: Introduce vdso/page.h"
+Subject: [PATCH 130/204] ia64: replay "vdso: Introduce vdso/page.h"
 
 This tree-wide change was missed until now and its replay should avoid the
 numerous warnings like:

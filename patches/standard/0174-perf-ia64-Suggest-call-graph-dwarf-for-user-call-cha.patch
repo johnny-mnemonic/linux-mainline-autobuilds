@@ -1,7 +1,7 @@
-From c20c225b72cc7d40734fc23190abc7a2845084a0 Mon Sep 17 00:00:00 2001
+From f0fd0e5e7950dae0d536b0b998f5ae7e95e8b9d0 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 17 Nov 2026 15:44:57 +0100
-Subject: [PATCH 174/203] perf ia64: Suggest --call-graph dwarf for user call
+Subject: [PATCH 174/204] perf ia64: Suggest --call-graph dwarf for user call
  chains
 
 With -g (fp mode) on ia64, perf records kernel call chains only: there is

@@ -1,7 +1,7 @@
-From 48b16f9e7eb6f35cf88d6edbf93df27b159714f7 Mon Sep 17 00:00:00 2001
+From a9ae97f9778a1ede70d5cac557a83e9b5769e0c7 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 13 Feb 2026 14:37:30 +0100
-Subject: [PATCH 099/203] ia64: replay "arch, mm: consolidate initialization of
+Subject: [PATCH 099/204] ia64: replay "arch, mm: consolidate initialization of
  SPARSE memory model"
 
 See 4267739cabb82da75780c4699fe8208821929944.

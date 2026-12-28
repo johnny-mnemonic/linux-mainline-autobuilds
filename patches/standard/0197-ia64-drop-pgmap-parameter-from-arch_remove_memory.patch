@@ -1,7 +1,7 @@
-From 5cbef2f39255811710ce8ea1ba8644426b6262bc Mon Sep 17 00:00:00 2001
+From 40f303cd4b41859576a419c25f20b8e31846331a Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 25 Dec 2026 16:53:49 +0100
-Subject: [PATCH 197/203] ia64: drop @pgmap parameter from arch_remove_memory()
+Subject: [PATCH 197/204] ia64: drop @pgmap parameter from arch_remove_memory()
 
 Introduced with 3bbc54dd1b62f1a4b218c70aafbeceeba7c90c5d
 ("mm/sparse-vmemmap: pass @pgmap argument to memory deactivation paths")

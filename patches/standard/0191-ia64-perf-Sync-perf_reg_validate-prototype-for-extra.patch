@@ -1,7 +1,7 @@
-From 925ab2ba622f867c21afa8f49ca482122bb77297 Mon Sep 17 00:00:00 2001
+From 766c97d2c3ea34e5c512b2f597466aed470fb063 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Wed, 23 Dec 2026 15:04:52 +0100
-Subject: [PATCH 191/203] ia64: perf: Sync perf_reg_validate() prototype for
+Subject: [PATCH 191/204] ia64: perf: Sync perf_reg_validate() prototype for
  extra argument
 
 Commit a2c64c74c029 ("perf: Enhance perf_reg_validate() with

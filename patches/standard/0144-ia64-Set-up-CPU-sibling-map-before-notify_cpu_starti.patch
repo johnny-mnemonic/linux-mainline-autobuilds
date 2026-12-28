@@ -1,7 +1,7 @@
-From fde7128cb68fb84a83ce7978769fd09f5a70b7c1 Mon Sep 17 00:00:00 2001
+From 712f2646754f6af2034cc420d55d461ad890c9bb Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Mon, 24 Aug 2026 22:30:41 +0200
-Subject: [PATCH 144/203] ia64: Set up CPU sibling map before
+Subject: [PATCH 144/204] ia64: Set up CPU sibling map before
  notify_cpu_starting()
 
 Core scheduling (CONFIG_SCHED_CORE=y) needs to know the thread sibling

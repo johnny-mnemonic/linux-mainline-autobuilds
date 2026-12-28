@@ -1,7 +1,7 @@
-From 4098a3c1c8e927657168b77d02a777a5c994e1d0 Mon Sep 17 00:00:00 2001
+From 3583aa3f5a3f2939892ef2452af232a3b839e7b8 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Mon, 24 Aug 2026 19:37:35 +0200
-Subject: [PATCH 138/203] ia64: topology: Fix PAL cache hierarchy off-by-one
+Subject: [PATCH 138/204] ia64: topology: Fix PAL cache hierarchy off-by-one
 
 PAL indexes cache levels from zero, not from one. This makes the kernel
 misread the cache levels of L3 cache on Montecito CPUs, for example, on

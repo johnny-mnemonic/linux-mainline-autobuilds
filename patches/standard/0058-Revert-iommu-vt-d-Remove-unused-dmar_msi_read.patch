@@ -1,7 +1,7 @@
-From 46a59c1ad732ef39365f6039f8d32ee1ad75b159 Mon Sep 17 00:00:00 2001
+From 9e6bad8ecd0796fb76f5d6754e859b3bc8c76248 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 10 Feb 2025 10:58:27 +0100
-Subject: [PATCH 058/203] Revert "iommu/vt-d: Remove unused dmar_msi_read"
+Subject: [PATCH 058/204] Revert "iommu/vt-d: Remove unused dmar_msi_read"
 
 This reverts commit 95e2eaf5b91aae6c3a433cd7882733bd806fa3c8.
 ---

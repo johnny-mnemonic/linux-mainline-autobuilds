@@ -1,7 +1,7 @@
-From 28d80281265bf6b6ee7231f15ab9b4ff45c9de06 Mon Sep 17 00:00:00 2001
+From e730d0839612d65412d96cae81f8fc87ce22cddb Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Tue, 25 Mar 2025 09:44:29 +0100
-Subject: [PATCH 064/203] ia64/crash: Use note name macros
+Subject: [PATCH 064/204] ia64/crash: Use note name macros
 
 Use note name macros to match with the userspace's expectation.
 

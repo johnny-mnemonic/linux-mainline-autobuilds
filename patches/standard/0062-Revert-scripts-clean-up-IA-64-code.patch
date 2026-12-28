@@ -1,7 +1,7 @@
-From d428a9c9a3c3abaedd92a19fb036a23ee6240315 Mon Sep 17 00:00:00 2001
+From bf1d4b598190c84534de2bc8cdd360ad1df4fe87 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 10 Feb 2025 16:12:32 +0100
-Subject: [PATCH 062/203] Revert "scripts: clean up IA-64 code"
+Subject: [PATCH 062/204] Revert "scripts: clean up IA-64 code"
 
 This reverts commit 0df8e97085946dd79c06720678a845778b6d6bf8.
 ---

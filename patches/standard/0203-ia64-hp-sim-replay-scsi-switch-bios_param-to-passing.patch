@@ -1,7 +1,7 @@
-From a432b025b82d785897cca64978845e14badc570b Mon Sep 17 00:00:00 2001
+From 05997599ee18e00fdae826d68a0a201f8cefd5e4 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 6 Oct 2025 19:15:50 +0200
-Subject: [PATCH 202/203] ia64/hp-sim: replay "scsi: switch ->bios_param() to
+Subject: [PATCH 203/204] ia64/hp-sim: replay "scsi: switch ->bios_param() to
  passing gendisk"
 
 See 3eb50369c09efb0f668a7f568a7e6f7cf4194cde.

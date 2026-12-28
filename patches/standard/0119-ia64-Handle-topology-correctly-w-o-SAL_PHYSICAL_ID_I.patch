@@ -1,7 +1,7 @@
-From 77057ac00ffc64c462a19c0f779588d62604c438 Mon Sep 17 00:00:00 2001
+From ccde6e574f0d1a94631b3eb9c4aa5e126a221634 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sun, 12 Apr 2026 20:40:40 +0200
-Subject: [PATCH 119/203] ia64: Handle topology correctly w/o
+Subject: [PATCH 119/204] ia64: Handle topology correctly w/o
  SAL_PHYSICAL_ID_INFO
 
 On systems without SAL_PHYSICAL_ID_INFO, identify_siblings() would

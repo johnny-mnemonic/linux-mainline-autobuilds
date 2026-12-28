@@ -1,7 +1,7 @@
-From dcce7fe881375c1d29e1bd9437f32c068515817b Mon Sep 17 00:00:00 2001
+From 381eab0991def9a407e9b19ca9e3dc7785a920f2 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 10 Jul 2026 23:15:51 +0200
-Subject: [PATCH 135/203] ia64: Add syscall tracepoints support
+Subject: [PATCH 135/204] ia64: Add syscall tracepoints support
 
 Wire up HAVE_SYSCALL_TRACEPOINTS so the syscalls:sys_enter_*/sys_exit_*
 trace events (and thus perf trace and syscall perf events) work on ia64.

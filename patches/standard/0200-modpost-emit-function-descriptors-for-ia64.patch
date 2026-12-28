@@ -1,0 +1,130 @@
+From a0cf2129799d83d20a241be2649c55545dadfc27 Mon Sep 17 00:00:00 2001
+From: Johnny Mnemonic <jm@machine-hall.org>
+Date: Sun, 27 Dec 2026 14:30:10 +0100
+Subject: [PATCH 200/204] modpost: emit function descriptors for ia64
+
+Commit f803efdb1874 ("modpost: emit module descriptors as assembly")
+replaced the generated <module>.mod.c with hand-written assembly. On ia64
+a function pointer is not a code address but a pointer to a function
+descriptor - a {ip, gp} pair in .opd - because the callee needs both its
+entry address and its own Global Pointer. The C version got this for free:
+GCC emitted @fptr references, resulting in R_IA64_FPTR64LSB relocations
+which the module loader turns into descriptors.
+
+The assembly emission uses a plain MOD_FUNC_PREFIX, which is only defined
+for parisc64 (the P% plabel, mirroring KSYM_FUNC()). On ia64 it is empty,
+so both the __this_module init/exit pointers and the __ksymtab function
+values are emitted as ".quad <symbol>", producing R_IA64_DIR64LSB - the
+raw code address. Two failures follow:
+
+ - do_one_initcall(mod->init) dereferences the code address as a
+   descriptor, loading the first 16 bytes of the function body as
+   {ip, gp}, and branches into the weeds:
+
+     Unable to handle kernel paging request at virtual address 811005800c252010
+     modprobe[144]: Oops 4294967296 [1]
+
+ - A module importing such a symbol resolves it to a code address.
+   get_plt() reads it as a descriptor, so target_ip is garbage, no
+   existing PLT entry ever matches, and every call allocates a new slot
+   until the PLT is exhausted:
+
+     kernel BUG at arch/ia64/kernel/module.c:567!
+     ip is at get_plt.part.0+0x1b0/0x440
+
+Wrap function references in @fptr() on ia64, the same way parisc64 uses
+the P% plabel. Since @fptr() is a wrapper rather than a prefix, add
+MOD_FUNC_SUFFIX and apply it in both places that emit a called-through
+function pointer: get_this_module_fields() and add_asm_ksymtab(). Data
+symbols and the __ksymtab_strings references keep using plain addresses.
+
+With this, __this_module init/exit and the __ksymtab function values are
+R_IA64_FPTR64LSB again, modules load and module-to-module imports resolve
+correctly. parisc64 and all other architectures are unchanged.
+
+Fixes: f803efdb1874 ("modpost: emit module descriptors as assembly")
+Assisted-by: Qwen:Qwen4-Max
+---
+ scripts/mod/modpost.c        | 24 ++++++++++++++++--------
+ scripts/mod/module-offsets.c |  1 +
+ 2 files changed, 17 insertions(+), 8 deletions(-)
+
+diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
+index 811a45b6e627..3aa6f52c05bc 100644
+--- a/scripts/mod/modpost.c
++++ b/scripts/mod/modpost.c
+@@ -2046,8 +2046,13 @@ static void write_vmlinux_export_c_file(struct module *mod)
+ /* See KSYM_FUNC() in include/linux/export-internal.h. */
+ #if MOD_FUNC_PLABEL
+ #define MOD_FUNC_PREFIX		"P%"
++#define MOD_FUNC_SUFFIX		""
++#elif MOD_FUNC_FPTR
++#define MOD_FUNC_PREFIX		"@fptr("
++#define MOD_FUNC_SUFFIX		")"
+ #else
+ #define MOD_FUNC_PREFIX		""
++#define MOD_FUNC_SUFFIX		""
+ #endif
+ 
+ /* See __KSYM_ALIGN in include/linux/export-internal.h. */
+@@ -2091,12 +2096,12 @@ static void add_asm_modinfo(struct buffer *buf, const char *tag,
+ 
+ /* See __KSYM_REF() in include/linux/export-internal.h. */
+ static void add_asm_ksym_ref(struct buffer *buf, const char *prefix,
+-			     const char *sym)
++			     const char *sym, const char *suffix)
+ {
+ #if MOD_PREL32_RELOCATIONS
+-	buf_printf(buf, "\t.long %s%s - .\n", prefix, sym);
++	buf_printf(buf, "\t.long %s%s&s - .\n", prefix, sym, suffix);
+ #else
+-	buf_printf(buf, "\t" MOD_PTR_DIRECTIVE " %s%s\n", prefix, sym);
++	buf_printf(buf, "\t" MOD_PTR_DIRECTIVE " %s%s%s\n", prefix, sym, suffix);
+ #endif
+ }
+ 
+@@ -2115,9 +2120,10 @@ static void add_asm_ksymtab(struct buffer *buf, const struct symbol *sym)
+ 	buf_printf(buf, "\t.section \"___ksymtab+%s\", \"a\"\n", name);
+ 	buf_printf(buf, "\t.balign %d\n", KSYM_ALIGN);
+ 	buf_printf(buf, "__ksymtab_%s:\n", name);
+-	add_asm_ksym_ref(buf, sym->is_func ? MOD_FUNC_PREFIX : "", name);
+-	add_asm_ksym_ref(buf, "__kstrtab_", name);
+-	add_asm_ksym_ref(buf, "__kstrtabns_", name);
++	add_asm_ksym_ref(buf, sym->is_func ? MOD_FUNC_PREFIX : "", name,
++	                 sym->is_func ? MOD_FUNC_SUFFIX : "");
++	add_asm_ksym_ref(buf, "__kstrtab_", name, "");
++	add_asm_ksym_ref(buf, "__kstrtabns_", name, "");
+ 
+ 	buf_printf(buf, "\t.section \"___kflagstab+%s\", \"a\"\n", name);
+ 	buf_printf(buf, "__flags_%s:\n", name);
+@@ -2201,11 +2207,13 @@ static unsigned int get_this_module_fields(const struct module *mod,
+ 		{ MOD_OFF_module_name, true, modname };
+ 	if (mod->has_init)
+ 		fields[nr_fields++] = (struct this_module_field)
+-			{ MOD_OFF_module_init, false, MOD_FUNC_PREFIX "init_module" };
++			{ MOD_OFF_module_init, false,
++		          MOD_FUNC_PREFIX "init_module" MOD_FUNC_SUFFIX };
+ #ifdef MOD_OFF_module_exit
+ 	if (mod->has_cleanup)
+ 		fields[nr_fields++] = (struct this_module_field)
+-			{ MOD_OFF_module_exit, false, MOD_FUNC_PREFIX "cleanup_module" };
++			{ MOD_OFF_module_exit, false,
++		          MOD_FUNC_PREFIX "cleanup_module" MOD_FUNC_SUFFIX };
+ #endif
+ #ifdef MOD_OFF_module_arch_fixup_start
+ 	fields[nr_fields++] = (struct this_module_field)
+diff --git a/scripts/mod/module-offsets.c b/scripts/mod/module-offsets.c
+index 904f8cad6314..9dff55370a33 100644
+--- a/scripts/mod/module-offsets.c
++++ b/scripts/mod/module-offsets.c
+@@ -9,6 +9,7 @@ int main(void)
+ 	DEFINE(MOD_SIZEOF_LONG, sizeof(long));
+ 	DEFINE(MOD_PREL32_RELOCATIONS, IS_ENABLED(CONFIG_HAVE_ARCH_PREL32_RELOCATIONS));
+ 	DEFINE(MOD_FUNC_PLABEL, IS_ENABLED(CONFIG_PARISC) && IS_ENABLED(CONFIG_64BIT));
++	DEFINE(MOD_FUNC_FPTR,   IS_ENABLED(CONFIG_IA64));
+ 
+ 	DEFINE(MOD_SIZEOF_struct_module, sizeof(struct module));
+ 	DEFINE(MOD_ALIGNOF_struct_module, __alignof__(struct module));
+-- 
+2.34.1
+

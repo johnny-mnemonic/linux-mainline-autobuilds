@@ -1,7 +1,7 @@
-From d95e437e68231853b59d24ea130e69a160420988 Mon Sep 17 00:00:00 2001
+From 0addc91c80844cfa765b4f707f72468cf16b7ba7 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 27 Jan 2025 15:43:18 +0100
-Subject: [PATCH 054/203] Partially revert "x86/efistub: Drop long obsolete UGA
+Subject: [PATCH 054/204] Partially revert "x86/efistub: Drop long obsolete UGA
  support"
 
 ia64 still has an implementation for efi_systab_show_arch(), so although

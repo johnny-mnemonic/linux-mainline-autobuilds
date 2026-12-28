@@ -1,7 +1,7 @@
-From a7a8dcfc7ddfc7815a37e6c483cb7e24c9acd63d Mon Sep 17 00:00:00 2001
+From 90e6a1abcd9acf8eec0c67c644a57535ef9967e5 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 20 Mar 2026 20:06:39 +0100
-Subject: [PATCH 111/203] ia64: Add mseal() syscall
+Subject: [PATCH 111/204] ia64: Add mseal() syscall
 
 mseal() was added after ia64 was removed from the kernel.
 

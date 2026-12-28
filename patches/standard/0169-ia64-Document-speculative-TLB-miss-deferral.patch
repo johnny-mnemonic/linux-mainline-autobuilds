@@ -1,7 +1,7 @@
-From 14f1a0ad7e3d52a735a41030627b51a48dfb2527 Mon Sep 17 00:00:00 2001
+From 54959176247754a53543b0e50617591be5f1e22e Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 13 Nov 2026 23:14:13 +0100
-Subject: [PATCH 169/203] ia64: Document speculative TLB-miss deferral
+Subject: [PATCH 169/204] ia64: Document speculative TLB-miss deferral
 
 Add Documentation/arch/ia64/spec-defer.rst, which explains when Linux
 defers the faults of a speculative load and when it does not, the

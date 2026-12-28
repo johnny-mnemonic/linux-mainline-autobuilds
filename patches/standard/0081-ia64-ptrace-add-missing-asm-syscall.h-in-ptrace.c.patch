@@ -1,7 +1,7 @@
-From 960eae89f20ebf03c03f25f1bc6fb6187095858a Mon Sep 17 00:00:00 2001
+From 3e5badc783c9235fb7e203f651d1d53825b75c2e Mon Sep 17 00:00:00 2001
 From: Mingcong Bai <jeffbai@aosc.io>
 Date: Thu, 4 Sep 2025 15:57:56 +0800
-Subject: [PATCH 080/203] ia64: ptrace: add missing <asm/syscall.h> in ptrace.c
+Subject: [PATCH 081/204] ia64: ptrace: add missing <asm/syscall.h> in ptrace.c
 
 Add a missing include to fix a missing prototype warning.
 

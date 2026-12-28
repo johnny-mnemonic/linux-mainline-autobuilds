@@ -1,7 +1,7 @@
-From 6b988d03b836182d0041bf65f8120555cd8ec474 Mon Sep 17 00:00:00 2001
+From 03069f8bfda935b0938fa191e794fe815fbd0f18 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 27 Aug 2026 21:30:01 +0200
-Subject: [PATCH 147/203] ia64: Add a perf_events driver for the IA-64 PMU
+Subject: [PATCH 147/204] ia64: Add a perf_events driver for the IA-64 PMU
 
 perf_events on ia64 has so far been limited to software events and
 tracepoints; the hardware PMU has had no driver since perfmon was removed

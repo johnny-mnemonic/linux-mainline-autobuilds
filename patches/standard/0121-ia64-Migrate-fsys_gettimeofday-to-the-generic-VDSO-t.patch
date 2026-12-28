@@ -1,7 +1,7 @@
-From 110bcddd77653c227f322fc03717d146554100f3 Mon Sep 17 00:00:00 2001
+From 71b6a5027fd5f24362c8d874aeee84fac54b04ed Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 10 Jul 2026 21:49:48 +0200
-Subject: [PATCH 121/203] ia64: Migrate fsys_gettimeofday to the generic VDSO
+Subject: [PATCH 121/204] ia64: Migrate fsys_gettimeofday to the generic VDSO
  time data
 
 Commit bf8f968a6315 ("vdso/vsyscall: Gate update_vsyscall() behind

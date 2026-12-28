@@ -1,7 +1,7 @@
-From c369809b1e75df2621798610f045148f9082c1cd Mon Sep 17 00:00:00 2001
+From 2567790dbb25159b3f16f2fd132347b51fb58233 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Mon, 24 Aug 2026 21:25:27 +0200
-Subject: [PATCH 140/203] ia64: mca: Bound the CPE poll cascade by nr_cpu_ids
+Subject: [PATCH 140/204] ia64: mca: Bound the CPE poll cascade by nr_cpu_ids
 
 ia64_mca_cpe_int_caller() checks the result of cpumask_next() against
 NR_CPUS, but an exhausted cpumask_next() returns small_cpumask_bits,

@@ -1,7 +1,7 @@
-From fb46291c74fc120c4533e03022e6356fb644f82a Mon Sep 17 00:00:00 2001
+From 4c64841cf5adec0d191b522271f0eef08afab2f0 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sat, 31 Oct 2026 15:29:15 +0100
-Subject: [PATCH 166/203] ia64: perf: Document the perf_events PMU driver
+Subject: [PATCH 166/204] ia64: perf: Document the perf_events PMU driver
 
 The IA-64 PMU driver has no architecture documentation: the model
 descriptions, the raw event layout and the differences from the removed

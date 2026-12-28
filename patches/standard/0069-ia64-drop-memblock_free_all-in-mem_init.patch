@@ -1,7 +1,7 @@
-From 28caf87249c3d51f7e113e967a6941c968d28574 Mon Sep 17 00:00:00 2001
+From d964088d9a5900b35a6a544732c68ee86a196b22 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sat, 6 Sep 2025 18:23:32 +0200
-Subject: [PATCH 069/203] ia64: drop memblock_free_all() in mem_init()
+Subject: [PATCH 069/204] ia64: drop memblock_free_all() in mem_init()
 
 Since commit 8afa901c147a ("arch, mm: make releasing of memory to page
 allocator more explicit"), memblock_free_all() has been moved to

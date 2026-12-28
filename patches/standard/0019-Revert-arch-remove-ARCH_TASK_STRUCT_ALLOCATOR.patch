@@ -1,7 +1,7 @@
-From b8f01f96e8e2c3197c64d0335e483335fb702ce2 Mon Sep 17 00:00:00 2001
+From 0d1d3c84464be76a939e8186eb5f6c3637dce12f Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 11 Jan 2024 16:45:16 +0100
-Subject: [PATCH 019/203] Revert "arch: remove ARCH_TASK_STRUCT_ALLOCATOR"
+Subject: [PATCH 019/204] Revert "arch: remove ARCH_TASK_STRUCT_ALLOCATOR"
 
 This reverts commit 3888750e21ccb909051c810cc79fcc0650a740f8.
 ---

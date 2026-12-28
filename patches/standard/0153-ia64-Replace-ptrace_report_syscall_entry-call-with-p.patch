@@ -1,7 +1,7 @@
-From ca2e387a1cdeb8e59d36060f3a3b1a0e0af08078 Mon Sep 17 00:00:00 2001
+From 1222b2c03ce464d8d290398f8aa94f4830ea03d0 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 3 Sep 2026 22:54:04 +0200
-Subject: [PATCH 153/203] ia64: Replace ptrace_report_syscall_entry() call with
+Subject: [PATCH 153/204] ia64: Replace ptrace_report_syscall_entry() call with
  ptrace_report_syscall_permit_entry()
 
 Commit 622f04e97415 ("ptrace, treewide: Rename

@@ -1,7 +1,7 @@
-From e7378709e6cd977dc0f775b52e30873f5837b99f Mon Sep 17 00:00:00 2001
+From da0f544dd7a2efa5c7375749d914d33957d33906 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sat, 31 Oct 2026 11:40:44 +0100
-Subject: [PATCH 163/203] ia64: perf: Never arm a counter with a single event
+Subject: [PATCH 163/204] ia64: perf: Never arm a counter with a single event
  left
 
 Sampling with a period of 1 does not work on the Montecito PMU: the

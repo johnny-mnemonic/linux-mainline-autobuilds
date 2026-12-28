@@ -1,7 +1,7 @@
-From 0f611b3de260d46a9d12b2f38d2f1ff289767344 Mon Sep 17 00:00:00 2001
+From 5f36108cccd918953450149ff16ba727c87dfe5d Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Sun, 21 Jun 2026 00:27:22 +0200
-Subject: [PATCH 132/203] ixgb: replace deprecated and now removed strncpy with
+Subject: [PATCH 132/204] ixgb: replace deprecated and now removed strncpy with
  strscpy
 
 See 7677f635bf800dc0dd684713c4578ad81f7ad0c3 for why the count argument is

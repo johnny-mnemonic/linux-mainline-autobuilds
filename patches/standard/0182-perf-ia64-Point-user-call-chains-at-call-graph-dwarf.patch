@@ -1,7 +1,7 @@
-From 35172d85c98cf23fc25d30f1e50bc0e6e1c9010a Mon Sep 17 00:00:00 2001
+From addc66d2c11d88664017c6f2c5223e6ba47a75e0 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 17 Nov 2026 17:00:25 +0100
-Subject: [PATCH 182/203] perf ia64: Point user call chains at --call-graph
+Subject: [PATCH 182/204] perf ia64: Point user call chains at --call-graph
  dwarf
 
 The -g (fp) warning said dwarf was not yet supported on ia64. It is now,

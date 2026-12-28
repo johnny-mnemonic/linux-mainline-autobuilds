@@ -1,7 +1,7 @@
-From 5ccac57b89fcf9157a0211dbabef735269b01f16 Mon Sep 17 00:00:00 2001
+From dfa787e0508b4d0c924a0752d5653216d257ccef Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 17 Nov 2026 14:19:32 +0100
-Subject: [PATCH 172/203] ia64: perf: Add kernel callchain support
+Subject: [PATCH 172/204] ia64: perf: Add kernel callchain support
 
 Add an unwinder-based walk in arch/ia64/kernel/perf_callchain.c.
 

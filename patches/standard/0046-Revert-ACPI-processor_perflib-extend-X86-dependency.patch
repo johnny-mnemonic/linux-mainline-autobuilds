@@ -1,7 +1,7 @@
-From d2a0a725c22f23d67dba1fc586af3f4501c6da6e Mon Sep 17 00:00:00 2001
+From 6283f752a5421ae33c18443c0468588e160322d5 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 23 Dec 2024 13:53:53 +0100
-Subject: [PATCH 046/203] Revert "ACPI: processor_perflib: extend X86
+Subject: [PATCH 046/204] Revert "ACPI: processor_perflib: extend X86
  dependency"
 
 This reverts commit bf41bb57b2c1d305d594c15bab8d387b1f5b75dc.

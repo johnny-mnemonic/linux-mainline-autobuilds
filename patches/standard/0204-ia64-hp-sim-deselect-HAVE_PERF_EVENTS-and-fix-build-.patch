@@ -1,7 +1,7 @@
-From 4227f260dca3155167c2ab980f38041393149af7 Mon Sep 17 00:00:00 2001
+From 6c89e176a8c98a93a8e808649aee7c4262dff156 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Thu, 24 Dec 2026 00:58:20 +0100
-Subject: [PATCH 203/203] ia64/hp-sim: deselect HAVE_PERF_EVENTS and fix build
+Subject: [PATCH 204/204] ia64/hp-sim: deselect HAVE_PERF_EVENTS and fix build
  with empty prototype
 
 5ee4e4705748cf7f8bdb322b0544b85fe39c410b selects HAVE_PERF_EVENTS

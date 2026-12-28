@@ -1,7 +1,7 @@
-From eaa041549d5ded907137c38518da1664869f4c72 Mon Sep 17 00:00:00 2001
+From c0301fed344fbc5de2667f3b6c738b19f8cca8ae Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Mon, 9 Mar 2026 21:46:25 +0100
-Subject: [PATCH 107/203] ia64: replay "kbuild: Split .modinfo out from
+Subject: [PATCH 107/204] ia64: replay "kbuild: Split .modinfo out from
  ELF_DETAILS"
 
 See 8678591b47469fe16357234efef9b260317b8be4.

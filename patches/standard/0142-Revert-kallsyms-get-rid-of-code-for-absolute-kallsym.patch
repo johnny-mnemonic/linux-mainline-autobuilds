@@ -1,7 +1,7 @@
-From e3e77fe1f2d938e92ba922f3e200a5568518abd1 Mon Sep 17 00:00:00 2001
+From 1f2f4d8f744e30ee99a43dc47e635f0d25cd20d3 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Mon, 24 Aug 2026 22:18:04 +0200
-Subject: [PATCH 142/203] Revert "kallsyms: get rid of code for absolute
+Subject: [PATCH 142/204] Revert "kallsyms: get rid of code for absolute
  kallsyms"
 
 This reverts commit 64e166099b69bfc09f667253358a15160b86ea43.

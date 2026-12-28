@@ -1,7 +1,7 @@
-From 3b26dc77a23f6f6c704128fd860aba11d8988638 Mon Sep 17 00:00:00 2001
+From f0830bc7542c8084762c3b4bca5ea56f4690b7e5 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Mon, 24 Aug 2026 22:13:40 +0200
-Subject: [PATCH 141/203] Revert "kallsyms: Get rid of kallsyms relative base"
+Subject: [PATCH 141/204] Revert "kallsyms: Get rid of kallsyms relative base"
 
 This reverts commit a081b5789255d27b76cd2cbab85676b2a31dbde1.
 

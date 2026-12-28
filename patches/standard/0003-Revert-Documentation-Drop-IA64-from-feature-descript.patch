@@ -1,7 +1,7 @@
-From 448009d932bec62230e670575bbea14f1a291e94 Mon Sep 17 00:00:00 2001
+From c10b55d8e36049fbc06653ad5176205ac9f7f4ce Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 27 Oct 2023 13:11:48 +0200
-Subject: [PATCH 003/203] Revert "Documentation: Drop IA64 from feature
+Subject: [PATCH 003/204] Revert "Documentation: Drop IA64 from feature
  descriptions"
 
 This reverts commit af1f459233d4edeef634f559539e7f4b64cb1d25.

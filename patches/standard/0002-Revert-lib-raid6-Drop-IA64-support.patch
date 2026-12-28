@@ -1,7 +1,7 @@
-From eb0f2d871258b6d950467562e95535d7d29c2282 Mon Sep 17 00:00:00 2001
+From 4cf4b70bf90d89a101a76e03541240cf60510b07 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 27 Oct 2023 13:11:38 +0200
-Subject: [PATCH 002/203] Revert "lib/raid6: Drop IA64 support"
+Subject: [PATCH 002/204] Revert "lib/raid6: Drop IA64 support"
 
 Not exactly a revert of b089ea3cc30de85ea7e20aa66500feb4082dfbf7
 anymore due to post-v7.1 commits:

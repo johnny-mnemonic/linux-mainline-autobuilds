@@ -1,7 +1,7 @@
-From 42214766784d0f1f5f8a14e0542faaaffb88ee3b Mon Sep 17 00:00:00 2001
+From 3d4a47b014d3bf0152f73ad9508c01eab4c10729 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 3 Sep 2026 21:26:50 +0200
-Subject: [PATCH 150/203] ia64/sba_iommu: attach per device instead of globally
+Subject: [PATCH 150/204] ia64/sba_iommu: attach per device instead of globally
 
 sba_init() installs sba_dma_ops as the arch-wide dma_ops, so every device
 in the system is routed into sba_iommu, including devices it does not

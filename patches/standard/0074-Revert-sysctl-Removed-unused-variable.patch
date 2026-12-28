@@ -1,7 +1,7 @@
-From da5d2b30020fb480b71c1d7f73eb7be800dfd581 Mon Sep 17 00:00:00 2001
+From e4d425dfbc28dbcd1273aa60f45f5bbe2473e761 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Wed, 30 Jul 2025 16:30:26 +0200
-Subject: [PATCH 074/203] Revert "sysctl: Removed unused variable"
+Subject: [PATCH 074/204] Revert "sysctl: Removed unused variable"
 
 ia64 still uses this, so we keep that.
 

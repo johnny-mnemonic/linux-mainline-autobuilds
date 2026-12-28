@@ -1,7 +1,7 @@
-From b6857e2c4ea1d90f821390ec41618f72ff05dfae Mon Sep 17 00:00:00 2001
+From 79568e8733f2a41cff9312f688d271420a6931eb Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 20 Mar 2026 20:32:21 +0100
-Subject: [PATCH 115/203] ia64: Add listns() syscall
+Subject: [PATCH 115/204] ia64: Add listns() syscall
 
 listns() was added after ia64 was removed from the kernel.
 

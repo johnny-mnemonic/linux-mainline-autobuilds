@@ -1,7 +1,7 @@
-From 164bd9b4678e50b648498e013872db42dc5762bb Mon Sep 17 00:00:00 2001
+From 5cc90b0bfa1e50e567a405360809abb891fff12e Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Mon, 23 Feb 2026 14:12:14 +0100
-Subject: [PATCH 102/203] Revert "dma-mapping: Remove dma_mark_clean (again)"
+Subject: [PATCH 102/204] Revert "dma-mapping: Remove dma_mark_clean (again)"
 
 This reverts commit 8a840ab0567ff2b7d382694ba24a58a893d2c7af.
 
@@ -14,10 +14,10 @@ Signed-off-by: Tomas Glozar <tglozar@gmail.com>
  4 files changed, 20 insertions(+)
 
 diff --git a/include/linux/dma-map-ops.h b/include/linux/dma-map-ops.h
-index 1b3152197034..e266f3e2d0d7 100644
+index d342f99a5539..7b24cb4a367b 100644
 --- a/include/linux/dma-map-ops.h
 +++ b/include/linux/dma-map-ops.h
-@@ -391,6 +391,14 @@ static inline void arch_dma_prep_coherent(struct page *page, size_t size)
+@@ -398,6 +398,14 @@ static inline void arch_dma_prep_coherent(struct page *page, size_t size)
  }
  #endif /* CONFIG_ARCH_HAS_DMA_PREP_COHERENT */
  

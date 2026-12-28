@@ -1,7 +1,7 @@
-From 163971de59b4813e252566e0d89414bf9b6c1e52 Mon Sep 17 00:00:00 2001
+From c00a3684bd6b83574519d6b94c3f0dc208b942ed Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 25 Dec 2026 19:43:54 +0100
-Subject: [PATCH 198/203] ia64: salinfo: convert to
+Subject: [PATCH 198/204] ia64: salinfo: convert to
  proc_read_buf/proc_write_buf
 
 The procfs cleanup merged via commit 97fbce3c6600 ("Merge tag

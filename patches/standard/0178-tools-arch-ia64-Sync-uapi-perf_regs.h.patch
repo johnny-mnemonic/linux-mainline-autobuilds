@@ -1,7 +1,7 @@
-From d616aeed3bacf322a3c3212261a08ca0a4c55ba5 Mon Sep 17 00:00:00 2001
+From b7666988e82cb93e243770507b4c30afad25c408 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 17 Nov 2026 16:22:04 +0100
-Subject: [PATCH 178/203] tools arch ia64: Sync uapi perf_regs.h
+Subject: [PATCH 178/204] tools arch ia64: Sync uapi perf_regs.h
 
 Copy the kernel's arch/ia64/include/uapi/asm/perf_regs.h into
 tools/arch/ia64, so perf builds against the same register numbering and

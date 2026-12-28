@@ -1,7 +1,7 @@
-From 7d0479f2a6246fea55e2c19e8316544a7d4f9272 Mon Sep 17 00:00:00 2001
+From 4f4bd65e2cacbf9f2085f4e29ace6214ab9680ac Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 17 Nov 2026 14:19:13 +0100
-Subject: [PATCH 171/203] ia64: unwind: Let perf detect that this CPU holds
+Subject: [PATCH 171/204] ia64: unwind: Let perf detect that this CPU holds
  unw.lock
 
 find_save_locs() holds unw.lock with interrupts off while build_script()

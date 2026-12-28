@@ -1,7 +1,7 @@
-From dff5d03cb7f06ec71e1bf353c0949c25a5ae3edc Mon Sep 17 00:00:00 2001
+From e9a123e6376a7cfc19c2aa8320dfe3b445b99ee3 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 3 Jan 2025 23:59:48 +0100
-Subject: [PATCH 201/203] Introduce own processor type for Ski
+Subject: [PATCH 202/204] Introduce own processor type for Ski
 
 This replaces the up until now used McKinley and is a SDM 2.2 capable
 Itanium processor as per [1]. Processor features:

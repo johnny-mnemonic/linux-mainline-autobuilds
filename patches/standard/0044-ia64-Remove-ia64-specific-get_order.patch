@@ -1,7 +1,7 @@
-From 4c6fe2d02f423870eb8e9d7d06890cebd8227a77 Mon Sep 17 00:00:00 2001
+From e5eda6b7bd65aa15f00b34df9a321573bd5baf65 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Mon, 22 Sep 2025 13:17:15 +0200
-Subject: [PATCH 044/203] ia64: Remove ia64-specific get_order
+Subject: [PATCH 044/204] ia64: Remove ia64-specific get_order
 
 ia64 implements its own get_order. But get_order now has a generic
 implementation as well.

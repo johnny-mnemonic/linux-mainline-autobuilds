@@ -1,7 +1,7 @@
-From 686f6bf922164013dfd18c82f9a6d999afd9c35b Mon Sep 17 00:00:00 2001
+From f9854367b60f0bc6678e788929da479fcaee2aac Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 13 Nov 2026 23:14:13 +0100
-Subject: [PATCH 168/203] ia64: Add a prctl to defer speculative data TLB
+Subject: [PATCH 168/204] ia64: Add a prctl to defer speculative data TLB
  misses
 
 cpu_init() sets every dcr deferral bit except dcr.dm, so a speculative

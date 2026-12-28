@@ -1,7 +1,7 @@
-From 78632e4a7f5b3a20a8b3d5333b4ee5c571082b14 Mon Sep 17 00:00:00 2001
+From 6e041e0d359b02808b2c8fc11c90d29a33aeae75 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 10 Nov 2026 19:57:05 +0100
-Subject: [PATCH 167/203] ia64: perf: Support branch stacks with the Montecito
+Subject: [PATCH 167/204] ia64: perf: Support branch stacks with the Montecito
  execution trace buffer
 
 The Montecito PMU has an execution trace buffer (ETB) recording the most

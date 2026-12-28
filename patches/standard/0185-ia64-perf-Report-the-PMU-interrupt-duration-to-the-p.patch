@@ -1,7 +1,7 @@
-From 3dbf7c919eea92e570f34a14f3f9d3b62203188e Mon Sep 17 00:00:00 2001
+From 0fb2c62402597db7fbc5c1473b1bdd786c6e003d Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 20 Nov 2026 20:46:21 +0100
-Subject: [PATCH 185/203] ia64: perf: Report the PMU interrupt duration to the
+Subject: [PATCH 185/204] ia64: perf: Report the PMU interrupt duration to the
  perf core
 
 ia64_pmu_interrupt() never calls perf_sample_event_took(), so the perf

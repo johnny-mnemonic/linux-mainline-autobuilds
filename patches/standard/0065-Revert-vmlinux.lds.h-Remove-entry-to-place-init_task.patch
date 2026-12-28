@@ -1,7 +1,7 @@
-From 4e60f7c18349a65e7329beaa426325000b7176c0 Mon Sep 17 00:00:00 2001
+From baafb8ce471423a44f633033a09632b27e270dd0 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Tue, 25 Mar 2025 10:21:52 +0100
-Subject: [PATCH 065/203] Revert "vmlinux.lds.h: Remove entry to place
+Subject: [PATCH 065/204] Revert "vmlinux.lds.h: Remove entry to place
  init_task onto init_stack"
 
 ia64 still selects ARCH_TASK_STRUCT_ON_STACK, so we keep this.

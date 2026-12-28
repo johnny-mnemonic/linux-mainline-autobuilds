@@ -1,7 +1,7 @@
-From b7c04eafc0cf245b1db8f342063a739440a19bde Mon Sep 17 00:00:00 2001
+From f2b3d01d239dbc10b3b2640c32d699e52323ce8e Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Mon, 21 Oct 2024 11:51:37 +0200
-Subject: [PATCH 037/203] ia64: Workaround -Wmissing-prototypes warnings
+Subject: [PATCH 037/204] ia64: Workaround -Wmissing-prototypes warnings
 
 Workaround the -Wmissing-prototypes warnings by declaring them locally
 similar to what was done in:

@@ -1,7 +1,7 @@
-From 2274393e6e4640093f8c57e60a38ebc574d8cf43 Mon Sep 17 00:00:00 2001
+From 81c63cd4a27d03061507e48a1596a85742b24115 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sat, 21 Nov 2026 00:29:38 +0100
-Subject: [PATCH 189/203] ia64: Set rbs_bot for threads created on their own
+Subject: [PATCH 189/204] ia64: Set rbs_bot for threads created on their own
  stack
 
 copy_thread() points a child created with a user stack (clone2, as

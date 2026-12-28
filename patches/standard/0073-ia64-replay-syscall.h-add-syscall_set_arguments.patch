@@ -1,7 +1,7 @@
-From a4b613a6633000ceca31d8292696ce74800de907 Mon Sep 17 00:00:00 2001
+From a80a75c8023a144e08be6ede6d4c6f037b771421 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Thu, 5 Jun 2025 16:07:17 +0200
-Subject: [PATCH 073/203] ia64: replay "syscall.h: add syscall_set_arguments()"
+Subject: [PATCH 073/204] ia64: replay "syscall.h: add syscall_set_arguments()"
 
 See 17fc7b8f9bce5d3d61ef347dd8cfccb6365dcaa1.
 

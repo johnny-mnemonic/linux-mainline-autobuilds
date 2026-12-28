@@ -1,7 +1,7 @@
-From ebd308628d1278b490b3509fbb609383691906d8 Mon Sep 17 00:00:00 2001
+From 4e612d47837570f30b11ca82f4830238f1a3e70d Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 27 Oct 2023 13:13:25 +0200
-Subject: [PATCH 005/203] Revert "arch: Remove Itanium (IA-64) architecture"
+Subject: [PATCH 005/204] Revert "arch: Remove Itanium (IA-64) architecture"
 
 This reverts commit cf8e8658100d4eae80ce9b21f7a81cb024dd5057.
 ---
@@ -2998,10 +2998,10 @@ index f8b3f59a3d5f..cd9e28f1997a 100644
    This option sets ``possible_cpus`` bits in ``cpu_possible_mask``.
  
 diff --git a/MAINTAINERS b/MAINTAINERS
-index f5e41ccacbdb..ddf8392e175a 100644
+index 27f21172bfaa..5ac763904d09 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -12817,6 +12817,12 @@ F:	drivers/i3c/
+@@ -12887,6 +12887,12 @@ F:	drivers/i3c/
  F:	include/dt-bindings/i3c/
  F:	include/linux/i3c/
  
@@ -3014,7 +3014,7 @@ index f5e41ccacbdb..ddf8392e175a 100644
  IBM Operation Panel Input Driver
  M:	Eddie James <eajames@linux.ibm.com>
  L:	linux-input@vger.kernel.org
-@@ -21639,6 +21645,11 @@ S:	Maintained
+@@ -21757,6 +21763,11 @@ S:	Maintained
  F:	drivers/leds/leds-pca9532.c
  F:	include/linux/leds-pca9532.h
  
@@ -66824,7 +66824,7 @@ index 000000000000..c6bdc455517f
 +late_initcall(acpi_cpufreq_init);
 +module_exit(acpi_cpufreq_exit);
 diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
-index a3399b6c5b37..4348db89046c 100644
+index e70954b0d214..5a6aa2deafe2 100644
 --- a/drivers/firmware/Kconfig
 +++ b/drivers/firmware/Kconfig
 @@ -42,6 +42,30 @@ config FIRMWARE_MEMMAP
@@ -66859,10 +66859,10 @@ index a3399b6c5b37..4348db89046c 100644
      bool "Export DMI identification via sysfs to userspace"
      depends on DMI
 diff --git a/drivers/firmware/Makefile b/drivers/firmware/Makefile
-index 926855c83f3f..f471133d3939 100644
+index b095b4015e48..0eebb96bb03c 100644
 --- a/drivers/firmware/Makefile
 +++ b/drivers/firmware/Makefile
-@@ -5,6 +5,7 @@
+@@ -7,6 +7,7 @@ altera-fcs-y := socfpga-fcs.o socfpga-fcs-core.o
  obj-$(CONFIG_DMI)		+= dmi_scan.o
  obj-$(CONFIG_DMI_SYSFS)		+= dmi-sysfs.o
  obj-$(CONFIG_EDD)		+= edd.o
@@ -67318,10 +67318,10 @@ index cffa93a98c33..a0a8fb38d9f2 100644
  		mask = DMA_BIT_MASK(39);
  		cmask = mask;
 diff --git a/drivers/tty/serial/8250/Kconfig b/drivers/tty/serial/8250/Kconfig
-index 82e761b8298a..219c821e4a0c 100644
+index 908fc86852b6..4846b2cda1cb 100644
 --- a/drivers/tty/serial/8250/Kconfig
 +++ b/drivers/tty/serial/8250/Kconfig
-@@ -249,7 +249,7 @@ config SERIAL_8250_RSA
+@@ -238,7 +238,7 @@ config SERIAL_8250_DETECT_IRQ
  
  config SERIAL_8250_MANY_PORTS
  	bool "Support more than 4 legacy serial ports"
@@ -67331,10 +67331,10 @@ index 82e761b8298a..219c821e4a0c 100644
  	  Say Y here if you have dumb serial boards other than the four
  	  standard COM 1/2/3/4 ports. This may happen if you have an AST
 diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
-index 51d6d42519cf..ceddb6b40065 100644
+index b0dc224a1dd6..8276c7d8319c 100644
 --- a/drivers/tty/vt/keyboard.c
 +++ b/drivers/tty/vt/keyboard.c
-@@ -1311,7 +1311,7 @@ static void kbd_bh(struct tasklet_struct *unused)
+@@ -1317,7 +1317,7 @@ static void kbd_bh(struct tasklet_struct *unused)
  	}
  }
  

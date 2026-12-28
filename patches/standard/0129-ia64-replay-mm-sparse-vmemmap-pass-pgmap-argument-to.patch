@@ -1,7 +1,7 @@
-From c1af7bcbbd51e76f398e6391ca40facdf9d1e396 Mon Sep 17 00:00:00 2001
+From 23d582c4ee5577d894d948bf90604090f033cfce Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Sat, 20 Jun 2026 09:48:57 +0200
-Subject: [PATCH 129/203] ia64: replay "mm/sparse-vmemmap: pass @pgmap argument
+Subject: [PATCH 129/204] ia64: replay "mm/sparse-vmemmap: pass @pgmap argument
  to memory [...]"
 
 See 3bbc54dd1b62f1a4b218c70aafbeceeba7c90c5d.

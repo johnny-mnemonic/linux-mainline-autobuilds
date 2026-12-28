@@ -1,7 +1,7 @@
-From 3ac5fda43af2773160ece2bbbd622b18ebbb3dec Mon Sep 17 00:00:00 2001
+From 2d0f4e48cfc665349fa4a2b100f772cf277574ea Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sat, 31 Oct 2026 11:23:07 +0100
-Subject: [PATCH 161/203] tools: ia64: Use the ll64 integer types
+Subject: [PATCH 161/204] tools: ia64: Use the ll64 integer types
 
 perf and the other tools assume that __u64 is "unsigned long long" on
 every architecture; for LP64 builds perf's PRI_lu64 is deliberately

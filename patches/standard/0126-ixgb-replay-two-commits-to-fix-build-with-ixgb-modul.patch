@@ -1,7 +1,7 @@
-From 33c3b465d19d4edbf1fa92d3497ff45e23a5cffc Mon Sep 17 00:00:00 2001
+From 47f1e4a07238ad40b05088fcad4dd5a5532e6087 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Tue, 9 Jun 2026 14:10:17 +0200
-Subject: [PATCH 126/203] ixgb: replay two commits to fix build with ixgb
+Subject: [PATCH 126/204] ixgb: replay two commits to fix build with ixgb
  module
 
 See:

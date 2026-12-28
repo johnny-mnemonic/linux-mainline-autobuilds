@@ -1,7 +1,7 @@
-From 240bb80996cba82789a05b3a26658bd85f3ea259 Mon Sep 17 00:00:00 2001
+From 36262bddb7ff3cd1afcf27d32077cedd4ddfed11 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 25 Dec 2026 16:37:51 +0100
-Subject: [PATCH 196/203] ia64: Remove unused idle_task_exit
+Subject: [PATCH 196/204] ia64: Remove unused idle_task_exit
 
 879ebf19774f8338fb27257c21d2bc94caae97d0 ("sched/hotplug: Remove unused
 idle_task_exit") removed the since 21641bd9a7a7ce0360106a5a8e5b89a4fc74529d

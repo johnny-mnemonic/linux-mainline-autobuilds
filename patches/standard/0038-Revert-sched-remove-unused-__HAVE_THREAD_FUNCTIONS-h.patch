@@ -1,7 +1,7 @@
-From 9ce7af88c7b2d8b0664bd5f359f19038eb7b78ef Mon Sep 17 00:00:00 2001
+From 732034e03a182cb9faf2adfab5bf185bb419e95f Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Wed, 20 Nov 2024 11:15:14 +0100
-Subject: [PATCH 038/203] Revert "sched: remove unused __HAVE_THREAD_FUNCTIONS
+Subject: [PATCH 038/204] Revert "sched: remove unused __HAVE_THREAD_FUNCTIONS
  hook support"
 
 This reverts commit 5e9f0c4819deb9459f32f12c4fd2b47993b8c395.

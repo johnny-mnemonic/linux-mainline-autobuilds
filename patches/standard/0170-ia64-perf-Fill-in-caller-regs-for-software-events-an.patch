@@ -1,7 +1,7 @@
-From 1a3505d6a786413534083ef376a4f4847583283c Mon Sep 17 00:00:00 2001
+From 42a4265b6e162428e1653344a707b046cbd4860a Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 17 Nov 2026 14:01:37 +0100
-Subject: [PATCH 170/203] ia64: perf: Fill in caller regs for software events
+Subject: [PATCH 170/204] ia64: perf: Fill in caller regs for software events
  and tracepoints
 
 Software events and tracepoints call perf_arch_fetch_caller_regs() to

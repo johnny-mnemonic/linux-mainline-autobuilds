@@ -1,7 +1,7 @@
-From 90bd0b58177f454cf0a49ffe126c6f43bc94e252 Mon Sep 17 00:00:00 2001
+From 6a72d8a2b52c53a2d36d24e5b3e3ca1cd288ef15 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 31 Oct 2023 19:49:39 +0100
-Subject: [PATCH 008/203] ia64: Correct parse_crashkernel argument count
+Subject: [PATCH 008/204] ia64: Correct parse_crashkernel argument count
 
 New function has two more parameters crash_size and crash_base;
 fix build by passing NULL to them.

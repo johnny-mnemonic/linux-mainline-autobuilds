@@ -1,7 +1,7 @@
-From 325545633887edf689b14da99ad23723abc17866 Mon Sep 17 00:00:00 2001
+From 6d878663c0efdd9c1c57f2d923f8ebac1725b913 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 3 Sep 2026 22:49:00 +0200
-Subject: [PATCH 152/203] ia64: disentangle NUMA <-> !FLATMEM cycle
+Subject: [PATCH 152/204] ia64: disentangle NUMA <-> !FLATMEM cycle
 
 Commit 34568000f3c9 ("mm/Kconfig: make FLATMEM depend on !NUMA") enabled
 a dependency of FLATMEM on !NUMA for all architectures. ia64 has a

@@ -1,7 +1,7 @@
-From 1d654ca75e88a212057c581f7cebd7b5bf0b91ff Mon Sep 17 00:00:00 2001
+From a2f2fb3b268a937040bc4f9165d906285b8c6628 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 20 Mar 2026 19:57:12 +0100
-Subject: [PATCH 109/203] ia64: Add statmount() and listmount() syscalls
+Subject: [PATCH 109/204] ia64: Add statmount() and listmount() syscalls
 
 statmount() and listmount() were added after ia64 was removed from
 the kernel.

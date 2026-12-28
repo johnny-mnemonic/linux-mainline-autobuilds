@@ -1,7 +1,7 @@
-From 93a04fe9396f2a641da23c1025c02fb0c647cd00 Mon Sep 17 00:00:00 2001
+From a56450e2ec90ce74f4de5603bbf552329b41758d Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 9 Nov 2023 17:24:02 +0100
-Subject: [PATCH 010/203] ia64: Add futex_wake() syscall
+Subject: [PATCH 010/204] ia64: Add futex_wake() syscall
 
 futex_wake() was added after ia64 was removed from the kernel.
 

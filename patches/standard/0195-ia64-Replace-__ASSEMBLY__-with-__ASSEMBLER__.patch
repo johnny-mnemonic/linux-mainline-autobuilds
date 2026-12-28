@@ -1,12 +1,12 @@
-From 833f362ddc7b44105fd01c765b4fc0da7219d28b Mon Sep 17 00:00:00 2001
+From 4b5efa00446fb5d63bf998187d3e515eaced23d6 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 25 Dec 2026 16:14:15 +0100
-Subject: [PATCH 195/203] ia64: Replace __ASSEMBLY__ with __ASSEMBLER__
+Subject: [PATCH 195/204] ia64: Replace __ASSEMBLY__ with __ASSEMBLER__
 
 625b37748a148e51ca888eac172f3a0a8f908ae9 ("treewide: Stop defining
 __ASSEMBLY__ for assembler files") removed the Makefile-based definition
-of __ASSEMBLY__. Switch over ia64 to the compiler defined __ASSEMBLER_ to
-unbreak the build.
+of __ASSEMBLY__. Switch over ia64 to the compiler defined __ASSEMBLER__
+to unbreak the build.
 
 Fixes: 625b37748a148e51ca888eac172f3a0a8f908ae9 ("treewide: Stop defining __ASSEMBLY__ for assembler files")
 ---

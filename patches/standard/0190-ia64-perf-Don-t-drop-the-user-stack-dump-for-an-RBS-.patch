@@ -1,7 +1,7 @@
-From 0abcc4a6c1b20890e18246fdcc830d730a57ae85 Mon Sep 17 00:00:00 2001
+From fe1e8bc7dd84818ced2c18e2fee46322c3d6dc75 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sat, 21 Nov 2026 00:29:38 +0100
-Subject: [PATCH 190/203] ia64: perf: Don't drop the user stack dump for an RBS
+Subject: [PATCH 190/204] ia64: perf: Don't drop the user stack dump for an RBS
  below rbs_bot
 
 User space can switch to an RBS below thread.rbs_bot, e.g. on a

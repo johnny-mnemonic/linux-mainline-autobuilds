@@ -1,7 +1,7 @@
-From 02258df7dda7b1f840055a4bf5a74c174b47cc68 Mon Sep 17 00:00:00 2001
+From 41d04fd8586bbc77cb003b766abb17e0be65b510 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sat, 31 Oct 2026 14:40:28 +0100
-Subject: [PATCH 165/203] ia64: Add fchroot() syscall
+Subject: [PATCH 165/204] ia64: Add fchroot() syscall
 
 fchroot() was added after ia64 was removed from the kernel.
 

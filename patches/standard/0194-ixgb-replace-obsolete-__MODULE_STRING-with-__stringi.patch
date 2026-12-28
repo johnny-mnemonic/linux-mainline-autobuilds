@@ -1,7 +1,7 @@
-From 8a0335db1b421d90a5fd6be52d6d6dc01264df87 Mon Sep 17 00:00:00 2001
+From a50a98b826c6e454bee442f13cb5dfc0b2473945 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 25 Dec 2026 15:25:39 +0100
-Subject: [PATCH 194/203] ixgb: replace obsolete __MODULE_STRING() with
+Subject: [PATCH 194/204] ixgb: replace obsolete __MODULE_STRING() with
  __stringify()
 
 276e6db5122ae83342bcba17ef8a4c75fe9783d2 ("module: Remove obsolete

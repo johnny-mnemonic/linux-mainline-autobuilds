@@ -1,7 +1,7 @@
-From 4ec3c235c2292beb20a77c428fa44d884eeab2f8 Mon Sep 17 00:00:00 2001
+From a5094218a6add27b3c73a4c7f9b24fad05339b74 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 12 Jan 2024 19:11:18 +0100
-Subject: [PATCH 020/203] Revert "arch: remove ARCH_TASK_STRUCT_ON_STACK"
+Subject: [PATCH 020/204] Revert "arch: remove ARCH_TASK_STRUCT_ON_STACK"
 
 This reverts commit 0eb5085c38749f2a91e5bd8cbebb1ebf3398343c.
 ---

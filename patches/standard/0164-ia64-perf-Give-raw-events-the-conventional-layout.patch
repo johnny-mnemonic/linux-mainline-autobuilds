@@ -1,7 +1,7 @@
-From 2d3d7f275046fc64e9130610e27ba1152ebdd7e9 Mon Sep 17 00:00:00 2001
+From 759cf0d82295a1ecc87f796ac22cf723ee36051f Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sat, 31 Oct 2026 11:43:16 +0100
-Subject: [PATCH 164/203] ia64: perf: Give raw events the conventional layout
+Subject: [PATCH 164/204] ia64: perf: Give raw events the conventional layout
 
 A PERF_TYPE_RAW config was the value of the counter's PMC, with the event
 select in bits 15..8. perf's raw syntax puts the number in the low bits

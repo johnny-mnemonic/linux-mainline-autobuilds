@@ -1,7 +1,7 @@
-From d95abd6de0f7de1a1cd3fa04e446dfd72c5eb484 Mon Sep 17 00:00:00 2001
+From 4ed53b573ea740c2f2f6fdf3afca406eaffaa5e1 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Sat, 31 Oct 2026 11:23:07 +0100
-Subject: [PATCH 162/203] perf vdso: Do not copy more of the [vdso] mapping
+Subject: [PATCH 162/204] perf vdso: Do not copy more of the [vdso] mapping
  than the ELF image
 
 get_file() writes a copy of perf's own [vdso] mapping to a temporary

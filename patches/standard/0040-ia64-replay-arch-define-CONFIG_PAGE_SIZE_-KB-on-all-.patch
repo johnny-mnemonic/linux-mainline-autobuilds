@@ -1,7 +1,7 @@
-From b9e06b8e3aa420393a7b6a677a69ab94ac5bcd58 Mon Sep 17 00:00:00 2001
+From c9f3952d7e0564e52d965a833544e8add8c69b8c Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 22 Nov 2024 14:31:50 +0100
-Subject: [PATCH 040/203] ia64: replay "arch: define CONFIG_PAGE_SIZE_*KB on
+Subject: [PATCH 040/204] ia64: replay "arch: define CONFIG_PAGE_SIZE_*KB on
  all architectures"
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

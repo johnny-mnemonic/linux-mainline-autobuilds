@@ -1,7 +1,7 @@
-From a1f723f108c9377f498946c0119e5b479482e865 Mon Sep 17 00:00:00 2001
+From 72382ce4a7ff63fa425b40b63ac72caac4125edd Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 9 Nov 2023 17:18:24 +0100
-Subject: [PATCH 009/203] ia64: Reserve map_shadow_stack() syscall number
+Subject: [PATCH 009/204] ia64: Reserve map_shadow_stack() syscall number
 
 map_shadow_stack was introducted after ia64 was removed from
 the kernel hence it was not added to ia64 syscall table.

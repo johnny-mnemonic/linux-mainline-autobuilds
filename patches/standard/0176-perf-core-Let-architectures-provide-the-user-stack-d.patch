@@ -1,7 +1,7 @@
-From 41800cfcdd26b3ef232462ab3954dc203585b76c Mon Sep 17 00:00:00 2001
+From e32db2dcb256e7198fc2a57baa3ae43dd405108d Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 17 Nov 2026 15:47:56 +0100
-Subject: [PATCH 176/203] perf/core: Let architectures provide the user stack
+Subject: [PATCH 176/204] perf/core: Let architectures provide the user stack
  dump
 
 perf_output_sample_ustack() dumped the memory stack from the user stack

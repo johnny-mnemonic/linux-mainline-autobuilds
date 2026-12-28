@@ -1,7 +1,7 @@
-From a19a64bbe72b5d28f3f9290d984e9bcc4d02ef1b Mon Sep 17 00:00:00 2001
+From 5487850ff6563ffeb94513daabcd68f8c5d535d0 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 3 Sep 2026 23:35:58 +0200
-Subject: [PATCH 155/203] kallsyms: Fix incorrect .size symbol for relative
+Subject: [PATCH 155/204] kallsyms: Fix incorrect .size symbol for relative
  offsets
 
 Commit d6bf11a7e8a8 ("kallsyms: add symbol size for kallsyms symbols

@@ -1,7 +1,7 @@
-From 0cf69f341d7edbf18ca5b4fdaddb13f5086cd785 Mon Sep 17 00:00:00 2001
+From 1592d1369d25562a831a883c515b919419bb5e15 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 27 Aug 2026 21:29:21 +0200
-Subject: [PATCH 146/203] ia64: Add the architected PMU register definitions
+Subject: [PATCH 146/204] ia64: Add the architected PMU register definitions
 
 <asm/perf_event.h> has been an empty stub since perf_events was enabled on
 ia64, noting that there is no hardware PMU driver. Fill it in with the

@@ -1,7 +1,7 @@
-From b5adbb7832ea58d747ec42c3fe9f580d0e1a59a6 Mon Sep 17 00:00:00 2001
+From 9e8a368d64cd1f98801d94fcffae65f18eb4d208 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Sat, 4 Jan 2025 11:33:17 +0100
-Subject: [PATCH 049/203] ia64: Extend processor feature flags according to SDM
+Subject: [PATCH 047/204] ia64: Extend processor feature flags according to SDM
  2.3
 
 ---

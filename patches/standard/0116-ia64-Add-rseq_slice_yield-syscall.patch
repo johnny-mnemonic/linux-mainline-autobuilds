@@ -1,7 +1,7 @@
-From b1fc96d8c224cd2ccbdd7a9c7e10be3497121f07 Mon Sep 17 00:00:00 2001
+From 3e1df8316c3920db7a4c413f34b24cfc442b1933 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 20 Mar 2026 20:33:37 +0100
-Subject: [PATCH 116/203] ia64: Add rseq_slice_yield() syscall
+Subject: [PATCH 116/204] ia64: Add rseq_slice_yield() syscall
 
 rseq_slice_yield() was added after ia64 was removed from the kernel.
 

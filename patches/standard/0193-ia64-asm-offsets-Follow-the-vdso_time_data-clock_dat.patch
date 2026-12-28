@@ -1,7 +1,7 @@
-From 78d7e68acb2ee2bc21c5af98d5720abfefbe5b0f Mon Sep 17 00:00:00 2001
+From 9fdda3c74f9d69bdc53a675c996ef5a516616ec5 Mon Sep 17 00:00:00 2001
 From: Johnny Mnemonic <jm@machine-hall.org>
 Date: Fri, 25 Dec 2026 14:38:47 +0100
-Subject: [PATCH 193/203] ia64: asm-offsets: Follow the vdso_time_data
+Subject: [PATCH 193/204] ia64: asm-offsets: Follow the vdso_time_data
  clock_data rename
 
 Upstream commit 689868cc2af9 ("vdso/gettimeofday: Replace the clock_data

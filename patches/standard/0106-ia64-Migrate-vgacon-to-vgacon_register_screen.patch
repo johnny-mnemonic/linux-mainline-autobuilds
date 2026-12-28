@@ -1,7 +1,7 @@
-From 6273a0698c7014fc8a8789d91884ac9728bbde87 Mon Sep 17 00:00:00 2001
+From 068d68cda92d48be2a0ac49e3679d6077304ae4f Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Tue, 24 Feb 2026 16:02:09 +0100
-Subject: [PATCH 106/203] ia64: Migrate vgacon to vgacon_register_screen()
+Subject: [PATCH 106/204] ia64: Migrate vgacon to vgacon_register_screen()
 
 vgacon uses the legacy conswitchp way of registering a console which
 appears to no longer work as of 7.0-rc1.

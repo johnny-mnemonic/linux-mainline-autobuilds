@@ -1,7 +1,7 @@
-From 5764dcb158cd58dced7c49e85e2693473a80e6a4 Mon Sep 17 00:00:00 2001
+From ac79d9952452247fd6909a5facbce7c067f69a04 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Fri, 20 Nov 2026 22:57:11 +0100
-Subject: [PATCH 188/203] perf ia64: Fix a libunwind crash on functions with an
+Subject: [PATCH 188/204] perf ia64: Fix a libunwind crash on functions with an
  EH handler
 
 perf record --call-graph dwarf -a crashes in libunwind's

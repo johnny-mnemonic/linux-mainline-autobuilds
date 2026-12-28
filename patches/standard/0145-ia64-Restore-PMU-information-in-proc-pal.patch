@@ -1,7 +1,7 @@
-From 5d41bfdbed2d99560d084a214c02cbd487d95e90 Mon Sep 17 00:00:00 2001
+From 4dd7a12f60caeb12262c2d0cfdc371c17fb3e0a3 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 27 Aug 2026 21:29:09 +0200
-Subject: [PATCH 145/203] ia64: Restore PMU information in /proc/pal
+Subject: [PATCH 145/204] ia64: Restore PMU information in /proc/pal
 
 Commit 1f4e74c0664a ("arch: ia64: Remove rest of perfmon support") dropped
 perfmon_info() from palinfo along with perfmon itself, even though what it

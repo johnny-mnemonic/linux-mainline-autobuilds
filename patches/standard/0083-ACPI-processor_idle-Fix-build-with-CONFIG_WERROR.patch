@@ -1,7 +1,7 @@
-From 5114a06ba7d4bc259e99eb3b0bf6d70ec65a1d43 Mon Sep 17 00:00:00 2001
+From a2e2a48de19a0812e01ecccb5f86547d83758b6b Mon Sep 17 00:00:00 2001
 From: Mingcong Bai <jeffbai@aosc.io>
 Date: Thu, 4 Sep 2025 15:37:32 +0800
-Subject: [PATCH 083/203] ACPI: processor_idle: Fix build with CONFIG_WERROR
+Subject: [PATCH 083/204] ACPI: processor_idle: Fix build with CONFIG_WERROR
 
 When WERROR is enabled, build fails with the following error:
 

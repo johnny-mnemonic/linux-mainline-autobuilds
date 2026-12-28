@@ -1,7 +1,7 @@
-From e85241cdc99a47707f6d6470311d72d9b607ad26 Mon Sep 17 00:00:00 2001
+From 363e752aecb1d1e3678c826c082064f4c6905fe4 Mon Sep 17 00:00:00 2001
 From: Tomas Glozar <tglozar@gmail.com>
 Date: Thu, 3 Sep 2026 23:12:25 +0200
-Subject: [PATCH 154/203] ia64: aml_nfw: convert to struct platform_driver
+Subject: [PATCH 154/204] ia64: aml_nfw: convert to struct platform_driver
 
 The legacy acpi_driver structure was removed upstream by commit
 541b293ab186 ("ACPI: bus: Eliminate struct acpi_driver").
